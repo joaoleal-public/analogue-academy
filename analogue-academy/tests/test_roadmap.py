@@ -216,7 +216,7 @@ class RoadmapTests(unittest.TestCase):
         prior_approval = copy.deepcopy(r.feature("F99")["approval"])
         doc["revision"] += 1; doc["features"][-1]["status"] = "COMPLETE"
         doc["features"][-1]["activation"] = "delivered test release"
-        (local/"manager"/"features.json").write_text(roadmap.encoded(doc))
+        (local/"manager"/"features.json").write_text(roadmap.encoded(doc), encoding="utf-8", newline="\n")
         manifest = read_json(local/"manager"/"installed.json")
         manifest["features"]["F99"] = {"version":"1.0.0","installed":True,
             "scope_hash":r.catalog["F99"]["scope_hash"],"approval_source":"Test fixture only","report":"Testing metadata reconciliation"}
@@ -238,7 +238,8 @@ class RoadmapTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)/"analogue-academy"; root.mkdir()
             u = root.parent/"updater"; u.mkdir()
-            (u/"project_update.py").write_text('VERSION = "1.1.0"\nraise Exception("never execute")\n')
+            script = u/"project_update.py"
+            script.write_bytes(b'VERSION = "1.1.0"\nraise Exception("never execute")\n')
             h = root.parent/"analogue-academy.update-history"; h.mkdir()
             record = {"transaction_id":"test", "update_id":"test", "feature_id":"F11",
                       "status":"COMMITTED", "direction":"apply","date":"test UTC"}
@@ -247,6 +248,12 @@ class RoadmapTests(unittest.TestCase):
             before = summary.read_bytes()
             observed = updater_bridge.overview(root)
             self.assertEqual(observed["version"], "1.1.0")
+            # Windows CRLF is a valid line ending; still require an exact
+            # version declaration, and do not execute the script.
+            script.write_bytes(b'VERSION = "1.1.0"\r\nraise Exception("never execute")\r\n')
+            self.assertEqual(updater_bridge.overview(root)["version"], "1.1.0")
+            script.write_bytes(b'VERSION = "1.1.0" invalid\r\n')
+            self.assertIsNone(updater_bridge.overview(root)["version"])
             self.assertEqual(observed["transactions"], [record])
             self.assertIn("close the Feature Manager", observed["handoff"])
             self.assertEqual(summary.read_bytes(), before)

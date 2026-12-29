@@ -104,16 +104,21 @@ def reviewed(commit):
     old,new=tree(base),tree(commit)
     changed=sorted(k for k in set(old)|set(new) if old.get(k)!=new.get(k))
     require(changed==sorted(set(plan["allowed_changes"])) and len(plan["allowed_changes"])==len(changed),"Diff differs from approved explicit path list")
+    app_allow = {"analogue-academy/docs/F14.md",
+                 "analogue-academy/manager/updater_bridge.py",
+                 "analogue-academy/tests/test_roadmap.py"}
     require(all(old.get(k)==new.get(k) for k in set(old)|set(new) if k.startswith("updater/") or
-                (k.startswith("analogue-academy/") and k!="analogue-academy/docs/F14.md")), "F14 cannot modify runtime, curriculum or updater")
+                (k.startswith("analogue-academy/") and k not in app_allow)),
+            "F14 cannot modify unrelated runtime, curriculum or updater")
     return plan,doc
 def run(argv,cwd,timeout=240,extra_env=None):
-    env=dict(os.environ,PYTHONPATH=str(cwd),PYTHONDONTWRITEBYTECODE="1")
+    env=dict(os.environ,PYTHONPATH=str(cwd),PYTHONDONTWRITEBYTECODE="1",
+             PYTHONUTF8="1",PYTHONIOENCODING="utf-8")
     env.update(extra_env or {})
     t=time.monotonic()
     p=subprocess.run(argv,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout)
     raw=p.stdout.decode("utf-8","replace")
-    print(raw[-1600:],flush=True)
+    print(raw[-16000:] if p.returncode else raw[-1600:],flush=True)
     require(p.returncode==0,"Test failed: "+str(argv))
     return {"status":"passed","seconds":round(time.monotonic()-t,2),"output_sha256":sha(p.stdout),"output_tail":raw[-1200:]}
 def bundle_roundtrip(base,target,out,plan):

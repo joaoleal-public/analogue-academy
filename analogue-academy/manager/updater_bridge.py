@@ -24,7 +24,7 @@ def overview(root):
         if folder.is_symlink():
             raise ValueError("Linked updater folder.")
         script = regular_text(folder / "project_update.py", 512 * 1024)
-        match = re.search(r'^VERSION = "(\d+\.\d+\.\d+)"$', script, re.M)
+        match = re.search(r'^VERSION = "(\d+\.\d+\.\d+)"\r?$', script, re.M)
         if not match:
             raise ValueError("Version declaration not found.")
         info["available"] = True
