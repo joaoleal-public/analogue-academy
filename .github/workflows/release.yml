@@ -1,0 +1,72 @@
+name: F14 owner-reviewed prerelease
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Exact PUBLISH v2.7-F14-rc1 <main commit SHA>"
+        required: true
+        type: string
+      notes_sha256:
+        description: "SHA-256 of reviewed development/RELEASE_NOTES.md"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: ${{ vars.F14_CI_ENABLED == 'true' && vars.F14_RELEASE_ENABLED == 'true' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require exact owner-approved source and notes
+        shell: bash
+        env:
+          CONFIRMATION: ${{ inputs.confirmation }}
+          NOTES_SHA: ${{ inputs.notes_sha256 }}
+        run: |
+          python development/release.py verify
+          python -c 'import json,os,sys; p=json.load(open("development/release-plan.json",encoding="utf-8")); sys.exit(0 if os.environ["CONFIRMATION"]=="PUBLISH "+p["target_release"]+" "+os.environ["GITHUB_SHA"] and os.environ["NOTES_SHA"]==p["release_notes_sha256"] else 1)'
+  validate:
+    needs: preflight
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+  publish:
+    needs: [preflight, validate]
+    if: ${{ success() && vars.F14_CI_ENABLED == 'true' && vars.F14_RELEASE_ENABLED == 'true' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: f14-candidate-Linux-${{ github.run_attempt }}
+          path: dist/linux
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: f14-candidate-Windows-${{ github.run_attempt }}
+          path: dist/windows
+      - name: Verify both exact-commit candidates and owner confirmation
+        shell: bash
+        env:
+          F14_CI_ENABLED: ${{ vars.F14_CI_ENABLED }}
+          F14_RELEASE_ENABLED: ${{ vars.F14_RELEASE_ENABLED }}
+          F14_CONFIRMATION: ${{ inputs.confirmation }}
+          F14_NOTES_SHA256: ${{ inputs.notes_sha256 }}
+        run: python development/release.py publish-gate --linux dist/linux --windows dist/windows --out dist/publish
+      - name: Publish reviewed prerelease only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v2.7-F14-rc1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "v2.7-F14-rc1" --notes-file dist/publish/RELEASE_NOTES.md dist/publish/*
