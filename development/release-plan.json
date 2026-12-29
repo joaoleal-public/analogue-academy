@@ -25,7 +25,7 @@
   "base_tree": "a11388d3fc82a3ec000f85e0e96de01ce0347304",
   "baseline_archive_sha256": "49c291af4f9d1da98af6dad4e13fdff2fea5a4b4578bcfc9c024059b134a6f64",
   "feature_id": "F14",
-  "release_notes_sha256": "8eab333d88cae12981ea2861554ec7dddf3a2d66be24a600f4e192ebbbeee021",
+  "release_notes_sha256": "105b07881dd369be9ecfeab4a424c97f5edc5af8fb6938572647f71ebaabf74c",
   "repository": "joaoleal-public/analogue-academy",
   "scope_sha256": "3bd2f4899d2baf1cfa8d24a3c76bdede24aee3ab1a710de7697ca889ed5afa1f",
   "target_release": "v2.7-F14-rc1",
