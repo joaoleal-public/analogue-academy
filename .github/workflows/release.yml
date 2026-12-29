@@ -12,6 +12,9 @@ on:
         type: string
 permissions:
   contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
 jobs:
   preflight:
     if: ${{ vars.F14_CI_ENABLED == 'true' && vars.F14_RELEASE_ENABLED == 'true' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner }}
