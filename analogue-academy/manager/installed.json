@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "features": {
+    "F01": {
+      "version": "1.0.0",
+      "installed": true
+    },
+    "F11": {
+      "version": "1.0.0",
+      "installed": true,
+      "scope_hash": "895a6e7c9552075aa1dd0365d5d28b502207d87b419a01560dcb679885023bc2",
+      "approval_source": "Prior explicit feature-specific delivery approval; private reference retained separately.",
+      "report": "F11 registry synchronisation shipped; validation record in Features.txt."
+    },
+    "F08": {
+      "version": "1.0.0",
+      "installed": true,
+      "scope_hash": "b0f19d8a1c4934e78d8c8b76428477be4622df162fa043d335693a713ef7c98d",
+      "approval_source": "Prior explicit feature-specific delivery approval; private reference retained separately.",
+      "report": "F08 Original/Purple appearance shipped; Original remains selected until explicit user choice. Validation in Features.txt."
+    },
+    "F12": {
+      "version": "1.0.0",
+      "installed": true,
+      "scope_hash": "0327e2a83f16ba530da204774a81b9e751f4024f44b81ad38f40ce6770102afb",
+      "approval_source": "Prior explicit feature-specific delivery approval; private reference retained separately.",
+      "report": "F12 batch approval and ordered development queue. Validation in Features.txt."
+    },
+    "F09": {
+      "version": "1.0.0",
+      "installed": true,
+      "scope_hash": "8333d739e4c0a53c4f22e8ff2b1930e3562a01b4fd762b790b9e04488f6cb1d1",
+      "approval_source": "Prior explicit feature-specific delivery approval; private reference retained separately.",
+      "report": "F09 offline MathML typesetting and plain-text fallback shipped. See Features.txt and docs/F09.md."
+    },
+    "F13": {
+      "version": "1.0.0",
+      "installed": true,
+      "scope_hash": "930d72ba5eda960b0824e4d4fba9366f9c9b6951f5e35cd57bdac4c699a511d9",
+      "approval_source": "Prior explicit feature-specific delivery approval; private reference retained separately.",
+      "report": "F13 six optional dark palettes plus Original/Purple Light, one selector, offline persistence and fallback. See Features.txt and docs/F13.md."
+    }
+  }
+}

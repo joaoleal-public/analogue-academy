@@ -1,0 +1,5506 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "source": "1/R_eq = Σ(1/Rₖ)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 16,
+          "source": "1/R_eq = Σ(1/Rₖ)",
+          "tex": "\\frac{1}{R_{\\mathrm{eq}}}=\\sum_{k=1}^{n}\\frac{1}{R_k}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "12 V / 3 kΩ = 4 mA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 18,
+          "source": "12 V / 3 kΩ = 4 mA",
+          "tex": "\\frac{12\\,\\mathrm{V}}{3\\,\\mathrm{k}\\Omega}=4\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "4.4 + 6.6 + 13 = 24 V; 8.8 + 13.2 + 26 = 48 mW.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 21,
+          "source": "4.4 + 6.6 + 13 = 24 V",
+          "tex": "4.4+6.6+13=24\\,\\mathrm{V}",
+          "display": false
+        },
+        {
+          "start": 23,
+          "end": 46,
+          "source": "8.8 + 13.2 + 26 = 48 mW",
+          "tex": "8.8+13.2+26=48\\,\\mathrm{mW}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "5 mA and 2 mA branch currents; source delivers 7 mA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "5 mA",
+          "tex": "5\\,\\mathrm{mA}",
+          "display": false
+        },
+        {
+          "start": 9,
+          "end": 13,
+          "source": "2 mA",
+          "tex": "2\\,\\mathrm{mA}",
+          "display": false
+        },
+        {
+          "start": 47,
+          "end": 51,
+          "source": "7 mA",
+          "tex": "7\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A 1.2 kΩ load would reduce output to 3 V.",
+      "spans": [
+        {
+          "start": 2,
+          "end": 8,
+          "source": "1.2 kΩ",
+          "tex": "1.2\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 37,
+          "end": 40,
+          "source": "3 V",
+          "tex": "3\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A 10 V source and 2 kΩ upper resistor feed a 3 kΩ lower resistor to ground. Find the Thévenin equivalent seen from the midpoint to ground.",
+      "spans": [
+        {
+          "start": 2,
+          "end": 6,
+          "source": "10 V",
+          "tex": "10\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 18,
+          "end": 22,
+          "source": "2 kΩ",
+          "tex": "2\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 45,
+          "end": 49,
+          "source": "3 kΩ",
+          "tex": "3\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A 12 V ideal source drives R₁ = 1 kΩ, R₂ = 2 kΩ and R₃ = 3 kΩ in series. Calculate all quantities before revealing the example.",
+      "spans": [
+        {
+          "start": 2,
+          "end": 6,
+          "source": "12 V",
+          "tex": "12\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 27,
+          "end": 36,
+          "source": "R₁ = 1 kΩ",
+          "tex": "R_1=1\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 38,
+          "end": 47,
+          "source": "R₂ = 2 kΩ",
+          "tex": "R_2=2\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 52,
+          "end": 61,
+          "source": "R₃ = 3 kΩ",
+          "tex": "R_3=3\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A 12 V source drives 4 kΩ and 12 kΩ resistors in parallel.",
+      "spans": [
+        {
+          "start": 2,
+          "end": 6,
+          "source": "12 V",
+          "tex": "12\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 21,
+          "end": 25,
+          "source": "4 kΩ",
+          "tex": "4\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 30,
+          "end": 35,
+          "source": "12 kΩ",
+          "tex": "12\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A 24 V source drives 2.2 kΩ, 3.3 kΩ and 6.5 kΩ in series.",
+      "spans": [
+        {
+          "start": 2,
+          "end": 6,
+          "source": "24 V",
+          "tex": "24\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 21,
+          "end": 27,
+          "source": "2.2 kΩ",
+          "tex": "2.2\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 29,
+          "end": 35,
+          "source": "3.3 kΩ",
+          "tex": "3.3\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 40,
+          "end": 46,
+          "source": "6.5 kΩ",
+          "tex": "6.5\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A 5 V DC source drives a diode approximated by 0.7 V in series with 1 kΩ. Separately, a full-wave 50 Hz bridge supplies 20 mA to a 470 µF capacitor.",
+      "spans": [
+        {
+          "start": 2,
+          "end": 5,
+          "source": "5 V",
+          "tex": "5\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 47,
+          "end": 52,
+          "source": "0.7 V",
+          "tex": "0.7\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 68,
+          "end": 72,
+          "source": "1 kΩ",
+          "tex": "1\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 98,
+          "end": 103,
+          "source": "50 Hz",
+          "tex": "50\\,\\mathrm{Hz}",
+          "display": false
+        },
+        {
+          "start": 120,
+          "end": 125,
+          "source": "20 mA",
+          "tex": "20\\,\\mathrm{mA}",
+          "display": false
+        },
+        {
+          "start": 131,
+          "end": 137,
+          "source": "470 µF",
+          "tex": "470\\,\\mathrm{\\mu F}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A 9 V ideal source drives a 3 kΩ resistor. Determine current and power; then identify a property of a parallel circuit.",
+      "spans": [
+        {
+          "start": 2,
+          "end": 5,
+          "source": "9 V",
+          "tex": "9\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 28,
+          "end": 32,
+          "source": "3 kΩ",
+          "tex": "3\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A DC bias point establishes the operating condition; small variations are linearised around it. The hybrid-π model uses transconductance and base-emitter small-signal resistance.",
+      "spans": [
+        {
+          "start": 107,
+          "end": 108,
+          "source": "π",
+          "tex": "\\pi",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A node receives 5 mA and 2 mA; 3 mA leaves through one branch. A separate loop has a 15 V supply and drops of 3 V, 5 V and an unknown drop.",
+      "spans": [
+        {
+          "start": 16,
+          "end": 20,
+          "source": "5 mA",
+          "tex": "5\\,\\mathrm{mA}",
+          "display": false
+        },
+        {
+          "start": 25,
+          "end": 29,
+          "source": "2 mA",
+          "tex": "2\\,\\mathrm{mA}",
+          "display": false
+        },
+        {
+          "start": 31,
+          "end": 35,
+          "source": "3 mA",
+          "tex": "3\\,\\mathrm{mA}",
+          "display": false
+        },
+        {
+          "start": 85,
+          "end": 89,
+          "source": "15 V",
+          "tex": "15\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 110,
+          "end": 113,
+          "source": "3 V",
+          "tex": "3\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 115,
+          "end": 118,
+          "source": "5 V",
+          "tex": "5\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A zero-offset sinusoid has a peak of 10 V at 50 Hz. A separate RC low-pass has R = 1 kΩ and C = 100 nF.",
+      "spans": [
+        {
+          "start": 37,
+          "end": 41,
+          "source": "10 V",
+          "tex": "10\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 45,
+          "end": 50,
+          "source": "50 Hz",
+          "tex": "50\\,\\mathrm{Hz}",
+          "display": false
+        },
+        {
+          "start": 79,
+          "end": 87,
+          "source": "R = 1 kΩ",
+          "tex": "R=1\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 92,
+          "end": 102,
+          "source": "C = 100 nF",
+          "tex": "C=100\\,\\mathrm{nF}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A: forward gain (dimensionless, generally complex).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "A",
+          "tex": "A",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A_CL = A/(1+Aβ);  L = Aβ",
+      "spans": [
+        {
+          "start": 0,
+          "end": 24,
+          "source": "A_CL = A/(1+Aβ);  L = Aβ",
+          "tex": "\\begin{aligned}A_{\\mathrm{CL}}&=\\frac A{1+A\\beta}\\\\ L&=A\\beta\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "A_CL: closed-loop gain (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "A_CL",
+          "tex": "A_{\\mathrm{CL}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A_OL: open-loop voltage gain (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "A_OL",
+          "tex": "A_{\\mathrm{OL}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A_v = 1 + R_f/R_g",
+      "spans": [
+        {
+          "start": 0,
+          "end": 17,
+          "source": "A_v = 1 + R_f/R_g",
+          "tex": "A_v=1+\\frac{R_f}{R_g}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "A_v = 2.5/0.5 = 5. R_f = (A_v−1)R_g = 40 kΩ.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 17,
+          "source": "A_v = 2.5/0.5 = 5",
+          "tex": "A_v=\\frac{2.5}{0.5}=5",
+          "display": false
+        },
+        {
+          "start": 19,
+          "end": 43,
+          "source": "R_f = (A_v−1)R_g = 40 kΩ",
+          "tex": "R_f=(A_v-1)R_g=40\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A_v = −0.008×2500 = −20.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 23,
+          "source": "A_v = −0.008×2500 = −20",
+          "tex": "A_v=-0.008\\times2500=-20",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A_v = −R_f/R_in",
+      "spans": [
+        {
+          "start": 0,
+          "end": 15,
+          "source": "A_v = −R_f/R_in",
+          "tex": "A_v=-\\frac{R_f}{R_{\\mathrm{in}}}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "A_v = −g_m(R_D || R_L || r_o)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 29,
+          "source": "A_v = −g_m(R_D || R_L || r_o)",
+          "tex": "A_v=-g_m(R_D\\parallel R_L\\parallel r_o)",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "A_v ≈ −g_m(R_C || R_L)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "source": "A_v ≈ −g_m(R_C || R_L)",
+          "tex": "A_v\\approx-g_m(R_C\\parallel R_L)",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "A_v: closed-loop gain (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "A_v",
+          "tex": "A_v",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A_v: required voltage gain (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "A_v",
+          "tex": "A_v",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A_v: small-signal voltage gain (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "A_v",
+          "tex": "A_v",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "A_v: voltage gain (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "A_v",
+          "tex": "A_v",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Above threshold and with enough V_DS, current grows quadratically.",
+      "spans": [
+        {
+          "start": 32,
+          "end": 36,
+          "source": "V_DS",
+          "tex": "V_{\\mathrm{DS}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "After 0.02 s, v_o = −10×0.02 = −0.2 V.",
+      "spans": [
+        {
+          "start": 6,
+          "end": 12,
+          "source": "0.02 s",
+          "tex": "0.02\\,\\mathrm s",
+          "display": false
+        },
+        {
+          "start": 14,
+          "end": 37,
+          "source": "v_o = −10×0.02 = −0.2 V",
+          "tex": "v_o=-10\\times0.02=-0.2\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "An ideal 15 V source is connected across a 2.5 kΩ resistor.",
+      "spans": [
+        {
+          "start": 9,
+          "end": 13,
+          "source": "15 V",
+          "tex": "15\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 43,
+          "end": 49,
+          "source": "2.5 kΩ",
+          "tex": "2.5\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "An ideal 18 V supply drives R₁ = 3 kΩ in series with R₂ = 6 kΩ. A load R_L = 3 kΩ is connected from the midpoint to ground.",
+      "spans": [
+        {
+          "start": 9,
+          "end": 13,
+          "source": "18 V",
+          "tex": "18\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 28,
+          "end": 37,
+          "source": "R₁ = 3 kΩ",
+          "tex": "R_1=3\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 53,
+          "end": 62,
+          "source": "R₂ = 6 kΩ",
+          "tex": "R_2=6\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 71,
+          "end": 81,
+          "source": "R_L = 3 kΩ",
+          "tex": "R_{\\mathrm L}=3\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "An ideal first-order low-pass has cutoff 1 kHz. Find magnitude in dB at 1 kHz and 10 kHz.",
+      "spans": [
+        {
+          "start": 41,
+          "end": 46,
+          "source": "1 kHz",
+          "tex": "1\\,\\mathrm{kHz}",
+          "display": false
+        },
+        {
+          "start": 72,
+          "end": 77,
+          "source": "1 kHz",
+          "tex": "1\\,\\mathrm{kHz}",
+          "display": false
+        },
+        {
+          "start": 82,
+          "end": 88,
+          "source": "10 kHz",
+          "tex": "10\\,\\mathrm{kHz}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "An ideal inverting integrator has R = 10 kΩ, C = 1 µF, initial output 0 V, and constant 0.1 V input for 20 ms. Assume no saturation.",
+      "spans": [
+        {
+          "start": 34,
+          "end": 43,
+          "source": "R = 10 kΩ",
+          "tex": "R=10\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 45,
+          "end": 53,
+          "source": "C = 1 µF",
+          "tex": "C=1\\,\\mathrm{\\mu F}",
+          "display": false
+        },
+        {
+          "start": 70,
+          "end": 73,
+          "source": "0 V",
+          "tex": "0\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 88,
+          "end": 93,
+          "source": "0.1 V",
+          "tex": "0.1\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 104,
+          "end": 109,
+          "source": "20 ms",
+          "tex": "20\\,\\mathrm{ms}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Approximately −10 V/s while input is 0.1 V.",
+      "spans": [
+        {
+          "start": 14,
+          "end": 21,
+          "source": "−10 V/s",
+          "tex": "-10\\,\\frac{\\mathrm V}{\\mathrm s}",
+          "display": false
+        },
+        {
+          "start": 37,
+          "end": 42,
+          "source": "0.1 V",
+          "tex": "0.1\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Approximately −3.01 dB at 1 kHz, −20.04 dB at 10 kHz.",
+      "spans": [
+        {
+          "start": 14,
+          "end": 22,
+          "source": "−3.01 dB",
+          "tex": "-3.01\\,\\mathrm{dB}",
+          "display": false
+        },
+        {
+          "start": 26,
+          "end": 31,
+          "source": "1 kHz",
+          "tex": "1\\,\\mathrm{kHz}",
+          "display": false
+        },
+        {
+          "start": 33,
+          "end": 42,
+          "source": "−20.04 dB",
+          "tex": "-20.04\\,\\mathrm{dB}",
+          "display": false
+        },
+        {
+          "start": 46,
+          "end": 52,
+          "source": "10 kHz",
+          "tex": "10\\,\\mathrm{kHz}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Assume forward active, calculate collector current and V_CE.",
+      "spans": [
+        {
+          "start": 55,
+          "end": 59,
+          "source": "V_CE",
+          "tex": "V_{\\mathrm{CE}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Assume positive V_DS, no body effect or channel-length modulation. Cutoff: V_OV ≤ 0. Triode: 0 ≤ V_DS < V_OV. Saturation: V_DS ≥ V_OV > 0.",
+      "spans": [
+        {
+          "start": 16,
+          "end": 20,
+          "source": "V_DS",
+          "tex": "V_{\\mathrm{DS}}",
+          "display": false
+        },
+        {
+          "start": 75,
+          "end": 83,
+          "source": "V_OV ≤ 0",
+          "tex": "V_{\\mathrm{OV}}\\le0",
+          "display": false
+        },
+        {
+          "start": 93,
+          "end": 108,
+          "source": "0 ≤ V_DS < V_OV",
+          "tex": "0\\le V_{\\mathrm{DS}}<V_{\\mathrm{OV}}",
+          "display": false
+        },
+        {
+          "start": 122,
+          "end": 137,
+          "source": "V_DS ≥ V_OV > 0",
+          "tex": "V_{\\mathrm{DS}}\\ge V_{\\mathrm{OV}}>0",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Assume η = 1, I_S = 1 nA and V_T = 26 mV. A diode has V_D = 0.18 V.",
+      "spans": [
+        {
+          "start": 7,
+          "end": 12,
+          "source": "η = 1",
+          "tex": "\\eta=1",
+          "display": false
+        },
+        {
+          "start": 14,
+          "end": 24,
+          "source": "I_S = 1 nA",
+          "tex": "I_S=1\\,\\mathrm{nA}",
+          "display": false
+        },
+        {
+          "start": 29,
+          "end": 40,
+          "source": "V_T = 26 mV",
+          "tex": "V_T=26\\,\\mathrm{mV}",
+          "display": false
+        },
+        {
+          "start": 54,
+          "end": 66,
+          "source": "V_D = 0.18 V",
+          "tex": "V_D=0.18\\,\\mathrm{V}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "At 10× cutoff |H| = 1/√101; gain = −10log₁₀(101) = −20.0432 dB.",
+      "spans": [
+        {
+          "start": 3,
+          "end": 6,
+          "source": "10×",
+          "tex": "10\\times",
+          "display": false
+        },
+        {
+          "start": 14,
+          "end": 26,
+          "source": "|H| = 1/√101",
+          "tex": "|H|=\\frac1{\\sqrt{101}}",
+          "display": false
+        },
+        {
+          "start": 28,
+          "end": 62,
+          "source": "gain = −10log₁₀(101) = −20.0432 dB",
+          "tex": "\\text{gain}=-10\\log_{10}(101)=-20.0432\\,\\mathrm{dB}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "At 18 V the current is 3 mA; drops are 3, 6, 9 V.",
+      "spans": [
+        {
+          "start": 3,
+          "end": 7,
+          "source": "18 V",
+          "tex": "18\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 23,
+          "end": 27,
+          "source": "3 mA",
+          "tex": "3\\,\\mathrm{mA}",
+          "display": false
+        },
+        {
+          "start": 39,
+          "end": 48,
+          "source": "3, 6, 9 V",
+          "tex": "3,\\ 6,\\ 9\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "At I_C = 1 mA, V_T = 25 mV, β = 100, R_C = 2 kΩ, R_L = 2 kΩ. Emitter is AC-grounded.",
+      "spans": [
+        {
+          "start": 3,
+          "end": 13,
+          "source": "I_C = 1 mA",
+          "tex": "I_C=1\\,\\mathrm{mA}",
+          "display": false
+        },
+        {
+          "start": 15,
+          "end": 26,
+          "source": "V_T = 25 mV",
+          "tex": "V_T=25\\,\\mathrm{mV}",
+          "display": false
+        },
+        {
+          "start": 28,
+          "end": 35,
+          "source": "β = 100",
+          "tex": "\\beta=100",
+          "display": false
+        },
+        {
+          "start": 37,
+          "end": 47,
+          "source": "R_C = 2 kΩ",
+          "tex": "R_C=2\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 49,
+          "end": 59,
+          "source": "R_L = 2 kΩ",
+          "tex": "R_L=2\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "At cutoff the gain is −3.01 dB.",
+      "spans": [
+        {
+          "start": 22,
+          "end": 30,
+          "source": "−3.01 dB",
+          "tex": "-3.01\\,\\mathrm{dB}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "At cutoff |H| = 1/√2; G_dB = 20log₁₀(1/√2) = −3.0103 dB.",
+      "spans": [
+        {
+          "start": 10,
+          "end": 20,
+          "source": "|H| = 1/√2",
+          "tex": "\\left|H\\right|=\\frac1{\\sqrt2}",
+          "display": false
+        },
+        {
+          "start": 22,
+          "end": 55,
+          "source": "G_dB = 20log₁₀(1/√2) = −3.0103 dB",
+          "tex": "G_{\\mathrm{dB}}=20\\log_{10}\\left(\\frac1{\\sqrt2}\\right)=-3.0103\\,\\mathrm{dB}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "At f = f_c, magnitude equals 1/√2.",
+      "spans": [
+        {
+          "start": 3,
+          "end": 10,
+          "source": "f = f_c",
+          "tex": "f=f_c",
+          "display": false
+        },
+        {
+          "start": 29,
+          "end": 33,
+          "source": "1/√2",
+          "tex": "\\frac1{\\sqrt2}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "At ωRC = 1, |H| = 1/√2 and phase = −45°.",
+      "spans": [
+        {
+          "start": 3,
+          "end": 10,
+          "source": "ωRC = 1",
+          "tex": "\\omega RC=1",
+          "display": false
+        },
+        {
+          "start": 12,
+          "end": 22,
+          "source": "|H| = 1/√2",
+          "tex": "\\left|H\\right|=\\frac1{\\sqrt2}",
+          "display": false
+        },
+        {
+          "start": 27,
+          "end": 39,
+          "source": "phase = −45°",
+          "tex": "\\text{phase}=-45^\\circ",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Both deliver 3 V at the load.",
+      "spans": [
+        {
+          "start": 13,
+          "end": 16,
+          "source": "3 V",
+          "tex": "3\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "C = 1/(2πRf_c)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 14,
+          "source": "C = 1/(2πRf_c)",
+          "tex": "C=\\frac1{2\\pi R f_c}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "C = 1/(2π×1000×1000) ≈ 159.15 nF.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 32,
+          "source": "C = 1/(2π×1000×1000) ≈ 159.15 nF",
+          "tex": "C=\\frac1{2\\pi\\times1000\\times1000}\\approx159.15\\,\\mathrm{nF}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "C: capacitance (F).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "C",
+          "tex": "C",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "C: feedback capacitor (F).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "C",
+          "tex": "C",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "C: filter capacitance (F).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "C",
+          "tex": "C",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Check V_C > V_B (reverse-biased base–collector junction); if not, use saturation model.",
+      "spans": [
+        {
+          "start": 6,
+          "end": 15,
+          "source": "V_C > V_B",
+          "tex": "V_C>V_B",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Check Σ Pₖ = P_S.",
+      "spans": [
+        {
+          "start": 6,
+          "end": 16,
+          "source": "Σ Pₖ = P_S",
+          "tex": "\\sum_k P_k=P_{\\mathrm S}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Check Σ Vₖ = V_S.",
+      "spans": [
+        {
+          "start": 6,
+          "end": 16,
+          "source": "Σ Vₖ = V_S",
+          "tex": "\\sum_k V_k=V_{\\mathrm S}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Choose R = 1 kΩ for the low pass and calculate the ideal capacitance. A nearby standard value changes the pole slightly.",
+      "spans": [
+        {
+          "start": 7,
+          "end": 15,
+          "source": "R = 1 kΩ",
+          "tex": "R=1\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Choose reference ground (0 V), express each branch current as a voltage difference over resistance, then impose KCL.",
+      "spans": [
+        {
+          "start": 25,
+          "end": 28,
+          "source": "0 V",
+          "tex": "0\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Compare to the constant V_BE analytical estimate.",
+      "spans": [
+        {
+          "start": 24,
+          "end": 28,
+          "source": "V_BE",
+          "tex": "V_{\\mathrm{BE}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Compare with V_S = IR_eq. Thus R_eq = R₁ + … + Rₙ.",
+      "spans": [
+        {
+          "start": 13,
+          "end": 24,
+          "source": "V_S = IR_eq",
+          "tex": "V_{\\mathrm S}=IR_{\\mathrm{eq}}",
+          "display": false
+        },
+        {
+          "start": 31,
+          "end": 49,
+          "source": "R_eq = R₁ + … + Rₙ",
+          "tex": "R_{\\mathrm{eq}}=R_1+\\cdots+R_n",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Condition a sensor producing 0–0.5 V into an approximately 0–2.5 V ADC signal. Assume an ideal op-amp for calculations, a 1 kHz low-pass cutoff, and high ADC input impedance. Choose a non-inverting amplifier followed by RC filter. In real hardware check noise, rails, sensor loading and ADC sampling dynamics.",
+      "spans": [
+        {
+          "start": 29,
+          "end": 36,
+          "source": "0–0.5 V",
+          "tex": "0\\text{–}0.5\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 59,
+          "end": 66,
+          "source": "0–2.5 V",
+          "tex": "0\\text{–}2.5\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 122,
+          "end": 127,
+          "source": "1 kHz",
+          "tex": "1\\,\\mathrm{kHz}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Convert R = 2.5 kΩ = 2500 Ω.",
+      "spans": [
+        {
+          "start": 8,
+          "end": 27,
+          "source": "R = 2.5 kΩ = 2500 Ω",
+          "tex": "R=2.5\\,\\mathrm{k}\\Omega=2500\\,\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Convert V_T to 0.026 V. Substitute I_D = 10⁻⁹[exp(0.18/0.026)−1] A ≈ 1.01 µA.",
+      "spans": [
+        {
+          "start": 8,
+          "end": 11,
+          "source": "V_T",
+          "tex": "V_T",
+          "display": false
+        },
+        {
+          "start": 15,
+          "end": 22,
+          "source": "0.026 V",
+          "tex": "0.026\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 35,
+          "end": 76,
+          "source": "I_D = 10⁻⁹[exp(0.18/0.026)−1] A ≈ 1.01 µA",
+          "tex": "I_D=10^{-9}\\left[\\exp\\left(\\frac{0.18}{0.026}\\right)-1\\right]\\,\\mathrm A\\approx1.01\\,\\mathrm{\\mu A}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Convert before substituting: k = 10³, M = 10⁶, m = 10⁻³, µ = 10⁻⁶, n = 10⁻⁹. Numerically V/kΩ gives mA; mA × V gives mW.",
+      "spans": [
+        {
+          "start": 29,
+          "end": 75,
+          "source": "k = 10³, M = 10⁶, m = 10⁻³, µ = 10⁻⁶, n = 10⁻⁹",
+          "tex": "\\mathrm{k}=10^3,\\ \\mathrm{M}=10^6,\\ \\mathrm{m}=10^{-3},\\ \\mathrm{\\mu}=10^{-6},\\ \\mathrm{n}=10^{-9}",
+          "display": false
+        },
+        {
+          "start": 89,
+          "end": 93,
+          "source": "V/kΩ",
+          "tex": "\\frac{\\mathrm{V}}{\\mathrm{k}\\Omega}",
+          "display": false
+        },
+        {
+          "start": 104,
+          "end": 110,
+          "source": "mA × V",
+          "tex": "\\mathrm{mA}\\times\\mathrm{V}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Current through 12 kΩ",
+      "spans": [
+        {
+          "start": 16,
+          "end": 21,
+          "source": "12 kΩ",
+          "tex": "12\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Current through 4 kΩ",
+      "spans": [
+        {
+          "start": 16,
+          "end": 20,
+          "source": "4 kΩ",
+          "tex": "4\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Cutoff approximately 1.59 kHz.",
+      "spans": [
+        {
+          "start": 21,
+          "end": 29,
+          "source": "1.59 kHz",
+          "tex": "1.59\\,\\mathrm{kHz}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "DC filter gain is unity; output = 5×0.3 V = 1.5 V.",
+      "spans": [
+        {
+          "start": 25,
+          "end": 49,
+          "source": "output = 5×0.3 V = 1.5 V",
+          "tex": "\\text{output}=5\\times0.3\\,\\mathrm V=1.5\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Design for gain 5 and cutoff 1 kHz. R_g = 10 kΩ, filter R = 1 kΩ. A DC sensor value is 0.3 V.",
+      "spans": [
+        {
+          "start": 29,
+          "end": 34,
+          "source": "1 kHz",
+          "tex": "1\\,\\mathrm{kHz}",
+          "display": false
+        },
+        {
+          "start": 36,
+          "end": 47,
+          "source": "R_g = 10 kΩ",
+          "tex": "R_g=10\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 56,
+          "end": 64,
+          "source": "R = 1 kΩ",
+          "tex": "R=1\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 87,
+          "end": 92,
+          "source": "0.3 V",
+          "tex": "0.3\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Differentiating a complex exponential multiplies it by jω.",
+      "spans": [
+        {
+          "start": 55,
+          "end": 57,
+          "source": "jω",
+          "tex": "j\\omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Divide by v_be.",
+      "spans": [
+        {
+          "start": 10,
+          "end": 14,
+          "source": "v_be",
+          "tex": "v_{\\mathrm{be}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Divide the expressions to obtain I₁/I_T.",
+      "spans": [
+        {
+          "start": 33,
+          "end": 39,
+          "source": "I₁/I_T",
+          "tex": "\\frac{I_1}{I_{\\mathrm T}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Emitter degeneration produces negative feedback: higher current raises emitter voltage, reducing base-emitter voltage for fixed base drive. A divider with sufficiently low Thévenin resistance reduces sensitivity to β.",
+      "spans": [
+        {
+          "start": 215,
+          "end": 216,
+          "source": "β",
+          "tex": "\\beta",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Equivalent resistance of 470 Ω and 1.5 kΩ",
+      "spans": [
+        {
+          "start": 25,
+          "end": 30,
+          "source": "470 Ω",
+          "tex": "470\\,\\Omega",
+          "display": false
+        },
+        {
+          "start": 35,
+          "end": 41,
+          "source": "1.5 kΩ",
+          "tex": "1.5\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Estimate g_m using the simulated bias and compare gain.",
+      "spans": [
+        {
+          "start": 9,
+          "end": 12,
+          "source": "g_m",
+          "tex": "g_m",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Expect a forward-active bias; numerical values differ because V_BE is solved exponentially.",
+      "spans": [
+        {
+          "start": 62,
+          "end": 66,
+          "source": "V_BE",
+          "tex": "V_{\\mathrm{BE}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Factor I: V_S = I(R₁ + … + Rₙ).",
+      "spans": [
+        {
+          "start": 7,
+          "end": 8,
+          "source": "I",
+          "tex": "I",
+          "display": false
+        },
+        {
+          "start": 10,
+          "end": 30,
+          "source": "V_S = I(R₁ + … + Rₙ)",
+          "tex": "V_{\\mathrm S}=I(R_1+\\cdots+R_n)",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "For each branch Iₖ = V/Rₖ; Iₖ is branch current (A).",
+      "spans": [
+        {
+          "start": 16,
+          "end": 25,
+          "source": "Iₖ = V/Rₖ",
+          "tex": "I_k=\\frac{V}{R_k}",
+          "display": false
+        },
+        {
+          "start": 27,
+          "end": 29,
+          "source": "Iₖ",
+          "tex": "I_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "For full-wave rectification the recharge frequency is 100 Hz.",
+      "spans": [
+        {
+          "start": 54,
+          "end": 60,
+          "source": "100 Hz",
+          "tex": "100\\,\\mathrm{Hz}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "For two branches R_eq = R₁R₂/(R₁+R₂), where R₁ and R₂ are their resistances (Ω).",
+      "spans": [
+        {
+          "start": 17,
+          "end": 36,
+          "source": "R_eq = R₁R₂/(R₁+R₂)",
+          "tex": "R_{\\mathrm{eq}}=\\frac{R_1R_2}{R_1+R_2}",
+          "display": false
+        },
+        {
+          "start": 44,
+          "end": 46,
+          "source": "R₁",
+          "tex": "R_1",
+          "display": false
+        },
+        {
+          "start": 51,
+          "end": 53,
+          "source": "R₂",
+          "tex": "R_2",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "G_dB = 20log₁₀|H(jω)|",
+      "spans": [
+        {
+          "start": 0,
+          "end": 21,
+          "source": "G_dB = 20log₁₀|H(jω)|",
+          "tex": "G_{\\mathrm{dB}}=20\\log_{10}|H(j\\omega)|",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "G_dB: voltage magnitude gain (dB).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "G_dB",
+          "tex": "G_{\\mathrm{dB}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Gain at 10 kHz",
+      "spans": [
+        {
+          "start": 8,
+          "end": 14,
+          "source": "10 kHz",
+          "tex": "10\\,\\mathrm{kHz}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "H(jω) = 1/(1+jωRC);  f_c = 1/(2πRC)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 35,
+          "source": "H(jω) = 1/(1+jωRC);  f_c = 1/(2πRC)",
+          "tex": "\\begin{aligned}H(j\\omega)&=\\frac1{1+j\\omega RC}\\\\ f_c&=\\frac1{2\\pi RC}\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "H: complex output/input voltage ratio (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "H",
+          "tex": "H",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "H: complex voltage transfer ratio (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "H",
+          "tex": "H",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I = 24/12 = 2 mA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 16,
+          "source": "I = 24/12 = 2 mA",
+          "tex": "I=\\frac{24}{12}=2\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I = I₁ = I₂ = … = Iₙ",
+      "spans": [
+        {
+          "start": 0,
+          "end": 20,
+          "source": "I = I₁ = I₂ = … = Iₙ",
+          "tex": "I=I_1=I_2=\\cdots=I_n",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "I = V/R = 15/2500 A = 6 mA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 26,
+          "source": "I = V/R = 15/2500 A = 6 mA",
+          "tex": "I=\\frac{V}{R}=\\frac{15}{2500}\\,\\mathrm{A}=6\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I = V/R = 9 V / 3 kΩ = 3 mA, where I is current (A), V voltage (V), R resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 27,
+          "source": "I = V/R = 9 V / 3 kΩ = 3 mA",
+          "tex": "I=\\frac{V}{R}=\\frac{9\\,\\mathrm{V}}{3\\,\\mathrm{k}\\Omega}=3\\,\\mathrm{mA}",
+          "display": false
+        },
+        {
+          "start": 35,
+          "end": 36,
+          "source": "I",
+          "tex": "I",
+          "display": false
+        },
+        {
+          "start": 53,
+          "end": 54,
+          "source": "V",
+          "tex": "V",
+          "display": false
+        },
+        {
+          "start": 68,
+          "end": 69,
+          "source": "R",
+          "tex": "R",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I = V_S/(R₁+R₂), where I is current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 15,
+          "source": "I = V_S/(R₁+R₂)",
+          "tex": "I=\\frac{V_{\\mathrm S}}{R_1+R_2}",
+          "display": false
+        },
+        {
+          "start": 23,
+          "end": 24,
+          "source": "I",
+          "tex": "I",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I = V_S/R_eq = 12 V / 6 kΩ = 2 mA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 33,
+          "source": "I = V_S/R_eq = 12 V / 6 kΩ = 2 mA",
+          "tex": "I=\\frac{V_{\\mathrm S}}{R_{\\mathrm{eq}}}=\\frac{12\\,\\mathrm{V}}{6\\,\\mathrm{k}\\Omega}=2\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I = V_S/R_eq;  Vₖ = IRₖ",
+      "spans": [
+        {
+          "start": 0,
+          "end": 23,
+          "source": "I = V_S/R_eq;  Vₖ = IRₖ",
+          "tex": "\\begin{aligned}I&=\\frac{V_{\\mathrm S}}{R_{\\mathrm{eq}}}\\\\ V_k&=IR_k\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "I: circuit current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "I",
+          "tex": "I",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I: common current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "I",
+          "tex": "I",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I: current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "I",
+          "tex": "I",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_B = (5−0.7)/430 kΩ = 10 µA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 28,
+          "source": "I_B = (5−0.7)/430 kΩ = 10 µA",
+          "tex": "I_B=\\frac{5-0.7}{430\\,\\mathrm{k}\\Omega}=10\\,\\mathrm{\\mu A}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_B = (V_BB−V_BE)/R_B;  V_CE = V_CC−I_C R_C",
+      "spans": [
+        {
+          "start": 0,
+          "end": 43,
+          "source": "I_B = (V_BB−V_BE)/R_B;  V_CE = V_CC−I_C R_C",
+          "tex": "\\begin{aligned}I_B&=\\frac{V_{\\mathrm{BB}}-V_{\\mathrm{BE}}}{R_B}\\\\ V_{\\mathrm{CE}}&=V_{\\mathrm{CC}}-I_C R_C\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "I_B: base current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "I_B",
+          "tex": "I_B",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_C = 100×10 µA = 1 mA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "source": "I_C = 100×10 µA = 1 mA",
+          "tex": "I_C=100\\times10\\,\\mathrm{\\mu A}=1\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_C ≈ βI_B;  I_E = I_C + I_B",
+      "spans": [
+        {
+          "start": 0,
+          "end": 28,
+          "source": "I_C ≈ βI_B;  I_E = I_C + I_B",
+          "tex": "\\begin{aligned}I_C&\\approx\\beta I_B\\\\ I_E&=I_C+I_B\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "I_C: collector current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "I_C",
+          "tex": "I_C",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_C: quiescent collector current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "I_C",
+          "tex": "I_C",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_D = (1 mA/V²)×2²/2 = 2 mA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 27,
+          "source": "I_D = (1 mA/V²)×2²/2 = 2 mA",
+          "tex": "I_D=\\left(1\\,\\frac{\\mathrm{mA}}{\\mathrm V^2}\\right)\\times\\frac{2^2}{2}=2\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_D = (5−0.7)/1 kΩ = 4.3 mA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 27,
+          "source": "I_D = (5−0.7)/1 kΩ = 4.3 mA",
+          "tex": "I_D=\\frac{5-0.7}{1\\,\\mathrm{k}\\Omega}=4.3\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_D = (V_S − V_F)/R",
+      "spans": [
+        {
+          "start": 0,
+          "end": 19,
+          "source": "I_D = (V_S − V_F)/R",
+          "tex": "I_D=\\frac{V_S-V_F}{R}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "I_D = 2 mA and V_OV = 0.5 V. R_D = 5 kΩ, R_L = 5 kΩ; neglect r_o.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 10,
+          "source": "I_D = 2 mA",
+          "tex": "I_D=2\\,\\mathrm{mA}",
+          "display": false
+        },
+        {
+          "start": 15,
+          "end": 27,
+          "source": "V_OV = 0.5 V",
+          "tex": "V_{\\mathrm{OV}}=0.5\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 29,
+          "end": 39,
+          "source": "R_D = 5 kΩ",
+          "tex": "R_D=5\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 41,
+          "end": 51,
+          "source": "R_L = 5 kΩ",
+          "tex": "R_L=5\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 61,
+          "end": 64,
+          "source": "r_o",
+          "tex": "r_o",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_D = I_S [exp(V_D/(ηV_T)) − 1];  V_T = k_B T/q",
+      "spans": [
+        {
+          "start": 0,
+          "end": 47,
+          "source": "I_D = I_S [exp(V_D/(ηV_T)) − 1];  V_T = k_B T/q",
+          "tex": "\\begin{aligned}I_D&=I_S\\left[\\exp\\left(\\frac{V_D}{\\eta V_T}\\right)-1\\right]\\\\ V_T&=\\frac{k_B T}{q}\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "I_D = K V_OV²/2.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 15,
+          "source": "I_D = K V_OV²/2",
+          "tex": "I_D=\\frac{K V_{\\mathrm{OV}}^2}{2}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_D = K(V_OV V_DS − V_DS²/2) (triode);  I_D = K V_OV²/2 (saturation)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 68,
+          "source": "I_D = K(V_OV V_DS − V_DS²/2) (triode);  I_D = K V_OV²/2 (saturation)",
+          "tex": "\\begin{aligned}I_D&=K\\left(V_{\\mathrm{OV}}V_{\\mathrm{DS}}-\\frac{V_{\\mathrm{DS}}^2}{2}\\right)\\quad\\text{(triode)}\\\\ I_D&=\\frac{K V_{\\mathrm{OV}}^2}{2}\\quad\\text{(saturation)}\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "I_D: bias drain current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "I_D",
+          "tex": "I_D",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_D: diode current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "I_D",
+          "tex": "I_D",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_D: drain current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "I_D",
+          "tex": "I_D",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_D: forward current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "I_D",
+          "tex": "I_D",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_E: emitter current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "I_E",
+          "tex": "I_E",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_L = V_out/R_L = 2.4 mA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 24,
+          "source": "I_L = V_out/R_L = 2.4 mA",
+          "tex": "I_{\\mathrm L}=\\frac{V_{\\mathrm{out}}}{R_{\\mathrm L}}=2.4\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_L: approximately constant load current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "I_L",
+          "tex": "I_L",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_S: reverse saturation parameter (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "I_S",
+          "tex": "I_S",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_T = I₁ + I₂ = 4 mA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 20,
+          "source": "I_T = I₁ + I₂ = 4 mA",
+          "tex": "I_{\\mathrm T}=I_1+I_2=4\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_T: total current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "I_T",
+          "tex": "I_{\\mathrm T}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I_test: test current entering the suppressed-source network (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 6,
+          "source": "I_test",
+          "tex": "I_{\\mathrm{test}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Ideal amplifier input draws zero current, so the same current flows through R_f.",
+      "spans": [
+        {
+          "start": 76,
+          "end": 79,
+          "source": "R_f",
+          "tex": "R_f",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "In sinusoidal steady state, phasors encode the magnitude and phase of a signal. A capacitor current leads its voltage by 90°, while an ideal inductor current lags by 90°.",
+      "spans": [
+        {
+          "start": 121,
+          "end": 124,
+          "source": "90°",
+          "tex": "90^\\circ",
+          "display": false
+        },
+        {
+          "start": 166,
+          "end": 169,
+          "source": "90°",
+          "tex": "90^\\circ",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Increasing a resistance increases R_eq, reducing I = V_S/R_eq for fixed V_S.",
+      "spans": [
+        {
+          "start": 34,
+          "end": 38,
+          "source": "R_eq",
+          "tex": "R_{\\mathrm{eq}}",
+          "display": false
+        },
+        {
+          "start": 49,
+          "end": 61,
+          "source": "I = V_S/R_eq",
+          "tex": "I=\\frac{V_{\\mathrm S}}{R_{\\mathrm{eq}}}",
+          "display": false
+        },
+        {
+          "start": 72,
+          "end": 75,
+          "source": "V_S",
+          "tex": "V_{\\mathrm S}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Input current I = V_in/R_in (A), where V_in is input voltage (V).",
+      "spans": [
+        {
+          "start": 14,
+          "end": 27,
+          "source": "I = V_in/R_in",
+          "tex": "I=\\frac{V_{\\mathrm{in}}}{R_{\\mathrm{in}}}",
+          "display": false
+        },
+        {
+          "start": 39,
+          "end": 43,
+          "source": "V_in",
+          "tex": "V_{\\mathrm{in}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Inverting A_v = −10/2 = −5; output = −5×0.4 = −2 V.",
+      "spans": [
+        {
+          "start": 10,
+          "end": 26,
+          "source": "A_v = −10/2 = −5",
+          "tex": "A_v=-\\frac{10}{2}=-5",
+          "display": false
+        },
+        {
+          "start": 28,
+          "end": 50,
+          "source": "output = −5×0.4 = −2 V",
+          "tex": "\\text{output}=-5\\times0.4=-2\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I₁ = 12/4 = 3 mA; I₂ = 12/12 = 1 mA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 16,
+          "source": "I₁ = 12/4 = 3 mA",
+          "tex": "I_1=\\frac{12}{4}=3\\,\\mathrm{mA}",
+          "display": false
+        },
+        {
+          "start": 18,
+          "end": 35,
+          "source": "I₂ = 12/12 = 1 mA",
+          "tex": "I_2=\\frac{12}{12}=1\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I₁ = I_T R₂/(R₁+R₂)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 19,
+          "source": "I₁ = I_T R₂/(R₁+R₂)",
+          "tex": "I_1=I_{\\mathrm T}\\frac{R_2}{R_1+R_2}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "I₁ = V/R₁ and I_T = V(1/R₁+1/R₂), where V is the common voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 9,
+          "source": "I₁ = V/R₁",
+          "tex": "I_1=\\frac{V}{R_1}",
+          "display": false
+        },
+        {
+          "start": 14,
+          "end": 32,
+          "source": "I_T = V(1/R₁+1/R₂)",
+          "tex": "I_{\\mathrm T}=V\\left(\\frac1{R_1}+\\frac1{R_2}\\right)",
+          "display": false
+        },
+        {
+          "start": 40,
+          "end": 41,
+          "source": "V",
+          "tex": "V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "I₁: branch 1 current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "I₁",
+          "tex": "I_1",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Iₖ = V/Rₖ;  Pₖ = V²/Rₖ",
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "source": "Iₖ = V/Rₖ;  Pₖ = V²/Rₖ",
+          "tex": "\\begin{aligned}I_k&=\\frac{V}{R_k}\\\\P_k&=\\frac{V^2}{R_k}\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "Iₖ: branch current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "Iₖ",
+          "tex": "I_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Iₖ: current through resistor k (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "Iₖ",
+          "tex": "I_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Iₖ: signed branch current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "Iₖ",
+          "tex": "I_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "K: model parameter (A/V²).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "K",
+          "tex": "K",
+          "display": false
+        },
+        {
+          "start": 20,
+          "end": 24,
+          "source": "A/V²",
+          "tex": "\\frac{\\mathrm A}{\\mathrm V^2}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "K: process/geometry parameter μC_ox W/L (A/V²).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "K",
+          "tex": "K",
+          "display": false
+        },
+        {
+          "start": 30,
+          "end": 39,
+          "source": "μC_ox W/L",
+          "tex": "\\mu C_{\\mathrm{ox}}\\frac{W}{L}",
+          "display": false
+        },
+        {
+          "start": 41,
+          "end": 45,
+          "source": "A/V²",
+          "tex": "\\frac{\\mathrm A}{\\mathrm V^2}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "KCL forces it through the capacitor: v_in/R = −C dv_o/dt.",
+      "spans": [
+        {
+          "start": 37,
+          "end": 56,
+          "source": "v_in/R = −C dv_o/dt",
+          "tex": "\\frac{v_{\\mathrm{in}}}{R}=-C\\frac{\\mathrm d v_o}{\\mathrm dt}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "KCL gives I_T = Σ Iₖ, where I_T is source current (A).",
+      "spans": [
+        {
+          "start": 10,
+          "end": 20,
+          "source": "I_T = Σ Iₖ",
+          "tex": "I_{\\mathrm T}=\\sum_k I_k",
+          "display": false
+        },
+        {
+          "start": 28,
+          "end": 31,
+          "source": "I_T",
+          "tex": "I_{\\mathrm T}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "KCL: 5+2−3−I₄ = 0, where I₄ is the unknown outgoing current (mA). I₄ = 4 mA.",
+      "spans": [
+        {
+          "start": 5,
+          "end": 17,
+          "source": "5+2−3−I₄ = 0",
+          "tex": "5+2-3-I_4=0",
+          "display": false
+        },
+        {
+          "start": 25,
+          "end": 27,
+          "source": "I₄",
+          "tex": "I_4",
+          "display": false
+        },
+        {
+          "start": 66,
+          "end": 75,
+          "source": "I₄ = 4 mA",
+          "tex": "I_4=4\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "KVL around the loop: V_S = V₁ + … + Vₙ; V_S is source voltage and Vₖ is each resistor drop (V).",
+      "spans": [
+        {
+          "start": 21,
+          "end": 38,
+          "source": "V_S = V₁ + … + Vₙ",
+          "tex": "V_{\\mathrm S}=V_1+\\cdots+V_n",
+          "display": false
+        },
+        {
+          "start": 40,
+          "end": 43,
+          "source": "V_S",
+          "tex": "V_{\\mathrm S}",
+          "display": false
+        },
+        {
+          "start": 66,
+          "end": 68,
+          "source": "Vₖ",
+          "tex": "V_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "KVL: 12 − 2 − 4 − 6 = 0 V.",
+      "spans": [
+        {
+          "start": 5,
+          "end": 25,
+          "source": "12 − 2 − 4 − 6 = 0 V",
+          "tex": "12-2-4-6=0\\,\\mathrm{V}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "KVL: 15−3−5−V₃ = 0, where V₃ is the unknown drop (V). V₃ = 7 V.",
+      "spans": [
+        {
+          "start": 5,
+          "end": 18,
+          "source": "15−3−5−V₃ = 0",
+          "tex": "15-3-5-V_3=0",
+          "display": false
+        },
+        {
+          "start": 26,
+          "end": 28,
+          "source": "V₃",
+          "tex": "V_3",
+          "display": false
+        },
+        {
+          "start": 54,
+          "end": 62,
+          "source": "V₃ = 7 V",
+          "tex": "V_3=7\\,\\mathrm{V}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "L: inductance (H).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "L",
+          "tex": "L",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "L: loop gain (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "L",
+          "tex": "L",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Locate the frequency where magnitude reaches −3 dB and phase −45°.",
+      "spans": [
+        {
+          "start": 45,
+          "end": 50,
+          "source": "−3 dB",
+          "tex": "-3\\,\\mathrm{dB}",
+          "display": false
+        },
+        {
+          "start": 61,
+          "end": 65,
+          "source": "−45°",
+          "tex": "-45^\\circ",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "NPN, emitter grounded, V_BB = 5 V, R_B = 430 kΩ, β = 100, V_BE = 0.7 V, V_CC = 12 V and R_C = 4 kΩ.",
+      "spans": [
+        {
+          "start": 23,
+          "end": 33,
+          "source": "V_BB = 5 V",
+          "tex": "V_{\\mathrm{BB}}=5\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 35,
+          "end": 47,
+          "source": "R_B = 430 kΩ",
+          "tex": "R_B=430\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 49,
+          "end": 56,
+          "source": "β = 100",
+          "tex": "\\beta=100",
+          "display": false
+        },
+        {
+          "start": 58,
+          "end": 70,
+          "source": "V_BE = 0.7 V",
+          "tex": "V_{\\mathrm{BE}}=0.7\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 72,
+          "end": 83,
+          "source": "V_CC = 12 V",
+          "tex": "V_{\\mathrm{CC}}=12\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 88,
+          "end": 98,
+          "source": "R_C = 4 kΩ",
+          "tex": "R_C=4\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Negative sign denotes 180° inversion.",
+      "spans": [
+        {
+          "start": 22,
+          "end": 26,
+          "source": "180°",
+          "tex": "180^\\circ",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Non-inverting A_v = 1+10/2 = 6; output = 6×0.4 = 2.4 V.",
+      "spans": [
+        {
+          "start": 14,
+          "end": 30,
+          "source": "A_v = 1+10/2 = 6",
+          "tex": "A_v=1+\\frac{10}2=6",
+          "display": false
+        },
+        {
+          "start": 32,
+          "end": 54,
+          "source": "output = 6×0.4 = 2.4 V",
+          "tex": "\\text{output}=6\\times0.4=2.4\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Open-circuit V_th = 10 × 3/(2+3) = 6 V.",
+      "spans": [
+        {
+          "start": 13,
+          "end": 38,
+          "source": "V_th = 10 × 3/(2+3) = 6 V",
+          "tex": "V_{\\mathrm{th}}=10\\times\\frac3{2+3}=6\\,\\mathrm{V}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Output voltage after 20 ms",
+      "spans": [
+        {
+          "start": 21,
+          "end": 26,
+          "source": "20 ms",
+          "tex": "20\\,\\mathrm{ms}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "P = I²R also gives 27 mW.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 7,
+          "source": "P = I²R",
+          "tex": "P=I^2R",
+          "display": false
+        },
+        {
+          "start": 19,
+          "end": 24,
+          "source": "27 mW",
+          "tex": "27\\,\\mathrm{mW}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "P = VI = 15 × 6 mW = 90 mW.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 26,
+          "source": "P = VI = 15 × 6 mW = 90 mW",
+          "tex": "P=VI=15\\times6\\,\\mathrm{mW}=90\\,\\mathrm{mW}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "P = VI = 9 V × 3 mA = 27 mW, where P is power (W).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 27,
+          "source": "P = VI = 9 V × 3 mA = 27 mW",
+          "tex": "P=VI=9\\,\\mathrm{V}\\times3\\,\\mathrm{mA}=27\\,\\mathrm{mW}",
+          "display": false
+        },
+        {
+          "start": 35,
+          "end": 36,
+          "source": "P",
+          "tex": "P",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "P = VI = I²R = V²/R",
+      "spans": [
+        {
+          "start": 0,
+          "end": 19,
+          "source": "P = VI = I²R = V²/R",
+          "tex": "P=VI=I^2R=\\frac{V^2}{R}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "P = V²/R = 225/2500 W = 90 mW.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 29,
+          "source": "P = V²/R = 225/2500 W = 90 mW",
+          "tex": "P=\\frac{V^2}{R}=\\frac{225}{2500}\\,\\mathrm{W}=90\\,\\mathrm{mW}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "P: absorbed power (W).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "P",
+          "tex": "P",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "P_S = V_S I = 48 mW.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 19,
+          "source": "P_S = V_S I = 48 mW",
+          "tex": "P_{\\mathrm S}=V_{\\mathrm S}I=48\\,\\mathrm{mW}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "P_S: power delivered by source (W).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "P_S",
+          "tex": "P_{\\mathrm S}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Passband gain ≈ 5 (13.98 dB); at 1 kHz ≈ 3.54 (10.97 dB).",
+      "spans": [
+        {
+          "start": 14,
+          "end": 28,
+          "source": "≈ 5 (13.98 dB)",
+          "tex": "\\approx5\\ (13.98\\,\\mathrm{dB})",
+          "display": false
+        },
+        {
+          "start": 33,
+          "end": 38,
+          "source": "1 kHz",
+          "tex": "1\\,\\mathrm{kHz}",
+          "display": false
+        },
+        {
+          "start": 39,
+          "end": 56,
+          "source": "≈ 3.54 (10.97 dB)",
+          "tex": "\\approx3.54\\ (10.97\\,\\mathrm{dB})",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Period T = 1/f (s).",
+      "spans": [
+        {
+          "start": 7,
+          "end": 14,
+          "source": "T = 1/f",
+          "tex": "T=\\frac1f",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Power in R₁",
+      "spans": [
+        {
+          "start": 9,
+          "end": 11,
+          "source": "R₁",
+          "tex": "R_1",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Power in R₂",
+      "spans": [
+        {
+          "start": 9,
+          "end": 11,
+          "source": "R₂",
+          "tex": "R_2",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Power in R₃",
+      "spans": [
+        {
+          "start": 9,
+          "end": 11,
+          "source": "R₃",
+          "tex": "R_3",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Pₖ = I²Rₖ: with mA and kΩ, the result is in mW. 4 × 2.2 = 8.8; 4 × 3.3 = 13.2; 4 × 6.5 = 26 mW.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 9,
+          "source": "Pₖ = I²Rₖ",
+          "tex": "P_k=I^2R_k",
+          "display": false
+        },
+        {
+          "start": 48,
+          "end": 61,
+          "source": "4 × 2.2 = 8.8",
+          "tex": "4\\times2.2=8.8",
+          "display": false
+        },
+        {
+          "start": 63,
+          "end": 77,
+          "source": "4 × 3.3 = 13.2",
+          "tex": "4\\times3.3=13.2",
+          "display": false
+        },
+        {
+          "start": 79,
+          "end": 94,
+          "source": "4 × 6.5 = 26 mW",
+          "tex": "4\\times6.5=26\\,\\mathrm{mW}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Pₖ: branch power (W).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "Pₖ",
+          "tex": "P_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Pₖ: power dissipated by resistor k (W).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "Pₖ",
+          "tex": "P_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Q: electric charge (C).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "Q",
+          "tex": "Q",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R: filter resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "R",
+          "tex": "R",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R: input resistor (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "R",
+          "tex": "R",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R: resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "R",
+          "tex": "R",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R: series resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "R",
+          "tex": "R",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "RC = 10000×10⁻⁶ = 0.01 s.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 24,
+          "source": "RC = 10000×10⁻⁶ = 0.01 s",
+          "tex": "RC=10000\\times10^{-6}=0.01\\,\\mathrm s",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_B: base resistor (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "R_B",
+          "tex": "R_B",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_C || R_L = 1 kΩ. A_v = −0.04×1000 = −40.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 17,
+          "source": "R_C || R_L = 1 kΩ",
+          "tex": "R_C\\parallel R_L=1\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 19,
+          "end": 41,
+          "source": "A_v = −0.04×1000 = −40",
+          "tex": "A_v=-0.04\\times1000=-40",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_C: collector resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "R_C",
+          "tex": "R_C",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_C: collector resistor (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "R_C",
+          "tex": "R_C",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_D || R_L = 2.5 kΩ.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 19,
+          "source": "R_D || R_L = 2.5 kΩ",
+          "tex": "R_D\\parallel R_L=2.5\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_D: drain resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "R_D",
+          "tex": "R_D",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_D: drain resistor (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "R_D",
+          "tex": "R_D",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_L: AC load (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "R_L",
+          "tex": "R_L",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_L: AC load resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "R_L",
+          "tex": "R_L",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_ab: resistance connecting nodes a and b (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "R_ab",
+          "tex": "R_{ab}",
+          "display": false
+        },
+        {
+          "start": 34,
+          "end": 41,
+          "source": "a and b",
+          "tex": "a\\ \\text{and}\\ b",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_eq = (4 × 12)/(4 + 12) = 3 kΩ.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 31,
+          "source": "R_eq = (4 × 12)/(4 + 12) = 3 kΩ",
+          "tex": "R_{\\mathrm{eq}}=\\frac{4\\times12}{4+12}=3\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_eq = 2.2 + 3.3 + 6.5 = 12 kΩ.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 30,
+          "source": "R_eq = 2.2 + 3.3 + 6.5 = 12 kΩ",
+          "tex": "R_{\\mathrm{eq}}=2.2+3.3+6.5=12\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_eq = 3+2 = 5 kΩ; I_T = 18/5 = 3.6 mA.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 17,
+          "source": "R_eq = 3+2 = 5 kΩ",
+          "tex": "R_{\\mathrm{eq}}=3+2=5\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 19,
+          "end": 38,
+          "source": "I_T = 18/5 = 3.6 mA",
+          "tex": "I_{\\mathrm T}=\\frac{18}{5}=3.6\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_eq = 470 Ω + 1500 Ω = 1970 Ω = 1.97 kΩ.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 40,
+          "source": "R_eq = 470 Ω + 1500 Ω = 1970 Ω = 1.97 kΩ",
+          "tex": "R_{\\mathrm{eq}}=470\\,\\Omega+1500\\,\\Omega=1970\\,\\Omega=1.97\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_eq = R₁ + R₂ + R₃ = 1 + 2 + 3 = 6 kΩ.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 38,
+          "source": "R_eq = R₁ + R₂ + R₃ = 1 + 2 + 3 = 6 kΩ",
+          "tex": "R_{\\mathrm{eq}}=R_1+R_2+R_3=1+2+3=6\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_eq = Σ Rₖ",
+      "spans": [
+        {
+          "start": 0,
+          "end": 11,
+          "source": "R_eq = Σ Rₖ",
+          "tex": "R_{\\mathrm{eq}}=\\sum_{k=1}^{n}R_k",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "R_eq: equivalent resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "R_eq",
+          "tex": "R_{\\mathrm{eq}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_f: feedback resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "R_f",
+          "tex": "R_f",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_f: feedback resistor (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "R_f",
+          "tex": "R_f",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_f: resistor from output to inverting input (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "R_f",
+          "tex": "R_f",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_g: ground-leg resistor (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "R_g",
+          "tex": "R_g",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_g: resistor from inverting input to ground (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "R_g",
+          "tex": "R_g",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_in: input resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "R_in",
+          "tex": "R_{\\mathrm{in}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_lower = R₂R_L/(R₂+R_L) = 6×3/9 = 2 kΩ.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 39,
+          "source": "R_lower = R₂R_L/(R₂+R_L) = 6×3/9 = 2 kΩ",
+          "tex": "R_{\\mathrm{lower}}=\\frac{R_2R_{\\mathrm L}}{R_2+R_{\\mathrm L}}=\\frac{6\\times3}{9}=2\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_th = 2×3/(2+3) = 1.2 kΩ.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 25,
+          "source": "R_th = 2×3/(2+3) = 1.2 kΩ",
+          "tex": "R_{\\mathrm{th}}=\\frac{2\\times3}{2+3}=1.2\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R_th: equivalent resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "R_th",
+          "tex": "R_{\\mathrm{th}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Rearrange to I = V/R or R = V/I.",
+      "spans": [
+        {
+          "start": 13,
+          "end": 20,
+          "source": "I = V/R",
+          "tex": "I=\\frac{V}{R}",
+          "display": false
+        },
+        {
+          "start": 24,
+          "end": 31,
+          "source": "R = V/I",
+          "tex": "R=\\frac{V}{I}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Run .op separately to obtain I_C; then run AC and inspect V(c).",
+      "spans": [
+        {
+          "start": 29,
+          "end": 32,
+          "source": "I_C",
+          "tex": "I_C",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Run .op. Compare with a replacement 6 V source in series with 1.2 kΩ resistance and the same load.",
+      "spans": [
+        {
+          "start": 36,
+          "end": 39,
+          "source": "6 V",
+          "tex": "6\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 62,
+          "end": 68,
+          "source": "1.2 kΩ",
+          "tex": "1.2\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R₁, R₂: parallel branch resistances (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "R₁",
+          "tex": "R_1",
+          "display": false
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "source": "R₂",
+          "tex": "R_2",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R₁: upper resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "R₁",
+          "tex": "R_1",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "R₂: lower resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "R₂",
+          "tex": "R_2",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Rₖ: branch resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "Rₖ",
+          "tex": "R_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Rₖ: resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "Rₖ",
+          "tex": "R_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Rₖ: resistance of resistor k (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "Rₖ",
+          "tex": "R_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Set the independent ideal source to 0 V (short). Both resistors now connect from midpoint to ground.",
+      "spans": [
+        {
+          "start": 36,
+          "end": 39,
+          "source": "0 V",
+          "tex": "0\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Since dV_OV/dV_GS = 1, differentiating gives g_m = K V_OV.",
+      "spans": [
+        {
+          "start": 6,
+          "end": 21,
+          "source": "dV_OV/dV_GS = 1",
+          "tex": "\\frac{\\mathrm d V_{\\mathrm{OV}}}{\\mathrm d V_{\\mathrm{GS}}}=1",
+          "display": false
+        },
+        {
+          "start": 45,
+          "end": 57,
+          "source": "g_m = K V_OV",
+          "tex": "g_m=K V_{\\mathrm{OV}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Source grounded, V_GS = 3 V, V_TH = 1 V, K = 1 mA/V², V_DD = 10 V, R_D = 2 kΩ. Assume saturation first.",
+      "spans": [
+        {
+          "start": 17,
+          "end": 27,
+          "source": "V_GS = 3 V",
+          "tex": "V_{\\mathrm{GS}}=3\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 29,
+          "end": 39,
+          "source": "V_TH = 1 V",
+          "tex": "V_{\\mathrm{TH}}=1\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 41,
+          "end": 52,
+          "source": "K = 1 mA/V²",
+          "tex": "K=1\\,\\frac{\\mathrm{mA}}{\\mathrm V^2}",
+          "display": false
+        },
+        {
+          "start": 54,
+          "end": 65,
+          "source": "V_DD = 10 V",
+          "tex": "V_{\\mathrm{DD}}=10\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 67,
+          "end": 77,
+          "source": "R_D = 2 kΩ",
+          "tex": "R_D=2\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Starting from H = 1/(1+j f/f_c), take the magnitude.",
+      "spans": [
+        {
+          "start": 14,
+          "end": 31,
+          "source": "H = 1/(1+j f/f_c)",
+          "tex": "H=\\frac1{1+j\\frac f{f_c}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Substitute V = IR into P = VI.",
+      "spans": [
+        {
+          "start": 11,
+          "end": 17,
+          "source": "V = IR",
+          "tex": "V=IR",
+          "display": false
+        },
+        {
+          "start": 23,
+          "end": 29,
+          "source": "P = VI",
+          "tex": "P=VI",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "T = 1/50 = 0.02 s = 20 ms.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 25,
+          "source": "T = 1/50 = 0.02 s = 20 ms",
+          "tex": "T=\\frac1{50}=0.02\\,\\mathrm{s}=20\\,\\mathrm{ms}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "T: absolute temperature (K).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "T",
+          "tex": "T",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "The RC low-pass has one pole and asymptotic high-frequency roll-off of −20 dB per decade.",
+      "spans": [
+        {
+          "start": 71,
+          "end": 88,
+          "source": "−20 dB per decade",
+          "tex": "-20\\,\\frac{\\mathrm{dB}}{\\text{decade}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "The R₂ branch carries 1.2 mA; KCL: 1.2 + 2.4 = 3.6 mA.",
+      "spans": [
+        {
+          "start": 4,
+          "end": 6,
+          "source": "R₂",
+          "tex": "R_2",
+          "display": false
+        },
+        {
+          "start": 22,
+          "end": 28,
+          "source": "1.2 mA",
+          "tex": "1.2\\,\\mathrm{mA}",
+          "display": false
+        },
+        {
+          "start": 35,
+          "end": 53,
+          "source": "1.2 + 2.4 = 3.6 mA",
+          "tex": "1.2+2.4=3.6\\,\\mathrm{mA}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "The asymptotic slope above cutoff is −20 dB/decade.",
+      "spans": [
+        {
+          "start": 37,
+          "end": 50,
+          "source": "−20 dB/decade",
+          "tex": "-20\\,\\frac{\\mathrm{dB}}{\\text{decade}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "The collector voltage 8 V exceeds the base voltage 0.7 V, so the active assumption is consistent.",
+      "spans": [
+        {
+          "start": 22,
+          "end": 25,
+          "source": "8 V",
+          "tex": "8\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 51,
+          "end": 56,
+          "source": "0.7 V",
+          "tex": "0.7\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "The resistor current equals v_in/R.",
+      "spans": [
+        {
+          "start": 28,
+          "end": 34,
+          "source": "v_in/R",
+          "tex": "\\frac{v_{\\mathrm{in}}}{R}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Therefore I_T = VΣ(1/Rₖ) = V/R_eq.",
+      "spans": [
+        {
+          "start": 10,
+          "end": 33,
+          "source": "I_T = VΣ(1/Rₖ) = V/R_eq",
+          "tex": "I_{\\mathrm T}=V\\sum_k\\frac{1}{R_k}=\\frac{V}{R_{\\mathrm{eq}}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Unloaded 8 V; loaded 6 V.",
+      "spans": [
+        {
+          "start": 9,
+          "end": 12,
+          "source": "8 V",
+          "tex": "8\\,\\mathrm V",
+          "display": false
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "source": "6 V",
+          "tex": "6\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Use I = V/R to obtain the voltage-only expression.",
+      "spans": [
+        {
+          "start": 4,
+          "end": 11,
+          "source": "I = V/R",
+          "tex": "I=\\frac{V}{R}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Use an ideal op-amp with ample supply headroom; R_in = R_g = 2 kΩ and R_f = 10 kΩ. Input is 0.4 V.",
+      "spans": [
+        {
+          "start": 48,
+          "end": 65,
+          "source": "R_in = R_g = 2 kΩ",
+          "tex": "R_{\\mathrm{in}}=R_g=2\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 70,
+          "end": 81,
+          "source": "R_f = 10 kΩ",
+          "tex": "R_f=10\\,\\mathrm{k}\\Omega",
+          "display": false
+        },
+        {
+          "start": 92,
+          "end": 97,
+          "source": "0.4 V",
+          "tex": "0.4\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Use complex voltage division H = Z_C/(R+Z_C).",
+      "spans": [
+        {
+          "start": 29,
+          "end": 44,
+          "source": "H = Z_C/(R+Z_C)",
+          "tex": "H=\\frac{Z_C}{R+Z_C}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Use the established non-inverting gain relation; select R_g = 10 kΩ and solve for the feedback resistor.",
+      "spans": [
+        {
+          "start": 56,
+          "end": 67,
+          "source": "R_g = 10 kΩ",
+          "tex": "R_g=10\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Using Vₖ = IRₖ, V_S = IR₁ + … + IRₙ.",
+      "spans": [
+        {
+          "start": 6,
+          "end": 14,
+          "source": "Vₖ = IRₖ",
+          "tex": "V_k=IR_k",
+          "display": false
+        },
+        {
+          "start": 16,
+          "end": 35,
+          "source": "V_S = IR₁ + … + IRₙ",
+          "tex": "V_{\\mathrm S}=IR_1+\\cdots+IR_n",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V = IR",
+      "spans": [
+        {
+          "start": 0,
+          "end": 6,
+          "source": "V = IR",
+          "tex": "V=IR",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "V = V₁ = … = Vₙ",
+      "spans": [
+        {
+          "start": 0,
+          "end": 15,
+          "source": "V = V₁ = … = Vₙ",
+          "tex": "V=V_1=\\cdots=V_n",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "V = W/Q;  I = dQ/dt",
+      "spans": [
+        {
+          "start": 0,
+          "end": 19,
+          "source": "V = W/Q;  I = dQ/dt",
+          "tex": "\\begin{aligned}V&=\\frac{W}{Q}\\\\ I&=\\frac{\\mathrm{d}Q}{\\mathrm{d}t}\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "V(out) ≈ −2 V; V(neg) is near zero.",
+      "spans": [
+        {
+          "start": 7,
+          "end": 13,
+          "source": "≈ −2 V",
+          "tex": "\\approx -2\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V: potential difference (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "V",
+          "tex": "V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V: resistor voltage drop (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "V",
+          "tex": "V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V: shared voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "V",
+          "tex": "V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V: voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "V",
+          "tex": "V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V: voltage across the network (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "V",
+          "tex": "V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_+, V_−: non-inverting and inverting input potentials (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "V_+",
+          "tex": "V_+",
+          "display": false
+        },
+        {
+          "start": 5,
+          "end": 8,
+          "source": "V_−",
+          "tex": "V_-",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_BB: base supply (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_BB",
+          "tex": "V_{\\mathrm{BB}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_BE and β are approximate; use the actual transistor model for simulation.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_BE",
+          "tex": "V_{\\mathrm{BE}}",
+          "display": false
+        },
+        {
+          "start": 9,
+          "end": 10,
+          "source": "β",
+          "tex": "\\beta",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_BE: base-emitter voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_BE",
+          "tex": "V_{\\mathrm{BE}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_CC: collector supply (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_CC",
+          "tex": "V_{\\mathrm{CC}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_CE = 12−1 mA×4 kΩ = 8 V.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 25,
+          "source": "V_CE = 12−1 mA×4 kΩ = 8 V",
+          "tex": "V_{\\mathrm{CE}}=12-1\\,\\mathrm{mA}\\times4\\,\\mathrm{k}\\Omega=8\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_CE: collector-emitter voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_CE",
+          "tex": "V_{\\mathrm{CE}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_D: anode-to-cathode voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "V_D",
+          "tex": "V_D",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_DD: drain supply (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_DD",
+          "tex": "V_{\\mathrm{DD}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_DS = 10−2 mA×2 kΩ = 6 V.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 25,
+          "source": "V_DS = 10−2 mA×2 kΩ = 6 V",
+          "tex": "V_{\\mathrm{DS}}=10-2\\,\\mathrm{mA}\\times2\\,\\mathrm{k}\\Omega=6\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_DS = V_DD − I_D R_D",
+      "spans": [
+        {
+          "start": 0,
+          "end": 21,
+          "source": "V_DS = V_DD − I_D R_D",
+          "tex": "V_{\\mathrm{DS}}=V_{\\mathrm{DD}}-I_D R_D",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "V_DS ≥ V_OV and V_OV > 0, so saturation is consistent.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 11,
+          "source": "V_DS ≥ V_OV",
+          "tex": "V_{\\mathrm{DS}}\\ge V_{\\mathrm{OV}}",
+          "display": false
+        },
+        {
+          "start": 16,
+          "end": 24,
+          "source": "V_OV > 0",
+          "tex": "V_{\\mathrm{OV}}>0",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_DS: drain-source voltage (V), source grounded.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_DS",
+          "tex": "V_{\\mathrm{DS}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_DS: drain-source voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_DS",
+          "tex": "V_{\\mathrm{DS}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_F: assumed forward drop (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "V_F",
+          "tex": "V_F",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_F: individual forward drop (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "V_F",
+          "tex": "V_F",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_GS: gate-to-source voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_GS",
+          "tex": "V_{\\mathrm{GS}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_OV = 3−1 = 2 V.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 16,
+          "source": "V_OV = 3−1 = 2 V",
+          "tex": "V_{\\mathrm{OV}}=3-1=2\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_OV = V_GS − V_TH",
+      "spans": [
+        {
+          "start": 0,
+          "end": 18,
+          "source": "V_OV = V_GS − V_TH",
+          "tex": "V_{\\mathrm{OV}}=V_{\\mathrm{GS}}-V_{\\mathrm{TH}}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "V_OV: bias overdrive (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_OV",
+          "tex": "V_{\\mathrm{OV}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_OV: overdrive voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_OV",
+          "tex": "V_{\\mathrm{OV}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_S − Σ Vₖ = 0;  Pₖ = I²Rₖ;  P_S = V_S I",
+      "spans": [
+        {
+          "start": 0,
+          "end": 40,
+          "source": "V_S − Σ Vₖ = 0;  Pₖ = I²Rₖ;  P_S = V_S I",
+          "tex": "\\begin{aligned}V_{\\mathrm S}-\\sum_kV_k&=0\\\\ P_k&=I^2R_k\\\\ P_{\\mathrm S}&=V_{\\mathrm S}I\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "V_S: source voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "V_S",
+          "tex": "V_{\\mathrm S}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_T: thermal voltage (V), about 26 mV near room temperature.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "V_T",
+          "tex": "V_T",
+          "display": false
+        },
+        {
+          "start": 32,
+          "end": 37,
+          "source": "26 mV",
+          "tex": "26\\,\\mathrm{mV}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_T: thermal voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "V_T",
+          "tex": "V_T",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_TH: threshold voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_TH",
+          "tex": "V_{\\mathrm{TH}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_a: unknown node potential (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "V_a",
+          "tex": "V_a",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_b: adjacent node potential (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "V_b",
+          "tex": "V_b",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_o = A_OL(V_+ − V_−)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 21,
+          "source": "V_o = A_OL(V_+ − V_−)",
+          "tex": "V_o=A_{\\mathrm{OL}}(V_+-V_-)",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "V_o = −IR_f. Divide V_o by V_in.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 11,
+          "source": "V_o = −IR_f",
+          "tex": "V_o=-IR_f",
+          "display": false
+        },
+        {
+          "start": 20,
+          "end": 23,
+          "source": "V_o",
+          "tex": "V_o",
+          "display": false
+        },
+        {
+          "start": 27,
+          "end": 31,
+          "source": "V_in",
+          "tex": "V_{\\mathrm{in}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_o: output voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "V_o",
+          "tex": "V_o",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_oc: open-circuit output (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_oc",
+          "tex": "V_{\\mathrm{oc}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_out = IR₂. Substitute I.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 11,
+          "source": "V_out = IR₂",
+          "tex": "V_{\\mathrm{out}}=IR_2",
+          "display": false
+        },
+        {
+          "start": 24,
+          "end": 25,
+          "source": "I",
+          "tex": "I",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_out = I_T × R_lower = 7.2 V.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 29,
+          "source": "V_out = I_T × R_lower = 7.2 V",
+          "tex": "V_{\\mathrm{out}}=I_{\\mathrm T}\\times R_{\\mathrm{lower}}=7.2\\,\\mathrm{V}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_out = V_S R₂/(R₁+R₂)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "source": "V_out = V_S R₂/(R₁+R₂)",
+          "tex": "V_{\\mathrm{out}}=V_{\\mathrm S}\\frac{R_2}{R_1+R_2}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "V_out: output voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "source": "V_out",
+          "tex": "V_{\\mathrm{out}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_p: peak voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "V_p",
+          "tex": "V_{\\mathrm p}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_pk,in: AC input peak (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 7,
+          "source": "V_pk,in",
+          "tex": "V_{\\mathrm{pk,in}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_pk,out ≈ V_pk,in − 2V_F;  ΔV ≈ I_L/(2fC)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 42,
+          "source": "V_pk,out ≈ V_pk,in − 2V_F;  ΔV ≈ I_L/(2fC)",
+          "tex": "\\begin{aligned}V_{\\mathrm{pk,out}}&\\approx V_{\\mathrm{pk,in}}-2V_F\\\\ \\Delta V&\\approx\\frac{I_L}{2fC}\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "V_pk,out: approximate rectified peak (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 8,
+          "source": "V_pk,out",
+          "tex": "V_{\\mathrm{pk,out}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_rms = 10/√2 = 7.071 V.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 23,
+          "source": "V_rms = 10/√2 = 7.071 V",
+          "tex": "V_{\\mathrm{rms}}=\\frac{10}{\\sqrt2}=7.071\\,\\mathrm{V}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_rms = √[(1/T)∫₀ᵀ v²(t) dt]; average sin² over a cycle is 1/2.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 28,
+          "source": "V_rms = √[(1/T)∫₀ᵀ v²(t) dt]",
+          "tex": "V_{\\mathrm{rms}}=\\sqrt{\\frac1T\\int_0^T v^2(t)\\,\\mathrm dt}",
+          "display": false
+        },
+        {
+          "start": 38,
+          "end": 42,
+          "source": "sin²",
+          "tex": "\\sin^2",
+          "display": false
+        },
+        {
+          "start": 59,
+          "end": 62,
+          "source": "1/2",
+          "tex": "\\frac12",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_rms: root-mean-square voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "source": "V_rms",
+          "tex": "V_{\\mathrm{rms}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_test: test terminal voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 6,
+          "source": "V_test",
+          "tex": "V_{\\mathrm{test}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_th = V_oc;  R_th = V_test/I_test",
+      "spans": [
+        {
+          "start": 0,
+          "end": 34,
+          "source": "V_th = V_oc;  R_th = V_test/I_test",
+          "tex": "\\begin{aligned}V_{\\mathrm{th}}&=V_{\\mathrm{oc}}\\\\ R_{\\mathrm{th}}&=\\frac{V_{\\mathrm{test}}}{I_{\\mathrm{test}}}\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "V_th: Thévenin source voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "V_th",
+          "tex": "V_{\\mathrm{th}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_− = V_o R_g/(R_g+R_f).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 23,
+          "source": "V_− = V_o R_g/(R_g+R_f)",
+          "tex": "V_-=V_o\\frac{R_g}{R_g+R_f}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V_− ≈ V_+ = V_in. Rearrange.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 16,
+          "source": "V_− ≈ V_+ = V_in",
+          "tex": "V_-\\approx V_+=V_{\\mathrm{in}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Validate full-scale 2.5 V, cutoff and real op-amp limitations.",
+      "spans": [
+        {
+          "start": 20,
+          "end": 25,
+          "source": "2.5 V",
+          "tex": "2.5\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Voltage across R₁",
+      "spans": [
+        {
+          "start": 15,
+          "end": 17,
+          "source": "R₁",
+          "tex": "R_1",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Voltage across R₂",
+      "spans": [
+        {
+          "start": 15,
+          "end": 17,
+          "source": "R₂",
+          "tex": "R_2",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Voltage across R₃",
+      "spans": [
+        {
+          "start": 15,
+          "end": 17,
+          "source": "R₃",
+          "tex": "R_3",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Voltage drops: V₁ = 4.4 V; V₂ = 6.6 V; V₃ = 13 V, using Vₖ = IRₖ.",
+      "spans": [
+        {
+          "start": 15,
+          "end": 25,
+          "source": "V₁ = 4.4 V",
+          "tex": "V_1=4.4\\,\\mathrm{V}",
+          "display": false
+        },
+        {
+          "start": 27,
+          "end": 37,
+          "source": "V₂ = 6.6 V",
+          "tex": "V_2=6.6\\,\\mathrm{V}",
+          "display": false
+        },
+        {
+          "start": 39,
+          "end": 48,
+          "source": "V₃ = 13 V",
+          "tex": "V_3=13\\,\\mathrm{V}",
+          "display": false
+        },
+        {
+          "start": 56,
+          "end": 64,
+          "source": "Vₖ = IRₖ",
+          "tex": "V_k=IR_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V₁",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "V₁",
+          "tex": "V_1",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V₁ = IR₁ = 2 mA × 1 kΩ = 2 V.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 28,
+          "source": "V₁ = IR₁ = 2 mA × 1 kΩ = 2 V",
+          "tex": "V_1=IR_1=2\\,\\mathrm{mA}\\times1\\,\\mathrm{k}\\Omega=2\\,\\mathrm{V}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V₂",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "V₂",
+          "tex": "V_2",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V₂ = IR₂ = 2 mA × 2 kΩ = 4 V.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 28,
+          "source": "V₂ = IR₂ = 2 mA × 2 kΩ = 4 V",
+          "tex": "V_2=IR_2=2\\,\\mathrm{mA}\\times2\\,\\mathrm{k}\\Omega=4\\,\\mathrm{V}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V₃",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "V₃",
+          "tex": "V_3",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "V₃ = IR₃ = 2 mA × 3 kΩ = 6 V.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 28,
+          "source": "V₃ = IR₃ = 2 mA × 3 kΩ = 6 V",
+          "tex": "V_3=IR_3=2\\,\\mathrm{mA}\\times3\\,\\mathrm{k}\\Omega=6\\,\\mathrm{V}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Vₖ: drop across resistor k (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "Vₖ",
+          "tex": "V_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Vₖ: voltage across branch k (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "Vₖ",
+          "tex": "V_k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Vⱼ: signed loop voltage change (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "Vⱼ",
+          "tex": "V_j",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "W: energy (J).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "W",
+          "tex": "W",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "With a load R_L (Ω) across R₂, replace R₂ by R₂ || R_L before calculating.",
+      "spans": [
+        {
+          "start": 12,
+          "end": 15,
+          "source": "R_L",
+          "tex": "R_L",
+          "display": false
+        },
+        {
+          "start": 27,
+          "end": 29,
+          "source": "R₂",
+          "tex": "R_2",
+          "display": false
+        },
+        {
+          "start": 39,
+          "end": 41,
+          "source": "R₂",
+          "tex": "R_2",
+          "display": false
+        },
+        {
+          "start": 45,
+          "end": 54,
+          "source": "R₂ || R_L",
+          "tex": "R_2\\parallel R_{\\mathrm L}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "With emitter at AC ground, neglecting output resistance and loading other than R_L, a collector current increment produces an opposite collector voltage increment.",
+      "spans": [
+        {
+          "start": 79,
+          "end": 82,
+          "source": "R_L",
+          "tex": "R_L",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "With the emitter grounded and base supplied through a resistor, assume V_BE ≈ 0.7 V for a first estimate.",
+      "spans": [
+        {
+          "start": 71,
+          "end": 83,
+          "source": "V_BE ≈ 0.7 V",
+          "tex": "V_{\\mathrm{BE}}\\approx0.7\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Z_C = 1/(jωC);  Z_L = jωL;  ω = 2πf",
+      "spans": [
+        {
+          "start": 0,
+          "end": 35,
+          "source": "Z_C = 1/(jωC);  Z_L = jωL;  ω = 2πf",
+          "tex": "\\begin{aligned}Z_C&=\\frac1{j\\omega C}\\\\ Z_L&=j\\omega L\\\\ \\omega&=2\\pi f\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "Z_C, Z_L: complex impedances (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 8,
+          "source": "Z_C, Z_L",
+          "tex": "Z_C,\\ Z_L",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "dv_o/dt = −0.1/0.01 = −10 V/s.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 29,
+          "source": "dv_o/dt = −0.1/0.01 = −10 V/s",
+          "tex": "\\frac{\\mathrm d v_o}{\\mathrm dt}=-\\frac{0.1}{0.01}=-10\\,\\frac{\\mathrm V}{\\mathrm s}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "exp: exponential function.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "exp",
+          "tex": "\\exp",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "f: excitation frequency (Hz).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "f",
+          "tex": "f",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "f: frequency (Hz).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "f",
+          "tex": "f",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "f: input frequency (Hz).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "f",
+          "tex": "f",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "f_c = 1/(2π×1000×100×10⁻⁹) = 1591.55 Hz.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 39,
+          "source": "f_c = 1/(2π×1000×100×10⁻⁹) = 1591.55 Hz",
+          "tex": "f_c=\\frac1{2\\pi\\times1000\\times100\\times10^{-9}}=1591.55\\,\\mathrm{Hz}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "f_c: cutoff frequency (Hz).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "f_c",
+          "tex": "f_c",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "f_c: desired cutoff (Hz).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "f_c",
+          "tex": "f_c",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "g_m = 0.001/0.025 = 0.04 S.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 26,
+          "source": "g_m = 0.001/0.025 = 0.04 S",
+          "tex": "g_m=\\frac{0.001}{0.025}=0.04\\,\\mathrm S",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "g_m = 2×0.002/0.5 = 0.008 S.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 27,
+          "source": "g_m = 2×0.002/0.5 = 0.008 S",
+          "tex": "g_m=\\frac{2\\times0.002}{0.5}=0.008\\,\\mathrm S",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "g_m = I_C/V_T;  r_π = β/g_m",
+      "spans": [
+        {
+          "start": 0,
+          "end": 27,
+          "source": "g_m = I_C/V_T;  r_π = β/g_m",
+          "tex": "\\begin{aligned}g_m&=\\frac{I_C}{V_T}\\\\ r_\\pi&=\\frac{\\beta}{g_m}\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "g_m = K V_OV = 2I_D/V_OV",
+      "spans": [
+        {
+          "start": 0,
+          "end": 24,
+          "source": "g_m = K V_OV = 2I_D/V_OV",
+          "tex": "g_m=K V_{\\mathrm{OV}}=\\frac{2I_D}{V_{\\mathrm{OV}}}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "g_m: transconductance (S).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "g_m",
+          "tex": "g_m",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "i_C = C dv_C/dt; i_C is current (A), v_C capacitor voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 15,
+          "source": "i_C = C dv_C/dt",
+          "tex": "i_C=C\\frac{\\mathrm dv_C}{\\mathrm dt}",
+          "display": false
+        },
+        {
+          "start": 17,
+          "end": 20,
+          "source": "i_C",
+          "tex": "i_C",
+          "display": false
+        },
+        {
+          "start": 37,
+          "end": 40,
+          "source": "v_C",
+          "tex": "v_C",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "i_c = g_m v_be, with i_c (A) and v_be (V) incremental quantities.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 14,
+          "source": "i_c = g_m v_be",
+          "tex": "i_c=g_m v_{\\mathrm{be}}",
+          "display": false
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "source": "i_c",
+          "tex": "i_c",
+          "display": false
+        },
+        {
+          "start": 33,
+          "end": 37,
+          "source": "v_be",
+          "tex": "v_{\\mathrm{be}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "j: imaginary unit (j² = −1).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "j",
+          "tex": "j",
+          "display": false
+        },
+        {
+          "start": 19,
+          "end": 26,
+          "source": "j² = −1",
+          "tex": "j^2=-1",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "j: imaginary unit.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "j",
+          "tex": "j",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "k and j: branch and element indices (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 7,
+          "source": "k and j",
+          "tex": "k\\ \\text{and}\\ j",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "k: branch index; n: number of branches (both dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "k",
+          "tex": "k",
+          "display": false
+        },
+        {
+          "start": 17,
+          "end": 18,
+          "source": "n",
+          "tex": "n",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "k: resistor index (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "k",
+          "tex": "k",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "k_B: Boltzmann constant (J/K).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "k_B",
+          "tex": "k_B",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "log₁₀: base-10 logarithm.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "source": "log₁₀",
+          "tex": "\\log_{10}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "n: number of resistors (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "n",
+          "tex": "n",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "q: elementary charge magnitude (C).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "q",
+          "tex": "q",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "r_o: transistor small-signal output resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "r_o",
+          "tex": "r_o",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "r_π",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "r_π",
+          "tex": "r_\\pi",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "r_π = 100/0.04 = 2500 Ω = 2.5 kΩ.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 32,
+          "source": "r_π = 100/0.04 = 2500 Ω = 2.5 kΩ",
+          "tex": "r_\\pi=\\frac{100}{0.04}=2500\\,\\Omega=2.5\\,\\mathrm{k}\\Omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "r_π: small-signal base-emitter resistance (Ω).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "r_π",
+          "tex": "r_\\pi",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "t,τ: time (s).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "t,τ",
+          "tex": "t,\\tau",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "t: time (s).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "t",
+          "tex": "t",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "t: time (s); d/dt denotes rate of change.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "t",
+          "tex": "t",
+          "display": false
+        },
+        {
+          "start": 13,
+          "end": 17,
+          "source": "d/dt",
+          "tex": "\\frac{\\mathrm d}{\\mathrm dt}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "v(t) = V_p sin(2πft + φ);  V_rms = V_p/√2",
+      "spans": [
+        {
+          "start": 0,
+          "end": 41,
+          "source": "v(t) = V_p sin(2πft + φ);  V_rms = V_p/√2",
+          "tex": "\\begin{aligned}v(t)&=V_{\\mathrm p}\\sin(2\\pi ft+\\phi)\\\\ V_{\\mathrm{rms}}&=\\frac{V_{\\mathrm p}}{\\sqrt2}\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "v(t): instantaneous voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "source": "v(t)",
+          "tex": "v(t)",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "v_L = L di_L/dt; v_L is inductor voltage (V), i_L inductor current (A).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 15,
+          "source": "v_L = L di_L/dt",
+          "tex": "v_L=L\\frac{\\mathrm di_L}{\\mathrm dt}",
+          "display": false
+        },
+        {
+          "start": 17,
+          "end": 20,
+          "source": "v_L",
+          "tex": "v_L",
+          "display": false
+        },
+        {
+          "start": 46,
+          "end": 49,
+          "source": "i_L",
+          "tex": "i_L",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "v_in(τ): input voltage at integration time τ (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 7,
+          "source": "v_in(τ)",
+          "tex": "v_{\\mathrm{in}}(\\tau)",
+          "display": false
+        },
+        {
+          "start": 43,
+          "end": 44,
+          "source": "τ",
+          "tex": "\\tau",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "v_o(0): initial output (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 6,
+          "source": "v_o(0)",
+          "tex": "v_o(0)",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "v_o(t) = v_o(0) − (1/RC)∫₀ᵗ v_in(τ)dτ",
+      "spans": [
+        {
+          "start": 0,
+          "end": 37,
+          "source": "v_o(t) = v_o(0) − (1/RC)∫₀ᵗ v_in(τ)dτ",
+          "tex": "v_o(t)=v_o(0)-\\frac1{RC}\\int_0^t v_{\\mathrm{in}}(\\tau)\\,\\mathrm d\\tau",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "v_o(t): instantaneous output voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 6,
+          "source": "v_o(t)",
+          "tex": "v_o(t)",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "v_out = −i_c(R_C || R_L), where v_out is incremental output voltage (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 24,
+          "source": "v_out = −i_c(R_C || R_L)",
+          "tex": "v_{\\mathrm{out}}=-i_c(R_C\\parallel R_L)",
+          "display": false
+        },
+        {
+          "start": 32,
+          "end": 37,
+          "source": "v_out",
+          "tex": "v_{\\mathrm{out}}",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "|H| = 1/√(1+(f/f_c)²)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 21,
+          "source": "|H| = 1/√(1+(f/f_c)²)",
+          "tex": "|H|=\\frac1{\\sqrt{1+\\left(\\frac f{f_c}\\right)^2}}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "|H|: gain magnitude (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "source": "|H|",
+          "tex": "|H|",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "||: parallel equivalent operation.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "||",
+          "tex": "\\parallel",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "||: parallel equivalent.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "||",
+          "tex": "\\parallel",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "ΔV = 0.020/(100×470×10⁻⁶) = 0.426 V.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 35,
+          "source": "ΔV = 0.020/(100×470×10⁻⁶) = 0.426 V",
+          "tex": "\\Delta V=\\frac{0.020}{100\\times470\\times10^{-6}}=0.426\\,\\mathrm V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "ΔV: peak-to-peak ripple (V).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "source": "ΔV",
+          "tex": "\\Delta V",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Σ (V_a − V_b)/R_ab = 0",
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "source": "Σ (V_a − V_b)/R_ab = 0",
+          "tex": "\\sum_{\\mathrm{branches}}\\frac{V_a-V_b}{R_{ab}}=0",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "Σ Iₖ = 0;  Σ Vⱼ = 0",
+      "spans": [
+        {
+          "start": 0,
+          "end": 19,
+          "source": "Σ Iₖ = 0;  Σ Vⱼ = 0",
+          "tex": "\\begin{aligned}\\sum_k I_k&=0\\\\\\sum_j V_j&=0\\end{aligned}",
+          "display": true
+        }
+      ]
+    },
+    {
+      "source": "Σ: sum over all branches or loop elements.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "Σ",
+          "tex": "\\sum",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Σ: sum over k = 1 to n.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "Σ",
+          "tex": "\\sum",
+          "display": false
+        },
+        {
+          "start": 12,
+          "end": 22,
+          "source": "k = 1 to n",
+          "tex": "k=1\\ \\text{to}\\ n",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "Σ: sum over outgoing branches.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "Σ",
+          "tex": "\\sum",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "β: DC current gain (dimensionless), assumed constant only in simplified active-region model.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "β",
+          "tex": "\\beta",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "β: current gain (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "β",
+          "tex": "\\beta",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "β: feedback factor (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "β",
+          "tex": "\\beta",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "η: ideality factor (dimensionless).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "η",
+          "tex": "\\eta",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "μ: carrier mobility (m²/(V·s)); C_ox: oxide capacitance per area (F/m²); W,L: channel width and length (m).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "μ",
+          "tex": "\\mu",
+          "display": false
+        },
+        {
+          "start": 21,
+          "end": 29,
+          "source": "m²/(V·s)",
+          "tex": "\\frac{\\mathrm m^2}{\\mathrm{V\\cdot s}}",
+          "display": false
+        },
+        {
+          "start": 32,
+          "end": 36,
+          "source": "C_ox",
+          "tex": "C_{\\mathrm{ox}}",
+          "display": false
+        },
+        {
+          "start": 66,
+          "end": 70,
+          "source": "F/m²",
+          "tex": "\\frac{\\mathrm F}{\\mathrm m^2}",
+          "display": false
+        },
+        {
+          "start": 73,
+          "end": 76,
+          "source": "W,L",
+          "tex": "W,L",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "π: mathematical constant.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "π",
+          "tex": "\\pi",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "φ: initial phase (rad).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "φ",
+          "tex": "\\phi",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "ω: angular frequency (rad/s).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "ω",
+          "tex": "\\omega",
+          "display": false
+        }
+      ]
+    },
+    {
+      "source": "∫: integration over time.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "source": "∫",
+          "tex": "\\int",
+          "display": false
+        }
+      ]
+    }
+  ]
+}

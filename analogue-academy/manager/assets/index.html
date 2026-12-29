@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analogue Academy · Feature Manager</title>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/manager.css">
+<script src="/theme.js" defer></script>
+<script src="/manager.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark" aria-hidden="true">∿</span><div><strong>Analogue Academy</strong><small>Feature Manager</small></div></div>
+  <div class="local"><span class="dot"></span> Local workspace <span class="ver">v2.6 · F13</span></div>
+</header>
+<main>
+  <div class="intro"><div><h1>Feature Manager</h1><p>Approve, configure and monitor your course features.</p></div><button id="refresh" class="secondary">Refresh status</button></div>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+
+  <section class="launcher panel" aria-labelledby="course-title">
+    <div><div class="eyebrow">COURSE APPLICATION</div><h2 id="course-title">Analogue Academy</h2><p id="course-message">Checking the managed process…</p><div class="course-address" id="course-address"></div></div>
+    <div class="launcher-actions">
+      <span class="pill" id="course-status">Checking</span>
+      <div class="action-row"><button id="start" class="primary">Start course</button><button id="stop" class="secondary">Stop</button><button id="restart" class="secondary">Restart</button><a id="open" class="button secondary" href="#" target="_blank" rel="noopener" hidden>Open course ↗</a></div>
+      <p class="small" id="health-detail">Health check pending</p>
+    </div>
+  </section>
+
+  <section class="metrics" aria-label="Feature summary">
+    <div><span>Installed</span><strong id="installed">—</strong><small>Ready for activation</small></div>
+    <div><span>Not installed</span><strong id="remaining">—</strong><small>Includes standalone tools</small></div>
+    <div><span>Active approval</span><strong id="approval">—</strong><small>One feature at a time</small></div>
+    <div><span>Plan allowance</span><strong class="unknown">Unknown</strong><small>No subscription access</small></div>
+  </section>
+  <section id="appearance-panel" tabindex="-1" class="panel appearance-panel" aria-labelledby="appearance-title" hidden>
+    <div class="section-head"><h2 id="appearance-title">Application appearance</h2><span id="appearance-current" class="pill info"></span></div>
+    <div class="appearance-grid"><div id="appearance-control"></div><div id="appearance-preview"></div></div>
+  </section>
+  <section class="panel sync-panel" aria-labelledby="sync-title">
+    <div class="section-head"><h2 id="sync-title">Roadmap synchronisation</h2><span id="roadmap-revision" class="pill info">Checking</span></div>
+    <div class="sync-grid">
+      <div>
+        <p>Import a newer roadmap from ChatGPT. Review the changes before saving. Local approvals, activation and installation remain separate.</p>
+        <label class="small" for="roadmap-file">Roadmap JSON file (maximum 256 KiB)</label>
+        <div class="action-row sync-actions"><input type="file" id="roadmap-file" accept=".json,application/json"><button id="preview-roadmap" class="secondary">Preview import</button></div>
+        <div id="roadmap-preview" hidden></div>
+        <button id="import-roadmap" class="primary" disabled>Confirm import</button>
+      </div>
+      <div class="sync-export">
+        <p>Export the current roadmap and its generated readable register. For an approved feature, use its scoped build request.</p>
+        <div class="action-row"><a class="button secondary" href="/api/roadmap.json" download>Export JSON</a><a class="button secondary" href="/api/Features.txt" download>Export Features.txt</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="panel sync-panel queue-panel" aria-labelledby="queue-title" id="queue-panel" hidden>
+    <div class="section-head"><h2 id="queue-title">Development queue</h2><span id="queue-count" class="pill info">Checking</span></div>
+    <p class="explain">Review and approve several proposals together. Only the next eligible feature can become the sole active approval. Nothing builds or installs automatically.</p>
+    <div class="sync-grid">
+      <div>
+        <h3>Choose proposals</h3>
+        <div id="queue-candidates" class="queue-candidates"></div>
+        <div id="queue-draft"></div>
+        <div id="queue-review" hidden></div>
+      </div>
+      <div class="sync-export">
+        <h3>Approved queue</h3>
+        <p id="queue-active" class="small"></p>
+        <div id="queue-items"></div>
+        <div id="queue-totals" class="queue-totals"></div>
+        <div id="queue-history"></div>
+        <button id="copy-queue" class="secondary" disabled>Copy batch summary</button>
+        <textarea id="queue-handoff" class="handover" aria-label="Queue summary for manual handover" readonly hidden></textarea>
+      </div>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="feature-list panel" aria-labelledby="list-title">
+      <div class="section-head"><h2 id="list-title">Roadmap</h2><span id="feature-count" class="small"></span></div>
+      <div id="features" class="features"></div>
+      <p class="list-foot">Approval is a local record. Implementation requires a copied request in ChatGPT.</p>
+    </section>
+    <section class="detail panel" aria-labelledby="detail-title">
+      <div id="detail"></div>
+    </section>
+  </div>
+  <section class="panel sync-panel" aria-labelledby="updater-title">
+    <div class="section-head"><h2 id="updater-title">Project Updater</h2><span class="pill" id="updater-status">Checking</span></div>
+    <div class="sync-grid">
+      <div><p id="updater-location" class="path-text"></p><p class="explain">The updater is independent. Close the course and manager before applying or rolling back source updates. Reopen this manager afterwards.</p>
+        <button class="secondary" id="copy-updater">Copy updater handoff</button>
+        <textarea id="updater-handoff" class="handover" aria-label="Updater handoff instructions" readonly hidden></textarea>
+      </div>
+      <div><h3>Recent recorded transactions</h3><div id="updater-history" class="updater-history"></div><p id="updater-note" class="small"></p></div>
+    </div>
+  </section>
+  <div class="lower">
+    <section class="panel backup" aria-labelledby="backup-title">
+      <div class="section-head"><h2 id="backup-title">Backups</h2><span class="muted small">SQLite-safe snapshot</span></div>
+      <p>Save course progress, manager settings and the feature register to a timestamped folder.</p>
+      <button id="backup" class="secondary">Create backup</button>
+      <div id="backup-result" class="backup-result"></div>
+      <details><summary>Restore instructions</summary><p>Close the manager and course, back up your current data, then copy the saved <code>progress.sqlite3</code> (if included) and <code>manager.json</code> into the application’s <code>data</code> folder. Preserve the current application files. The backup’s Features.txt and features.json are for reference; the local roadmap is stored inside manager.json. See the README before restoring across versions.</p></details>
+    </section>
+    <section class="panel activity" aria-labelledby="activity-title">
+      <div class="section-head"><h2 id="activity-title">Activity log</h2><span class="muted small">Persistent approval & status history</span></div>
+      <div id="activity" class="activity-list"></div>
+    </section>
+  </div>
+</main>
+<footer>Runs locally · No API keys, external services or automatic code generation</footer>
+</body>
+</html>

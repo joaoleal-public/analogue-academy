@@ -1,0 +1,103 @@
+[
+  {
+    "id": "project",
+    "week": 12,
+    "title": "Capstone · Sensor signal conditioning",
+    "minutes": 180,
+    "objectives": [
+      "Design a gain stage and first-order filter.",
+      "Validate component choices and document limitations."
+    ],
+    "theory": [
+      {
+        "title": "Design brief",
+        "body": "Condition a sensor producing 0–0.5 V into an approximately 0–2.5 V ADC signal. Assume an ideal op-amp for calculations, a 1 kHz low-pass cutoff, and high ADC input impedance. Choose a non-inverting amplifier followed by RC filter. In real hardware check noise, rails, sensor loading and ADC sampling dynamics.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      },
+      {
+        "title": "Gain allocation",
+        "body": "Use the established non-inverting gain relation; select R_g = 10 kΩ and solve for the feedback resistor.",
+        "formula": "A_v = 1 + R_f/R_g",
+        "definitions": [
+          "A_v: required voltage gain (dimensionless).",
+          "R_f: feedback resistor (Ω).",
+          "R_g: ground-leg resistor (Ω)."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Filter selection",
+        "body": "Choose R = 1 kΩ for the low pass and calculate the ideal capacitance. A nearby standard value changes the pole slightly.",
+        "formula": "C = 1/(2πRf_c)",
+        "definitions": [
+          "C: filter capacitance (F).",
+          "R: filter resistance (Ω).",
+          "f_c: desired cutoff (Hz)."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Verification report",
+        "body": "Include functional requirements, schematic, operating point, frequency response, simulated waveforms, component tolerances, output swing and assumptions. Explain any discrepancies; record the report in lesson notes. The numeric checks below do not grade your report.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "cap-1",
+        "title": "Choose components and predict response",
+        "prompt": "Design for gain 5 and cutoff 1 kHz. R_g = 10 kΩ, filter R = 1 kΩ. A DC sensor value is 0.3 V.",
+        "fields": [
+          {
+            "id": "rf",
+            "label": "Feedback resistance",
+            "unit": "kΩ",
+            "expected": 40,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "c",
+            "label": "Ideal filter capacitance",
+            "unit": "nF",
+            "expected": 159.155,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "out",
+            "label": "DC output",
+            "unit": "V",
+            "expected": 1.5,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "A_v = 2.5/0.5 = 5. R_f = (A_v−1)R_g = 40 kΩ.",
+          "C = 1/(2π×1000×1000) ≈ 159.15 nF.",
+          "DC filter gain is unity; output = 5×0.3 V = 1.5 V."
+        ],
+        "check": "Validate full-scale 2.5 V, cutoff and real op-amp limitations."
+      }
+    ],
+    "experiment": null,
+    "lab": {
+      "title": "Capstone verification",
+      "netlist": "VIN in 0 DC 0.3 AC 1\nEOP amp 0 in neg 100000\nRF amp neg 40k\nRG neg 0 10k\nR1 amp out 1k\nC1 out 0 159.155n\n.ac dec 100 10 100k\n.end",
+      "steps": [
+        "Run .op separately first, and verify the DC output.",
+        "Run AC sweep and compare low-frequency gain and cutoff relative to passband.",
+        "Record calculations, observed results and design limitations in notes."
+      ],
+      "observations": "Passband gain ≈ 5 (13.98 dB); at 1 kHz ≈ 3.54 (10.97 dB)."
+    }
+  }
+]

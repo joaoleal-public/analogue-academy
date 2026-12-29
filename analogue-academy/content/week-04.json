@@ -1,0 +1,94 @@
+[
+  {
+    "id": "diodes",
+    "week": 4,
+    "title": "Diodes, rectifiers & regulation",
+    "minutes": 130,
+    "objectives": [
+      "Use constant-drop and ideal diode models.",
+      "Predict rectifier output and capacitor ripple."
+    ],
+    "theory": [
+      {
+        "title": "Piecewise diode model",
+        "body": "An ideal diode is a short when forward conducting and open when reverse biased. A constant-drop approximation uses a specified positive forward drop; always check the assumed conducting state.",
+        "formula": "I_D = (V_S − V_F)/R",
+        "definitions": [
+          "I_D: forward current (A).",
+          "V_S: source voltage (V).",
+          "V_F: assumed forward drop (V).",
+          "R: series resistance (Ω)."
+        ],
+        "derivation": [
+          "Apply KVL assuming conduction.",
+          "If the calculated current is negative, reconsider the assumed state."
+        ]
+      },
+      {
+        "title": "Bridge and smoothing",
+        "body": "A bridge rectifier uses two conducting diode drops in each half cycle. With a smoothing capacitor and small ripple, capacitor discharge between peaks determines ripple.",
+        "formula": "V_pk,out ≈ V_pk,in − 2V_F;  ΔV ≈ I_L/(2fC)",
+        "definitions": [
+          "V_pk,out: approximate rectified peak (V).",
+          "V_pk,in: AC input peak (V).",
+          "V_F: individual forward drop (V).",
+          "ΔV: peak-to-peak ripple (V).",
+          "I_L: approximately constant load current (A).",
+          "f: input frequency (Hz).",
+          "C: filter capacitance (F)."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Zener regulation",
+        "body": "In reverse breakdown a Zener can approximate a fixed voltage; a series resistor limits current. Ensure load and Zener currents stay in the model’s operating range and respect power limits.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "diode-1",
+        "title": "Series diode and filter",
+        "prompt": "A 5 V DC source drives a diode approximated by 0.7 V in series with 1 kΩ. Separately, a full-wave 50 Hz bridge supplies 20 mA to a 470 µF capacitor.",
+        "fields": [
+          {
+            "id": "i",
+            "label": "Diode current",
+            "unit": "mA",
+            "expected": 4.3,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "ripple",
+            "label": "Approximate ripple",
+            "unit": "V",
+            "expected": 0.425532,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "I_D = (5−0.7)/1 kΩ = 4.3 mA.",
+          "For full-wave rectification the recharge frequency is 100 Hz.",
+          "ΔV = 0.020/(100×470×10⁻⁶) = 0.426 V."
+        ],
+        "check": "This ripple estimate assumes nearly constant load current and small ripple."
+      }
+    ],
+    "experiment": null,
+    "lab": {
+      "title": "Half-wave rectifier",
+      "netlist": "V1 in 0 SINE(0 10 50)\nD1 in out DTEST\nR1 out 0 1k\nC1 out 0 100u\n.model DTEST D(Is=1n N=1)\n.tran 0 200m 0 100u\n.end",
+      "steps": [
+        "Run transient analysis and compare V(in), V(out).",
+        "Remove C1 and compare rectified waveform."
+      ],
+      "observations": "The capacitor holds charge between positive peaks."
+    }
+  }
+]

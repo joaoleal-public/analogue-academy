@@ -1,0 +1,834 @@
+[
+  {
+    "id": "diagnostic",
+    "week": 1,
+    "title": "Diagnostic assessment",
+    "minutes": 20,
+    "objectives": [
+      "Identify strengths and gaps without looking up answers."
+    ],
+    "theory": [
+      {
+        "title": "Start here",
+        "body": "Attempt all parts independently. This is diagnostic, not a gate to opening lessons. Use the results to decide which fundamentals to revisit.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "diag-1",
+        "title": "Foundations check",
+        "prompt": "A 9 V ideal source drives a 3 kΩ resistor. Determine current and power; then identify a property of a parallel circuit.",
+        "fields": [
+          {
+            "id": "i",
+            "label": "Current",
+            "unit": "mA",
+            "expected": 3,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "p",
+            "label": "Power",
+            "unit": "mW",
+            "expected": 27,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "parallel",
+            "label": "What is common to parallel branches?",
+            "options": [
+              "Voltage",
+              "Current",
+              "Resistance"
+            ],
+            "expected": "Voltage",
+            "kind": "choice",
+            "hint": "Think about the two shared nodes."
+          }
+        ],
+        "steps": [
+          "I = V/R = 9 V / 3 kΩ = 3 mA, where I is current (A), V voltage (V), R resistance (Ω).",
+          "P = VI = 9 V × 3 mA = 27 mW, where P is power (W).",
+          "Parallel branches share the same two nodes, so their terminal voltage is identical."
+        ],
+        "check": "P = I²R also gives 27 mW."
+      }
+    ],
+    "experiment": null,
+    "lab": null
+  },
+  {
+    "id": "fundamentals",
+    "week": 1,
+    "title": "1 · Electrical fundamentals",
+    "minutes": 40,
+    "objectives": [
+      "Use the passive sign convention.",
+      "Convert units and apply Ohm’s law."
+    ],
+    "theory": [
+      {
+        "title": "Voltage and current",
+        "body": "Voltage measures energy transfer per unit charge; current measures charge flow per unit time. Conventional current points in the direction positive charge would move.",
+        "formula": "V = W/Q;  I = dQ/dt",
+        "definitions": [
+          "V: potential difference (V).",
+          "W: energy (J).",
+          "Q: electric charge (C).",
+          "I: current (A).",
+          "t: time (s); d/dt denotes rate of change."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Ohmic resistance",
+        "body": "An ideal linear resistor has constant resistance. Under the passive sign convention, current enters the terminal labelled positive.",
+        "formula": "V = IR",
+        "definitions": [
+          "V: resistor voltage drop (V).",
+          "I: current (A).",
+          "R: resistance (Ω)."
+        ],
+        "derivation": [
+          "Rearrange to I = V/R or R = V/I."
+        ]
+      },
+      {
+        "title": "Power and conservation",
+        "body": "A resistor absorbs electrical power and converts it to heat. The sign of absorbed power depends on the chosen voltage and current references.",
+        "formula": "P = VI = I²R = V²/R",
+        "definitions": [
+          "P: absorbed power (W).",
+          "V: voltage (V).",
+          "I: current (A).",
+          "R: resistance (Ω)."
+        ],
+        "derivation": [
+          "Substitute V = IR into P = VI.",
+          "Use I = V/R to obtain the voltage-only expression."
+        ]
+      },
+      {
+        "title": "Engineering prefixes",
+        "body": "Convert before substituting: k = 10³, M = 10⁶, m = 10⁻³, µ = 10⁻⁶, n = 10⁻⁹. Numerically V/kΩ gives mA; mA × V gives mW.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "fund-1",
+        "title": "Calculate resistor current and power",
+        "prompt": "An ideal 15 V source is connected across a 2.5 kΩ resistor.",
+        "fields": [
+          {
+            "id": "i",
+            "label": "Current",
+            "unit": "mA",
+            "expected": 6,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "p",
+            "label": "Dissipated power",
+            "unit": "mW",
+            "expected": 90,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "Convert R = 2.5 kΩ = 2500 Ω.",
+          "I = V/R = 15/2500 A = 6 mA.",
+          "P = VI = 15 × 6 mW = 90 mW."
+        ],
+        "check": "P = V²/R = 225/2500 W = 90 mW."
+      }
+    ],
+    "experiment": "ohm",
+    "lab": {
+      "title": "DC operating point",
+      "netlist": "V1 a 0 15\nR1 a 0 2.5k\n.op\n.end",
+      "steps": [
+        "Save the netlist as an LTspice .cir file and open it.",
+        "Run the operating point. Inspect V(a) and I(R1)."
+      ],
+      "observations": "Confirm the calculated current and resistor power."
+    }
+  },
+  {
+    "id": "series",
+    "week": 1,
+    "title": "2.1 · Series circuits",
+    "minutes": 65,
+    "objectives": [
+      "Identify true series connections.",
+      "Derive equivalent resistance, voltage drops and power.",
+      "Verify KVL and energy balance."
+    ],
+    "theory": [
+      {
+        "title": "One current path",
+        "body": "Components are in series when they carry the same current through a shared junction with no additional branch. Assume ideal resistors, ideal wires and steady DC. An open circuit breaks the current path.",
+        "formula": "I = I₁ = I₂ = … = Iₙ",
+        "definitions": [
+          "I: common current (A).",
+          "Iₖ: current through resistor k (A).",
+          "k: resistor index (dimensionless).",
+          "n: number of resistors (dimensionless)."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Equivalent resistance",
+        "body": "Replace the resistor chain with one resistance that produces the same terminal voltage-current relationship.",
+        "formula": "R_eq = Σ Rₖ",
+        "definitions": [
+          "R_eq: equivalent resistance (Ω).",
+          "Rₖ: resistance of resistor k (Ω).",
+          "Σ: sum over k = 1 to n."
+        ],
+        "derivation": [
+          "KVL around the loop: V_S = V₁ + … + Vₙ; V_S is source voltage and Vₖ is each resistor drop (V).",
+          "Using Vₖ = IRₖ, V_S = IR₁ + … + IRₙ.",
+          "Factor I: V_S = I(R₁ + … + Rₙ).",
+          "Compare with V_S = IR_eq. Thus R_eq = R₁ + … + Rₙ."
+        ]
+      },
+      {
+        "title": "Current and voltage distribution",
+        "body": "The common current depends on total resistance. A larger resistance develops a larger voltage drop for the same current.",
+        "formula": "I = V_S/R_eq;  Vₖ = IRₖ",
+        "definitions": [
+          "I: circuit current (A).",
+          "V_S: source voltage (V).",
+          "R_eq: equivalent resistance (Ω).",
+          "Vₖ: drop across resistor k (V).",
+          "Rₖ: resistance of resistor k (Ω)."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Verification and power",
+        "body": "A closed loop must balance voltage rises and drops. For ideal DC resistors, all power delivered by the source is dissipated in the resistors.",
+        "formula": "V_S − Σ Vₖ = 0;  Pₖ = I²Rₖ;  P_S = V_S I",
+        "definitions": [
+          "Pₖ: power dissipated by resistor k (W).",
+          "P_S: power delivered by source (W).",
+          "All voltage, resistance and current symbols retain the definitions above."
+        ],
+        "derivation": [
+          "Check Σ Vₖ = V_S.",
+          "Check Σ Pₖ = P_S."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "series-example",
+        "title": "Worked example · Three resistors",
+        "prompt": "A 12 V ideal source drives R₁ = 1 kΩ, R₂ = 2 kΩ and R₃ = 3 kΩ in series. Calculate all quantities before revealing the example.",
+        "fields": [
+          {
+            "id": "req",
+            "label": "Equivalent resistance",
+            "unit": "kΩ",
+            "expected": 6,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "i",
+            "label": "Common current",
+            "unit": "mA",
+            "expected": 2,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "v1",
+            "label": "Voltage across R₁",
+            "unit": "V",
+            "expected": 2,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "v2",
+            "label": "Voltage across R₂",
+            "unit": "V",
+            "expected": 4,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "v3",
+            "label": "Voltage across R₃",
+            "unit": "V",
+            "expected": 6,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "R_eq = R₁ + R₂ + R₃ = 1 + 2 + 3 = 6 kΩ.",
+          "I = V_S/R_eq = 12 V / 6 kΩ = 2 mA.",
+          "V₁ = IR₁ = 2 mA × 1 kΩ = 2 V.",
+          "V₂ = IR₂ = 2 mA × 2 kΩ = 4 V.",
+          "V₃ = IR₃ = 2 mA × 3 kΩ = 6 V."
+        ],
+        "check": "KVL: 12 − 2 − 4 − 6 = 0 V."
+      },
+      {
+        "id": "series-practice",
+        "title": "Independent exercise · Power balance",
+        "prompt": "A 24 V source drives 2.2 kΩ, 3.3 kΩ and 6.5 kΩ in series.",
+        "fields": [
+          {
+            "id": "r",
+            "label": "Equivalent resistance",
+            "unit": "kΩ",
+            "expected": 12,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "i",
+            "label": "Circuit current",
+            "unit": "mA",
+            "expected": 2,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "v1",
+            "label": "V₁",
+            "unit": "V",
+            "expected": 4.4,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "v2",
+            "label": "V₂",
+            "unit": "V",
+            "expected": 6.6,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "v3",
+            "label": "V₃",
+            "unit": "V",
+            "expected": 13,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "p1",
+            "label": "Power in R₁",
+            "unit": "mW",
+            "expected": 8.8,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "p2",
+            "label": "Power in R₂",
+            "unit": "mW",
+            "expected": 13.2,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "p3",
+            "label": "Power in R₃",
+            "unit": "mW",
+            "expected": 26,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "pt",
+            "label": "Total power",
+            "unit": "mW",
+            "expected": 48,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "R_eq = 2.2 + 3.3 + 6.5 = 12 kΩ.",
+          "I = 24/12 = 2 mA.",
+          "Voltage drops: V₁ = 4.4 V; V₂ = 6.6 V; V₃ = 13 V, using Vₖ = IRₖ.",
+          "Pₖ = I²Rₖ: with mA and kΩ, the result is in mW. 4 × 2.2 = 8.8; 4 × 3.3 = 13.2; 4 × 6.5 = 26 mW.",
+          "P_S = V_S I = 48 mW."
+        ],
+        "check": "4.4 + 6.6 + 13 = 24 V; 8.8 + 13.2 + 26 = 48 mW."
+      },
+      {
+        "id": "series-quiz",
+        "title": "Knowledge check",
+        "prompt": "Consider a fixed ideal voltage source feeding a series resistor network.",
+        "fields": [
+          {
+            "id": "property",
+            "label": "What is identical through every resistor?",
+            "options": [
+              "Voltage",
+              "Current",
+              "Power"
+            ],
+            "expected": "Current",
+            "kind": "choice",
+            "hint": "Consider whether there is a second current path."
+          },
+          {
+            "id": "change",
+            "label": "If one resistance increases, what happens to circuit current?",
+            "options": [
+              "Increases",
+              "Decreases",
+              "Remains fixed"
+            ],
+            "expected": "Decreases",
+            "kind": "choice",
+            "hint": "Apply Ohm’s law using the equivalent resistance."
+          },
+          {
+            "id": "total",
+            "label": "Equivalent resistance of 470 Ω and 1.5 kΩ",
+            "unit": "kΩ",
+            "expected": 1.97,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "A series chain has one path, so charge conservation requires identical current.",
+          "Increasing a resistance increases R_eq, reducing I = V_S/R_eq for fixed V_S.",
+          "R_eq = 470 Ω + 1500 Ω = 1970 Ω = 1.97 kΩ."
+        ],
+        "check": ""
+      }
+    ],
+    "experiment": "series",
+    "lab": {
+      "title": "Series circuit in LTspice",
+      "netlist": "V1 in 0 18\nR1 in a 1k\nR2 a b 2k\nR3 b 0 3k\n.op\n.end",
+      "steps": [
+        "Open the provided .cir netlist in LTspice, or draw V1 and three resistors, joining the return to ground.",
+        "Run .op; inspect I(R1), I(R2), I(R3) and node potentials V(in), V(a), V(b).",
+        "Calculate drops from differences of node potentials. Compare to the theoretical predictions."
+      ],
+      "observations": "At 18 V the current is 3 mA; drops are 3, 6, 9 V."
+    }
+  },
+  {
+    "id": "parallel",
+    "week": 1,
+    "title": "2.2 · Parallel circuits",
+    "minutes": 50,
+    "objectives": [
+      "Recognise common-node connections.",
+      "Calculate equivalent resistance and branch currents."
+    ],
+    "theory": [
+      {
+        "title": "Shared terminal voltage",
+        "body": "Parallel branches connect to the same pair of nodes. With ideal wires their voltages are equal, regardless of the component values.",
+        "formula": "V = V₁ = … = Vₙ",
+        "definitions": [
+          "V: voltage across the network (V).",
+          "Vₖ: voltage across branch k (V).",
+          "k: branch index; n: number of branches (both dimensionless)."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Equivalent resistance",
+        "body": "Conductances add because the currents in each branch add.",
+        "formula": "1/R_eq = Σ(1/Rₖ)",
+        "definitions": [
+          "R_eq: equivalent resistance (Ω).",
+          "Rₖ: branch resistance (Ω).",
+          "Σ: sum over k = 1 to n."
+        ],
+        "derivation": [
+          "For each branch Iₖ = V/Rₖ; Iₖ is branch current (A).",
+          "KCL gives I_T = Σ Iₖ, where I_T is source current (A).",
+          "Therefore I_T = VΣ(1/Rₖ) = V/R_eq.",
+          "For two branches R_eq = R₁R₂/(R₁+R₂), where R₁ and R₂ are their resistances (Ω)."
+        ]
+      },
+      {
+        "title": "Current and power",
+        "body": "The lower resistance carries more current for the same voltage. Adding a finite positive parallel resistance always lowers equivalent resistance.",
+        "formula": "Iₖ = V/Rₖ;  Pₖ = V²/Rₖ",
+        "definitions": [
+          "Iₖ: branch current (A).",
+          "Pₖ: branch power (W).",
+          "V: shared voltage (V).",
+          "Rₖ: resistance (Ω)."
+        ],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "parallel-example",
+        "title": "Two parallel resistors",
+        "prompt": "A 12 V source drives 4 kΩ and 12 kΩ resistors in parallel.",
+        "fields": [
+          {
+            "id": "r",
+            "label": "Equivalent resistance",
+            "unit": "kΩ",
+            "expected": 3,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "i1",
+            "label": "Current through 4 kΩ",
+            "unit": "mA",
+            "expected": 3,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "i2",
+            "label": "Current through 12 kΩ",
+            "unit": "mA",
+            "expected": 1,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "it",
+            "label": "Total current",
+            "unit": "mA",
+            "expected": 4,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "R_eq = (4 × 12)/(4 + 12) = 3 kΩ.",
+          "I₁ = 12/4 = 3 mA; I₂ = 12/12 = 1 mA.",
+          "I_T = I₁ + I₂ = 4 mA."
+        ],
+        "check": "12 V / 3 kΩ = 4 mA."
+      },
+      {
+        "id": "parallel-check",
+        "title": "Parallel knowledge check",
+        "prompt": "Two positive resistors share both terminals.",
+        "fields": [
+          {
+            "id": "v",
+            "label": "Which quantity is identical?",
+            "options": [
+              "Current",
+              "Voltage",
+              "Power"
+            ],
+            "expected": "Voltage",
+            "kind": "choice",
+            "hint": "Think about shared node potentials."
+          },
+          {
+            "id": "r",
+            "label": "Equivalent resistance relative to the smallest branch resistance?",
+            "options": [
+              "Greater",
+              "Equal",
+              "Smaller"
+            ],
+            "expected": "Smaller",
+            "kind": "choice",
+            "hint": "Consider adding branch conductance."
+          }
+        ],
+        "steps": [
+          "Both terminals are shared so the voltage is identical.",
+          "Each branch contributes positive conductance; total conductance exceeds each branch and its reciprocal is smaller."
+        ],
+        "check": ""
+      }
+    ],
+    "experiment": "parallel",
+    "lab": {
+      "title": "Branch currents",
+      "netlist": "V1 in 0 10\nR1 in 0 2k\nR2 in 0 5k\n.op\n.end",
+      "steps": [
+        "Wire both resistors between in and ground. Run .op.",
+        "Inspect I(R1), I(R2), I(V1); the source current sign follows LTspice reference direction."
+      ],
+      "observations": "5 mA and 2 mA branch currents; source delivers 7 mA."
+    }
+  },
+  {
+    "id": "dividers",
+    "week": 1,
+    "title": "2.3 · Kirchhoff, dividers & mixed circuits",
+    "minutes": 80,
+    "objectives": [
+      "Apply signed KCL and KVL.",
+      "Derive and use unloaded and loaded voltage division.",
+      "Reduce mixed networks."
+    ],
+    "theory": [
+      {
+        "title": "Kirchhoff laws",
+        "body": "Use consistent reference directions. At an ideal lumped-circuit node, entering currents are positive and leaving currents negative. Around a loop, count rises positive and drops negative.",
+        "formula": "Σ Iₖ = 0;  Σ Vⱼ = 0",
+        "definitions": [
+          "Iₖ: signed branch current (A).",
+          "Vⱼ: signed loop voltage change (V).",
+          "k and j: branch and element indices (dimensionless).",
+          "Σ: sum over all branches or loop elements."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Voltage divider",
+        "body": "For two series resistors carrying the same current, the output at their junction relative to ground is proportional to the lower resistance.",
+        "formula": "V_out = V_S R₂/(R₁+R₂)",
+        "definitions": [
+          "V_out: output voltage (V).",
+          "V_S: source voltage (V).",
+          "R₁: upper resistance (Ω).",
+          "R₂: lower resistance (Ω)."
+        ],
+        "derivation": [
+          "I = V_S/(R₁+R₂), where I is current (A).",
+          "V_out = IR₂. Substitute I.",
+          "With a load R_L (Ω) across R₂, replace R₂ by R₂ || R_L before calculating."
+        ]
+      },
+      {
+        "title": "Current divider",
+        "body": "Branches share voltage, so the total current divides inversely with branch resistance.",
+        "formula": "I₁ = I_T R₂/(R₁+R₂)",
+        "definitions": [
+          "I₁: branch 1 current (A).",
+          "I_T: total current (A).",
+          "R₁, R₂: parallel branch resistances (Ω)."
+        ],
+        "derivation": [
+          "I₁ = V/R₁ and I_T = V(1/R₁+1/R₂), where V is the common voltage (V).",
+          "Divide the expressions to obtain I₁/I_T."
+        ]
+      },
+      {
+        "title": "Mixed circuits",
+        "body": "Reduce true parallel groups first, combine true series groups, find total current, then work backward to branch voltages and currents. Not every network can be reduced this way: bridge circuits may need nodal analysis.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "mixed-1",
+        "title": "Loaded voltage divider",
+        "prompt": "An ideal 18 V supply drives R₁ = 3 kΩ in series with R₂ = 6 kΩ. A load R_L = 3 kΩ is connected from the midpoint to ground.",
+        "fields": [
+          {
+            "id": "parallel",
+            "label": "Lower equivalent resistance",
+            "unit": "kΩ",
+            "expected": 2,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "v",
+            "label": "Loaded output voltage",
+            "unit": "V",
+            "expected": 7.2,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "is",
+            "label": "Source current",
+            "unit": "mA",
+            "expected": 3.6,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "il",
+            "label": "Load current",
+            "unit": "mA",
+            "expected": 2.4,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "R_lower = R₂R_L/(R₂+R_L) = 6×3/9 = 2 kΩ.",
+          "R_eq = 3+2 = 5 kΩ; I_T = 18/5 = 3.6 mA.",
+          "V_out = I_T × R_lower = 7.2 V.",
+          "I_L = V_out/R_L = 2.4 mA."
+        ],
+        "check": "The R₂ branch carries 1.2 mA; KCL: 1.2 + 2.4 = 3.6 mA."
+      },
+      {
+        "id": "kirchhoff-1",
+        "title": "Signed currents and voltages",
+        "prompt": "A node receives 5 mA and 2 mA; 3 mA leaves through one branch. A separate loop has a 15 V supply and drops of 3 V, 5 V and an unknown drop.",
+        "fields": [
+          {
+            "id": "i",
+            "label": "Remaining outgoing current",
+            "unit": "mA",
+            "expected": 4,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "v",
+            "label": "Unknown voltage drop",
+            "unit": "V",
+            "expected": 7,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "KCL: 5+2−3−I₄ = 0, where I₄ is the unknown outgoing current (mA). I₄ = 4 mA.",
+          "KVL: 15−3−5−V₃ = 0, where V₃ is the unknown drop (V). V₃ = 7 V."
+        ],
+        "check": "Both signed sums are zero."
+      }
+    ],
+    "experiment": "divider",
+    "lab": {
+      "title": "Loaded divider",
+      "netlist": "V1 in 0 12\nR1 in out 2k\nR2 out 0 4k\nRL out 0 4k\n.op\n.end",
+      "steps": [
+        "Compute the unloaded output first. Connect RL and rerun .op.",
+        "Compare V(out) and the two lower branch currents."
+      ],
+      "observations": "Unloaded 8 V; loaded 6 V."
+    }
+  },
+  {
+    "id": "nodal",
+    "week": 1,
+    "title": "2.4 · Nodal analysis & Thévenin",
+    "minutes": 45,
+    "objectives": [
+      "Build a KCL equation from node voltages.",
+      "Find a two-terminal Thévenin equivalent."
+    ],
+    "theory": [
+      {
+        "title": "Node-voltage method",
+        "body": "Choose reference ground (0 V), express each branch current as a voltage difference over resistance, then impose KCL.",
+        "formula": "Σ (V_a − V_b)/R_ab = 0",
+        "definitions": [
+          "V_a: unknown node potential (V).",
+          "V_b: adjacent node potential (V).",
+          "R_ab: resistance connecting nodes a and b (Ω).",
+          "Σ: sum over outgoing branches."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Thévenin equivalent",
+        "body": "A linear two-terminal network can be replaced by an ideal voltage source in series with a resistance. For independent sources, suppress ideal voltage sources by shorting and ideal current sources by opening them. For dependent sources retain them and use a test source.",
+        "formula": "V_th = V_oc;  R_th = V_test/I_test",
+        "definitions": [
+          "V_th: Thévenin source voltage (V).",
+          "V_oc: open-circuit output (V).",
+          "R_th: equivalent resistance (Ω).",
+          "V_test: test terminal voltage (V).",
+          "I_test: test current entering the suppressed-source network (A)."
+        ],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "nodal-1",
+        "title": "A divider as a source",
+        "prompt": "A 10 V source and 2 kΩ upper resistor feed a 3 kΩ lower resistor to ground. Find the Thévenin equivalent seen from the midpoint to ground.",
+        "fields": [
+          {
+            "id": "v",
+            "label": "Open-circuit voltage",
+            "unit": "V",
+            "expected": 6,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "r",
+            "label": "Thévenin resistance",
+            "unit": "kΩ",
+            "expected": 1.2,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "Open-circuit V_th = 10 × 3/(2+3) = 6 V.",
+          "Set the independent ideal source to 0 V (short). Both resistors now connect from midpoint to ground.",
+          "R_th = 2×3/(2+3) = 1.2 kΩ."
+        ],
+        "check": "A 1.2 kΩ load would reduce output to 3 V."
+      }
+    ],
+    "experiment": null,
+    "lab": {
+      "title": "Thévenin comparison",
+      "netlist": "V1 in 0 10\nR1 in out 2k\nR2 out 0 3k\nRL out 0 1.2k\n.op\n.end",
+      "steps": [
+        "Run .op. Compare with a replacement 6 V source in series with 1.2 kΩ resistance and the same load."
+      ],
+      "observations": "Both deliver 3 V at the load."
+    }
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "id": "semiconductor",
+    "week": 3,
+    "title": "Semiconductor fundamentals",
+    "minutes": 100,
+    "objectives": [
+      "Distinguish majority carriers and PN junction bias.",
+      "Use the Shockley equation in its valid region."
+    ],
+    "theory": [
+      {
+        "title": "Charge carriers",
+        "body": "Doping introduces donor or acceptor impurities. In n-type material electrons are majority carriers; in p-type material holes are majority carriers. Both remain electrically neutral overall.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      },
+      {
+        "title": "PN junction",
+        "body": "Diffusion across the junction creates a depletion region and built-in electric field. Forward bias reduces the barrier; reverse bias increases it until breakdown.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      },
+      {
+        "title": "Idealised diode current",
+        "body": "The exponential model is useful below high-injection and breakdown limits.",
+        "formula": "I_D = I_S [exp(V_D/(ηV_T)) − 1];  V_T = k_B T/q",
+        "definitions": [
+          "I_D: diode current (A).",
+          "I_S: reverse saturation parameter (A).",
+          "V_D: anode-to-cathode voltage (V).",
+          "η: ideality factor (dimensionless).",
+          "V_T: thermal voltage (V).",
+          "k_B: Boltzmann constant (J/K).",
+          "T: absolute temperature (K).",
+          "q: elementary charge magnitude (C).",
+          "exp: exponential function."
+        ],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "semi-1",
+        "title": "Bias and exponential dependence",
+        "prompt": "Assume η = 1, I_S = 1 nA and V_T = 26 mV. A diode has V_D = 0.18 V.",
+        "fields": [
+          {
+            "id": "carrier",
+            "label": "Majority carriers in n-type silicon?",
+            "options": [
+              "Electrons",
+              "Holes"
+            ],
+            "expected": "Electrons",
+            "kind": "choice",
+            "hint": "Donor doping contributes mobile negative charge."
+          },
+          {
+            "id": "i",
+            "label": "Model diode current",
+            "unit": "uA",
+            "expected": 1.0144396222533456,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.015
+          }
+        ],
+        "steps": [
+          "Donors provide electrons as majority carriers.",
+          "Convert V_T to 0.026 V. Substitute I_D = 10⁻⁹[exp(0.18/0.026)−1] A ≈ 1.01 µA."
+        ],
+        "check": "Increasing forward voltage increases the current exponentially in this model."
+      }
+    ],
+    "experiment": null,
+    "lab": {
+      "title": "Diode I–V curve",
+      "netlist": "V1 in 0 0\nD1 in 0 DTEST\n.model DTEST D(Is=1n N=1)\n.dc V1 0 0.5 0.005\n.end",
+      "steps": [
+        "Plot I(D1) in a DC sweep.",
+        "Observe how current changes with forward voltage."
+      ],
+      "observations": "Forward current grows rapidly; the model is illustrative, not a particular part."
+    }
+  }
+]

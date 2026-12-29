@@ -1,0 +1,118 @@
+[
+  {
+    "id": "ac",
+    "week": 2,
+    "title": "Sinusoids, impedance & frequency response",
+    "minutes": 150,
+    "objectives": [
+      "Convert between peak and RMS.",
+      "Use complex impedance and calculate RC response."
+    ],
+    "theory": [
+      {
+        "title": "Sinusoidal quantities",
+        "body": "For a zero-offset sinusoid, RMS is the DC voltage that produces the same average heating in a resistor.",
+        "formula": "v(t) = V_p sin(2πft + φ);  V_rms = V_p/√2",
+        "definitions": [
+          "v(t): instantaneous voltage (V).",
+          "V_p: peak voltage (V).",
+          "f: frequency (Hz).",
+          "t: time (s).",
+          "φ: initial phase (rad).",
+          "V_rms: root-mean-square voltage (V).",
+          "π: mathematical constant."
+        ],
+        "derivation": [
+          "Period T = 1/f (s).",
+          "V_rms = √[(1/T)∫₀ᵀ v²(t) dt]; average sin² over a cycle is 1/2."
+        ]
+      },
+      {
+        "title": "Reactive elements",
+        "body": "In sinusoidal steady state, phasors encode the magnitude and phase of a signal. A capacitor current leads its voltage by 90°, while an ideal inductor current lags by 90°.",
+        "formula": "Z_C = 1/(jωC);  Z_L = jωL;  ω = 2πf",
+        "definitions": [
+          "Z_C, Z_L: complex impedances (Ω).",
+          "C: capacitance (F).",
+          "L: inductance (H).",
+          "j: imaginary unit (j² = −1).",
+          "ω: angular frequency (rad/s).",
+          "f: frequency (Hz)."
+        ],
+        "derivation": [
+          "i_C = C dv_C/dt; i_C is current (A), v_C capacitor voltage (V).",
+          "v_L = L di_L/dt; v_L is inductor voltage (V), i_L inductor current (A).",
+          "Differentiating a complex exponential multiplies it by jω."
+        ]
+      },
+      {
+        "title": "RC low-pass response",
+        "body": "An output across the capacitor in a series RC network attenuates high frequencies.",
+        "formula": "H(jω) = 1/(1+jωRC);  f_c = 1/(2πRC)",
+        "definitions": [
+          "H: complex output/input voltage ratio (dimensionless).",
+          "R: series resistance (Ω).",
+          "C: capacitance (F).",
+          "ω: angular frequency (rad/s).",
+          "f_c: cutoff frequency (Hz)."
+        ],
+        "derivation": [
+          "Use complex voltage division H = Z_C/(R+Z_C).",
+          "At ωRC = 1, |H| = 1/√2 and phase = −45°."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ac-1",
+        "title": "RMS and RC pole",
+        "prompt": "A zero-offset sinusoid has a peak of 10 V at 50 Hz. A separate RC low-pass has R = 1 kΩ and C = 100 nF.",
+        "fields": [
+          {
+            "id": "rms",
+            "label": "RMS voltage",
+            "unit": "V",
+            "expected": 7.07107,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "period",
+            "label": "Signal period",
+            "unit": "ms",
+            "expected": 20,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "fc",
+            "label": "RC cutoff",
+            "unit": "Hz",
+            "expected": 1591.55,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "V_rms = 10/√2 = 7.071 V.",
+          "T = 1/50 = 0.02 s = 20 ms.",
+          "f_c = 1/(2π×1000×100×10⁻⁹) = 1591.55 Hz."
+        ],
+        "check": "At cutoff the gain is −3.01 dB."
+      }
+    ],
+    "experiment": "rc",
+    "lab": {
+      "title": "RC frequency response",
+      "netlist": "V1 in 0 AC 1\nR1 in out 1k\nC1 out 0 100n\n.ac dec 100 10 100k\n.end",
+      "steps": [
+        "Run AC analysis. Plot V(out).",
+        "Locate the frequency where magnitude reaches −3 dB and phase −45°."
+      ],
+      "observations": "Cutoff approximately 1.59 kHz."
+    }
+  }
+]

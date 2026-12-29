@@ -1,0 +1,116 @@
+[
+  {
+    "id": "opamp",
+    "week": 9,
+    "title": "Operational amplifiers & feedback",
+    "minutes": 150,
+    "objectives": [
+      "Explain when virtual short is valid.",
+      "Calculate closed-loop inverting and non-inverting gain."
+    ],
+    "theory": [
+      {
+        "title": "Ideal model",
+        "body": "An ideal operational amplifier has infinite open-loop gain, infinite input impedance, and zero output impedance. With stable negative feedback and unsaturated operation, its input voltage difference approaches zero.",
+        "formula": "V_o = A_OL(V_+ − V_−)",
+        "definitions": [
+          "V_o: output voltage (V).",
+          "A_OL: open-loop voltage gain (dimensionless).",
+          "V_+, V_−: non-inverting and inverting input potentials (V)."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Inverting amplifier",
+        "body": "With non-inverting input grounded, the inverting node is at virtual ground under the valid feedback assumptions. It is not a physical short to ground.",
+        "formula": "A_v = −R_f/R_in",
+        "definitions": [
+          "A_v: closed-loop gain (dimensionless).",
+          "R_f: feedback resistance (Ω).",
+          "R_in: input resistance (Ω)."
+        ],
+        "derivation": [
+          "Input current I = V_in/R_in (A), where V_in is input voltage (V).",
+          "Ideal amplifier input draws zero current, so the same current flows through R_f.",
+          "V_o = −IR_f. Divide V_o by V_in."
+        ]
+      },
+      {
+        "title": "Non-inverting amplifier",
+        "body": "The feedback divider samples the output; the inverting input follows the non-inverting input.",
+        "formula": "A_v = 1 + R_f/R_g",
+        "definitions": [
+          "A_v: closed-loop gain (dimensionless).",
+          "R_f: resistor from output to inverting input (Ω).",
+          "R_g: resistor from inverting input to ground (Ω)."
+        ],
+        "derivation": [
+          "V_− = V_o R_g/(R_g+R_f).",
+          "V_− ≈ V_+ = V_in. Rearrange."
+        ]
+      },
+      {
+        "title": "Practical boundaries",
+        "body": "Check supply rails, input common-mode range, output swing, gain-bandwidth product, slew rate, and stability. A virtual short is not valid for open-loop comparison or saturated amplifiers.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "op-1",
+        "title": "Inverting and non-inverting configuration",
+        "prompt": "Use an ideal op-amp with ample supply headroom; R_in = R_g = 2 kΩ and R_f = 10 kΩ. Input is 0.4 V.",
+        "fields": [
+          {
+            "id": "inv",
+            "label": "Inverting output",
+            "unit": "V",
+            "expected": -2,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "non",
+            "label": "Non-inverting output",
+            "unit": "V",
+            "expected": 2.4,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "short",
+            "label": "When is the virtual short approximation valid?",
+            "options": [
+              "Any op-amp circuit",
+              "Stable negative feedback, linear output",
+              "During saturation"
+            ],
+            "expected": "Stable negative feedback, linear output",
+            "kind": "choice",
+            "hint": "Consider the conditions used to derive closed-loop gain."
+          }
+        ],
+        "steps": [
+          "Inverting A_v = −10/2 = −5; output = −5×0.4 = −2 V.",
+          "Non-inverting A_v = 1+10/2 = 6; output = 6×0.4 = 2.4 V.",
+          "Stable negative feedback maintains a small differential input while the output stays linear."
+        ],
+        "check": "Both outputs must remain within the actual output swing."
+      }
+    ],
+    "experiment": "opamp",
+    "lab": {
+      "title": "Idealised inverting gain",
+      "netlist": "VIN in 0 0.4\nRI in neg 2k\nRF out neg 10k\nEOP out 0 0 neg 100000\n.op\n.end",
+      "steps": [
+        "Run .op. Check V(neg) and V(out).",
+        "The dependent source is finite gain but has no supply limits."
+      ],
+      "observations": "V(out) ≈ −2 V; V(neg) is near zero."
+    }
+  }
+]

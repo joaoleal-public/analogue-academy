@@ -1,0 +1,81 @@
+[
+  {
+    "id": "advancedop",
+    "week": 10,
+    "title": "Advanced op-amp circuits",
+    "minutes": 130,
+    "objectives": [
+      "Derive an ideal integrator.",
+      "Explain comparator hysteresis and practical limits."
+    ],
+    "theory": [
+      {
+        "title": "Integrator",
+        "body": "Replace the feedback resistor of an inverting amplifier with a capacitor. Assuming an ideal op-amp and linear operation, the output changes according to the integral of the input.",
+        "formula": "v_o(t) = v_o(0) − (1/RC)∫₀ᵗ v_in(τ)dτ",
+        "definitions": [
+          "v_o(t): instantaneous output voltage (V).",
+          "v_o(0): initial output (V).",
+          "v_in(τ): input voltage at integration time τ (V).",
+          "t,τ: time (s).",
+          "R: input resistor (Ω).",
+          "C: feedback capacitor (F).",
+          "∫: integration over time."
+        ],
+        "derivation": [
+          "The resistor current equals v_in/R.",
+          "KCL forces it through the capacitor: v_in/R = −C dv_o/dt.",
+          "Integrate with the initial condition."
+        ]
+      },
+      {
+        "title": "Comparator and hysteresis",
+        "body": "A comparator switches output according to the sign of the input difference. Positive feedback creates separate rising and falling thresholds, improving noise immunity. A general-purpose op-amp may recover slowly from saturation; use an appropriate comparator for real designs.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      },
+      {
+        "title": "Instrumentation",
+        "body": "A differential/instrumentation amplifier amplifies the difference between two inputs while rejecting a shared common-mode signal. Real resistor mismatch and finite common-mode rejection limit precision.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "adv-1",
+        "title": "Integrator slope",
+        "prompt": "An ideal inverting integrator has R = 10 kΩ, C = 1 µF, initial output 0 V, and constant 0.1 V input for 20 ms. Assume no saturation.",
+        "fields": [
+          {
+            "id": "out",
+            "label": "Output voltage after 20 ms",
+            "unit": "V",
+            "expected": -0.2,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "RC = 10000×10⁻⁶ = 0.01 s.",
+          "dv_o/dt = −0.1/0.01 = −10 V/s.",
+          "After 0.02 s, v_o = −10×0.02 = −0.2 V."
+        ],
+        "check": "In a real integrator check offset, leakage and output swing."
+      }
+    ],
+    "experiment": null,
+    "lab": {
+      "title": "Integrator transient",
+      "netlist": "VIN in 0 PULSE(0 0.1 1m 1u 1u 20m 40m)\nRI in neg 10k\nCF neg out 1u\nRF neg out 100Meg\nEOP out 0 0 neg 100000\n.tran 0 40m 0 10u\n.end",
+      "steps": [
+        "Plot V(in) and V(out).",
+        "Measure slope during the positive input pulse."
+      ],
+      "observations": "Approximately −10 V/s while input is 0.1 V."
+    }
+  }
+]

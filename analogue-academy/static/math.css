@@ -1,0 +1,19 @@
+@font-face {
+  font-family: "AA Math";
+  src: url("/fonts/DejaVuMathTeXGyre.ttf") format("truetype");
+  font-display: swap;
+}
+.math-typeset { display:none; }
+.math-plain { white-space:pre-wrap; }
+:root[data-math="on"] .math-plain { display:none; }
+:root[data-math="on"] .math-inline { display:inline; }
+:root[data-math="on"] .math-inline .math-typeset {
+  display:inline-block; max-width:100%; overflow-x:auto; vertical-align:middle;
+}
+:root[data-math="on"] .math-display { display:block; min-width:0; max-width:100%; }
+:root[data-math="on"] .math-display .math-typeset {
+  display:block; max-width:100%; overflow-x:auto; padding-block:0.25em; text-align:left;
+}
+.math-typeset math,.math-probe math { font-family:"AA Math", math, serif; font-size:1.04em; color:inherit; }
+.math-typeset:focus-visible { outline:2px solid var(--focus); outline-offset:-2px; border-radius:3px; }
+.math-probe {position:absolute;left:-10000px;top:0;visibility:hidden;}

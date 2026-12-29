@@ -1,0 +1,93 @@
+[
+  {
+    "id": "bjtamp",
+    "week": 6,
+    "title": "BJT · Small-signal amplifiers",
+    "minutes": 150,
+    "objectives": [
+      "Linearise near a Q-point.",
+      "Estimate common-emitter gain and input resistance."
+    ],
+    "theory": [
+      {
+        "title": "Small signal model",
+        "body": "A DC bias point establishes the operating condition; small variations are linearised around it. The hybrid-π model uses transconductance and base-emitter small-signal resistance.",
+        "formula": "g_m = I_C/V_T;  r_π = β/g_m",
+        "definitions": [
+          "g_m: transconductance (S).",
+          "I_C: quiescent collector current (A).",
+          "V_T: thermal voltage (V), about 26 mV near room temperature.",
+          "r_π: small-signal base-emitter resistance (Ω).",
+          "β: current gain (dimensionless)."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Common-emitter stage",
+        "body": "With emitter at AC ground, neglecting output resistance and loading other than R_L, a collector current increment produces an opposite collector voltage increment.",
+        "formula": "A_v ≈ −g_m(R_C || R_L)",
+        "definitions": [
+          "A_v: small-signal voltage gain (dimensionless).",
+          "R_C: collector resistance (Ω).",
+          "R_L: AC load resistance (Ω).",
+          "||: parallel equivalent operation."
+        ],
+        "derivation": [
+          "i_c = g_m v_be, with i_c (A) and v_be (V) incremental quantities.",
+          "v_out = −i_c(R_C || R_L), where v_out is incremental output voltage (V).",
+          "Divide by v_be."
+        ]
+      },
+      {
+        "title": "Other configurations",
+        "body": "A common-collector emitter follower gives near-unity positive voltage gain and lower output impedance. A common-base stage has low input impedance and non-inverting voltage gain. Coupling and bypass capacitors set low-frequency poles; parasitic capacitances affect high frequency.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "bjtamp-1",
+        "title": "Midband gain",
+        "prompt": "At I_C = 1 mA, V_T = 25 mV, β = 100, R_C = 2 kΩ, R_L = 2 kΩ. Emitter is AC-grounded.",
+        "fields": [
+          {
+            "id": "rp",
+            "label": "r_π",
+            "unit": "kΩ",
+            "expected": 2.5,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "gain",
+            "label": "Voltage gain",
+            "unit": "",
+            "expected": -40,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "g_m = 0.001/0.025 = 0.04 S.",
+          "r_π = 100/0.04 = 2500 Ω = 2.5 kΩ.",
+          "R_C || R_L = 1 kΩ. A_v = −0.04×1000 = −40."
+        ],
+        "check": "Negative sign denotes 180° inversion."
+      }
+    ],
+    "experiment": null,
+    "lab": {
+      "title": "Small-signal common emitter",
+      "netlist": "VCC cc 0 12\nVBB bias 0 0.68\nVIN b bias AC 1\nRC cc c 2k\nQ1 c b 0 QTEST\n.model QTEST NPN(BF=100 IS=1e-15)\n.ac dec 50 10 1Meg\n.end",
+      "steps": [
+        "Run .op separately to obtain I_C; then run AC and inspect V(c).",
+        "Estimate g_m using the simulated bias and compare gain."
+      ],
+      "observations": "The gain is inverting; actual bias depends on the model."
+    }
+  }
+]

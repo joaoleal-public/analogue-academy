@@ -1,0 +1,486 @@
+ANALOGUE ACADEMY — FEATURE ROADMAP & BUILD REGISTER
+Public, anonymised planning projection; not the private canonical registry or an approval credential.
+Feature IDs, technical scopes and status retained except privacy-only redaction of F08’s attribution.
+Do not import this projection into an existing private Feature Manager. Use its private canonical roadmap.
+Approval is always explicit for each feature; one active development feature. F10 remains offline and local.
+Historical learner-specific approvals and logs remain private. Public source does not constitute a release.
+
+F01 — FEATURE MANAGER TOOL
+Status: COMPLETE | Activation: installed v1.0.0; active by default (user-configurable)
+Feasibility: High | Difficulty: Medium-high
+Estimate: 12–22k tokens; 20–40 min active effort; €0 runtime API cost.
+Scope:
+- Separate local companion interface, ideally a lightweight launcher/admin
+  process using the standard library, running alongside the course app.
+- Registry of planned and installed features with stable IDs, versions, status,
+  activation/deactivation, per-feature settings, estimates and approval log.
+- Explicit per-feature approval control; confirmation before an implementation
+  or change is undertaken; status updates before, during and after a build.
+- Persistent configuration; safe defaults; backups; status and health check;
+  restart only the app process managed by the launcher (never kill unrelated
+  processes). Prefer live setting reload for toggles and restart only when needed.
+- The manager records approval and creates a handover/specification for ChatGPT.
+  It cannot autonomously perform ChatGPT coding tasks or inspect subscription
+  usage without an authorised integration; no autonomous code generation or
+  ChatGPT API/key required. Approval in the local UI is not automatically
+  transmitted into this conversation. Provide a copyable approved build request.
+- Preserve offline usage, existing data, and support Windows startup.
+Acceptance: approval/status persistence, toggles, settings, controlled
+start/stop/restart, backup/compatibility, no action without explicit approval.
+Dependencies: none. Prioritise this before adding other features.
+Implementation record (v1.0.0):
+- Separate local manager and Windows/cross-platform launchers; registry with
+  approval snapshots, dependency and one-active-build constraints, persisted
+  settings/status/audit log, copyable handover, and installed-version manifest.
+- Live activation of F01 controls managed start/restart; safe stop and manager
+  access remain possible. Planned features cannot be activated. F02–F07 are
+  not implemented. Future settings require their own approved integrations.
+- Managed child ownership via subprocess handle, per-launch health marker and
+  private stdin shutdown; no PID adoption or termination of foreign processes.
+  Configurable course port, optional browser launch, backup before restart,
+  consistent SQLite snapshots and hashes, independent manager state.
+- Local registry is an operational record, not automatic ChatGPT/Library
+  synchronisation. Canonical Features.txt is updated at approved milestones.
+
+F02 — BIBLIOGRAPHY
+Status: PLANNED | Activation: not implemented
+Feasibility: High | Difficulty: Low-medium
+Estimate: 5–10k tokens; 10–25 min; €0 runtime API cost.
+Scope:
+- Whole-course bibliography with 1–3 appropriate references per section;
+  open educational resources preferred when available.
+- Source title, author/organisation, chapter/page or topic when verifiable,
+  official URL, access/licence note. Include videos where appropriate and
+  avoid duplicating F03 video records.
+- Central reference catalogue and per-section links; distinguish open access
+  from open licence; verify live links/availability and avoid copying texts.
+Acceptance: course-wide and section-specific references display correctly;
+verified and relevant source entries; links work as of verification date.
+Dependencies: F01. Shared reference IDs used by F03.
+
+F03 — RELATED VIDEO CONTENT
+Status: PLANNED | Activation: not implemented
+Feasibility: High (internet required for playback) | Difficulty: Low-medium
+Estimate: 6–12k tokens; 15–30 min; €0 runtime API cost.
+Scope:
+- Curated YouTube educational videos matched to sections; target 1–2 per
+  substantive lesson, subject to quality/availability.
+- Collapsible spoilers with title, channel, relevance, duration if verified
+  and playback only after explicit user action; privacy-conscious embedding
+  when permitted, otherwise open official video link.
+- No autoplay; offline fallback to metadata and link. No downloading videos
+  or requiring paid YouTube/API services. Reuse F02 bibliography catalogue.
+Acceptance: relevant resources verified; collapse/expand; disabled feature
+does not load third-party content; usable fallback if embedding is restricted.
+Dependencies: F01, F02.
+
+F04 — PROBLEM-SOLVING APPROACHES & METHODOLOGIES
+Status: PLANNED | Activation: not implemented
+Feasibility: High | Difficulty: Medium
+Estimate: 6–12k tokens; 15–30 min; €0 runtime API cost.
+Scope:
+- Dedicated problem-solving section with a repeatable workflow: identify
+  topology, assumptions, sign conventions, equations, units, solve, verify.
+- Chapter-specific methods for DC, AC, diodes, BJT/MOSFET bias and gain,
+  op-amps, analysis of feedback, and LTspice comparison.
+- Worked method checklists and common pitfalls; retain evaluate-before-reveal.
+Acceptance: section-appropriate workflows, defined quantities and units,
+clear validity conditions and engineering checks.
+Dependencies: F01. Informs F07 exercise taxonomy.
+
+F05 — EMBEDDED SCIENTIFIC CALCULATOR
+Status: PLANNED | Activation: not implemented
+Feasibility: High | Difficulty: Medium-high
+Estimate: 10–20k tokens; 20–40 min; €0 runtime API cost.
+Scope:
+- Convenient always-accessible calculator icon, clean hideable/draggable
+  panel, responsive/focus-accessible fallback, history.
+- Deterministic backend numerical evaluation (no LLM arithmetic; no Python
+  eval); restricted grammar and allowed mathematical operations.
+- Arithmetic, parentheses, powers, roots, logarithms, exponentials,
+  trigonometry, degree/radian switch, scientific notation, engineering prefix
+  conversions, real and complex values/phasors as practical.
+- Explicit domain/overflow/division-by-zero errors; test expected results
+  and numerical tolerances. State numerical precision; no promise of exact
+  symbolic arithmetic or zero floating-point error.
+- Any later symbolic/CAS solver or arbitrary unit algebra requires separate
+  approval and dependency review.
+Acceptance: verified calculations, error handling, safe bounded input,
+draggable/hideable panel on desktop, keyboard access, no data leakage.
+Dependencies: F01.
+
+F06 — EXTEND LTSPICE EXAMPLES
+Status: PLANNED | Activation: not implemented
+Feasibility: High for netlist authoring; conditional for live LTspice testing
+Difficulty: Medium-high
+Estimate: 8–16k tokens; 20–45 min; €0 runtime API cost.
+Scope:
+- Add multiple practical examples across chapters, starting with 2.1–2.4.
+- Compatible .cir downloads, analysis commands, clear schematic/node values,
+  theoretical predictions, hidden expected results, comparison tasks.
+- Add a representative DC operating point, transient, AC sweep and DC sweep
+  where relevant; use realistic device models only with suitable permission.
+- Static syntax and equation checks; distinguish authored examples from
+  simulations actually executed and verified in LTspice.
+Acceptance: self-contained netlists and instructions, internally consistent
+predictions, execution verification only if LTspice is available.
+Dependencies: F01, F04. No simulator installation or remote control implied.
+
+F07 — TIERED PROBLEM / EXERCISE BANK
+Status: PLANNED | Activation: not implemented
+Feasibility: High | Difficulty: High (content and verification effort)
+Estimate: 20–45k tokens; 45–100 min; €0 runtime API cost.
+Scope:
+- Chapter/section-filtered bank of foundation, intermediate, advanced,
+  and optional design challenges. Aim initially for at least one original
+  set per three tiers for substantive sections, expanding in approved batches.
+- Diversified problems with clear givens, requested quantities, assumptions,
+  diagrams where useful, per-part grading, optional hints, solutions gated
+  behind evaluation, and physically meaningful verification.
+- Reuse the units-aware evaluator; add tolerance and regression tests;
+  do not claim automatic grading of unrestricted mathematical reasoning.
+- Existing exercise and progress IDs remain stable. New unique IDs;
+  bank filters and difficulty metadata. Prefer original exercises; when
+  using external inspirations, cite appropriately and do not copy protected
+  question banks.
+Acceptance: all keys independently checked, no answer leakage before
+evaluation, appropriate difficulty and chapter coverage, progress retained.
+Dependencies: F01, F04; F05 and F06 useful but not strictly required.
+
+F08 — APPLICATION THEME & COLOUR PALETTE
+Status: COMPLETE | Activation: v1.0.0 delivered; Original default; Purple selectable after installation
+Feasibility: High | Difficulty: Low-medium (CSS and registry migration)
+Estimate: 6–12k tokens; 15–30 min active effort; €0 runtime API cost.
+Priority: recommended next after F01 validation, independently of F02–F07.
+Scope:
+- Colour-only visual refresh, based on the project owner's supplied purple reference image.
+  Preserve the existing layout, navigation, typography, learning workflow,
+  accessibility, and all course content/IDs. Use the existing UI as the basis.
+- Initial light-purple theme palette and suggested semantic roles:
+  #F4EFFA — pale lavender: page background / subtle surface.
+  #2F184B — deep aubergine: primary text, navigation and headings.
+  #532B88 — royal purple: primary actions, selected controls, links.
+  #9B72CF — mid purple: accents, active indicators, decorative highlights.
+  #C8B1E4 — light lavender: secondary surfaces, borders, hover/selection fills.
+  Keep white/neutral surfaces where useful. Choose accessible foregrounds
+  and adapt secondary shades if contrast requires it; do not use white
+  normal-size text on #9B72CF (estimated contrast 3.68:1; #2F184B
+  on this shade is also below 4.5:1 at 4.21:1). Use a darker foreground
+  if text is necessary, or reserve mid purple for non-text accents.
+- Consolidate colour definitions into semantic CSS custom properties, with
+  consistent roles in the course UI and companion Feature Manager. Retain
+  diagrams' electrical polarity and grading/status colours (green, amber,
+  red) where they convey meaning; recolour decorative elements only.
+- Introduce the Purple theme as a selectable alternative to the existing
+  Original theme; preserve Original on upgrade until user selects Purple.
+  Store the preference locally via the Feature Manager, persist on restart,
+  apply it to both interfaces without unnecessary process restarts, and allow
+  immediate reversal. Existing course direct-launch operation must still work
+  offline, including reading any previously saved theme preference.
+- Extend the installed manifest and feature manager catalogue only as necessary
+  to register F08 following approval. Migrate existing seven-feature
+  manager.json safely to the expanded catalogue (including F09 as uninstalled
+  planning metadata only) without losing F01–F07 history,
+  activation, settings, approvals, or progress. Back up before migration.
+  Do not overwrite or reset existing data.
+Exclusions:
+- No new curriculum, functionality from F02–F07, layout redesign, logo,
+  font replacement, dark mode, arbitrary colour editor, or theme gallery.
+  Any later expansion requires separate approval; this release has only
+  Original and Purple choices.
+Acceptance:
+- All five specified colours used in appropriate semantic roles; distinguish
+  text, surfaces, links, focus/hover/selected/disabled states and assessment
+  feedback. Verify normal text contrast (at least 4.5:1), large text and
+  applicable UI component contrast (at least 3:1), and visible keyboard focus.
+- Existing app and manager render with consistent selected theme; Original
+  remains available and switching persists after reload/restart.
+- Regression tests on navigation, exercise evaluation/reveal, course health,
+  configuration, and approval guards pass. Verify backup/migration from an
+  authentic seven-feature registry and byte-preservation of course content.
+- Test desktop/mobile layouts in a real browser if available, label visual
+  checks and Windows smoke test unverified if unavailable; no claims of
+  rendered testing without execution.
+Dependencies: F01. No dependency on F02–F07.
+
+F09 — MATHEMATICAL EQUATION TYPESETTING
+Status: COMPLETE | Activation: installed v1.0.0; enabled by default; reversible live plain-text option
+Feasibility: High, conditional on lawful offline renderer availability.
+Difficulty: Medium-high (all existing lessons, dynamic solution rendering,
+offline dependency and safe registry/content migration).
+Estimate: 10–18k tokens; 25–45 min active effort; €0 runtime API cost.
+Priority: recommended after F08, but independently approvable.
+Scope:
+- Upgrade current plain-text equation rendering to consistent, textbook-style
+  mathematical notation comparable to LaTeX. Render inline and display math,
+  including stacked fractions, superscripts/subscripts, Greek symbols,
+  derivatives, sums, complex numbers, phasors and aligned multi-step
+  derivations. Use appropriate roman SI units and explicit variable definitions.
+- Prefer a locally bundled, open-source renderer such as KaTeX, with MathJax
+  as a possible alternative if it better meets accessibility/notation needs.
+  Verify the chosen version, licence, required fonts/assets and offline support
+  before integration. No CDN, external runtime requests, paid API, build-time
+  package manager for the learner, or required LaTeX distribution. Any proposed
+  local dependency is included in this feature's separately approved scope;
+  if it cannot be lawfully obtained and verified, pause and report the blocker.
+- Author explicit TeX markup for mathematical expressions in the existing
+  curriculum (all 17 lesson sections and 21 exercise sets; verify against the
+  actual current file count). Prefer structured math fields or narrowly scoped
+  explicit delimiters with safe parsing, not brittle automatic text guessing.
+  Preserve source/plain text fallback, physical meaning, numerical results,
+  units, assumptions, and lesson/exercise IDs. Do not change learner content
+  or assessments beyond the display/notation improvements.
+- Typeset theory, equations, inline definitions, derivations, exercise prompts,
+  released worked solutions and engineering checks; render dynamic reveal
+  content after insertion. Preserve literal code/netlists, answer inputs,
+  grading and evaluate-before-reveal. Unrevealed exercise solutions and private
+  grading keys must not be sent to the learner's client.
+- Integrate with Original and Purple themes when present, maintain a readable
+  fallback if the renderer fails or is disabled, wrap/scroll long equations on
+  small screens, support accessible text/MathML where the renderer permits,
+  and avoid inaccessible or tiny mathematical notation.
+- Expose a persistent F09 activation option via the Feature Manager; prefer
+  live reload where feasible. If F08 has not been built, migrate the original
+  seven-feature registry to the expanded planning catalogue safely, recording
+  F08 only as uninstalled metadata. Preserve all prior records and progress.
+Exclusions:
+- No symbolic algebra/CAS, automatic equation solver, arbitrary learner TeX
+  input, rich-text editor, new exercise sets, new mathematical curriculum or
+  other feature implementation. No replacement of grading logic.
+Acceptance:
+- Representative DC, AC, diode, transistor, op-amp and filter expressions
+  typeset correctly, including multi-line derivations and unit-aware notation;
+  audit all migrated expressions against their original mathematical meaning.
+- Mathematical expressions display clearly in theory, prompts, derivations,
+  and worked solutions only when revealed; no answer leakage.
+- Verify desktop/mobile wrapping, keyboard accessibility, readable fallback,
+  bundled offline fonts/assets and no third-party network requests. Separate
+  actual rendered browser testing from static/automated test results.
+- Existing grading, unit handling, navigation, progress, reveal controls and
+  approval guards pass regression tests; preserve all stable content IDs.
+- Original renderer/plain text remains available when F09 is disabled;
+  verify safe migration and persistence, with F08 still unimplemented if
+  it has not received separate approval.
+Dependencies: F01. F08 is not required.
+
+F10 — PROJECT UPDATE, BACKUP & CHANGELOG TOOL
+Status: COMPLETE | Activation: standalone v1.1.0 delivered; user installation pending
+Feasibility: High | Difficulty: Medium-high (safe transactional updates,
+rollback, validation and Windows compatibility).
+Estimate: 10–18k tokens; 25–45 min active effort; €0 runtime API cost.
+Priority: recommended before F08 and F09 to simplify future deliveries.
+Scope:
+- Standalone, standard-library Python release utility (proposed name:
+  project_update.py), executable independently of the course/manager and
+  kept outside the project tree it mutates. Windows-friendly CLI with a
+  simple .bat entry point if practical. No new in-app feature needed.
+- Package an approved change as a small ZIP update bundle consisting only of
+  changed files and a manifest recording update ID, feature ID, base/target
+  release or source fingerprints, changelog text, explicit additions,
+  replacements/deletions, expected previous SHA-256 and payload hashes.
+  Support producing a bundle from known before/after source trees for future
+  assistant-generated releases; omit unchanged files and local learner data.
+- Preview a bundle (dry run): list files added, replaced or removed, base
+  mismatch/conflicts, expected backup location and supplied release notes.
+  Applying or rolling back always requires explicit user confirmation.
+  Verify base hashes and reject stale/incorrect packages or unsaved local edits;
+  never silently force overwrite. Reject untrusted path traversal, absolute
+  paths, ZIP special files, symlinks, duplicate/case-colliding paths, unsafe
+  targets, malformed manifests and invalid payload hashes. Hashes check
+  integrity, not origin/authenticity; use only trusted update bundles.
+- Before any mutation require the learner to close the course and manager;
+  report detectable active locks/known ports. Do not kill or control unrelated
+  processes or assume all custom-port instances are detectable. Refuse when
+  active-use or exclusive updater lock checks fail.
+- Create a timestamped verified backup outside the files being updated,
+  containing the pre-update source and learner data/configuration as appropriate,
+  using a consistent SQLite snapshot for progress. Retain backups by default;
+  no automatic deletion. Backup failure means no changes. Keep logs/backups
+  outside the target update tree and exclude them from source bundles.
+- Stage and validate all payloads before writing; replace only manifest-listed
+  source files, using recoverable atomic per-file operations and a journal.
+  On detected application failure, recover touched files to their previous
+  state, recording failure and any unresolved recovery issues. Provide a
+  confirmed rollback to the last compatible update with hash/conflict checks
+  and an interrupted-update recovery path. Never silently overwrite changes
+  made after an update. A code rollback does not roll back learner progress;
+  retain any data backup for a separate, deliberately approved manual restore.
+- Persistent, human-readable changelog/history plus structured update records:
+  timestamp, version/feature, description, file-level changes, before/after
+  hashes, backup path, validation/test results, apply/rollback outcome.
+  Test results must be observed or clearly identified as supplied/unverified.
+  Include a configurable inspection command, or fixed non-mutating integrity
+  checks; do not execute arbitrary scripts or shell commands from bundles.
+- Document and test a release workflow: create patch from approved source
+  changes -> distribute small ZIP -> preview -> confirm/backup -> apply and
+  verify -> record history, with recovery instructions. Preserve the existing
+  ability to distribute full ZIP releases. This utility may improve development
+  and installation turnaround, but cannot guarantee reduced AI token usage,
+  inspect ChatGPT subscriptions or autonomously implement features.
+Exclusions:
+- No automatic ChatGPT integration, network sync, auto-download/install,
+  paid API, Git hosting dependency, in-app updater, silent update, updater
+  self-replacement, arbitrary execution from bundle, or data/schema migrations
+  performed by the utility. Source-level migration code from a separately
+  approved release may run via that application's normal startup, not the
+  updater. No user-data reset, automatic rollback of learner progress or
+  implementation of F02–F09. Existing F01 backup/lifecycle tool remains intact.
+Acceptance:
+- Dry run changes nothing; correct bundle applies only after confirmation
+  and verified backup; wrong base/checksum or untrusted paths fail safely.
+- Backup contents and hashes verified, source rollback tested with additions,
+  replacements and explicitly approved removals; simulated interrupted/failing
+  updates recover or clearly report unresolved recovery state; no silent
+  overwrite of edits. Learner SQLite progress and manager approval/settings
+  remain unchanged by source updates/rollbacks.
+- Changelog/history records successful updates, failures, recovery and rollback;
+  applying the same update twice is safely rejected or a no-op.
+- Demonstrate a small isolated test patch against a copy of the v2.1 baseline;
+  original release and all live source/data remain unchanged by testing.
+- Run the existing course/manager regression suite; document native Windows
+  launch verification separately if unavailable. No claim of live testing
+  where it did not occur. Update the canonical register after verified work.
+Dependencies: none beyond Python standard library and an existing project.
+F01 compatibility required, but no modification of F01 is necessary for the
+standalone tool. F10 can operate before F08/F09. Its catalogue entry can be
+registered as planning metadata by a later compatibility-aware app release.
+
+F11 — FEATURE REGISTRY SYNCHRONISATION
+Status: COMPLETE | Activation: v1.0.0 delivered with v2.2; user installation pending; core manager integration
+Feasibility: High | Difficulty: Medium-high
+Estimate: 8–16k tokens; 25–50 min active effort; €0 runtime API cost.
+Priority: before F08/F09; simplifies future approved deliveries.
+Scope:
+- Versioned machine-readable features.json roadmap as canonical development
+  metadata; generate Features.txt including the original scope and build log.
+  Import/export via the local manager, with dynamic stable feature IDs.
+- Distinguish development status, recorded local approval, installed version
+  and activation. Imported planning metadata cannot grant local approval,
+  install or enable software or submit an approval to ChatGPT.
+- Explicit preview/confirmation, stale/equal-revision conflict rejection,
+  dependency validation, locked approved/completed scope, atomic persistence
+  and verified registry snapshots before mutation. Preserve original F01
+  settings, approval snapshots, logs, learner data and stable identifiers.
+- Copyable scoped approval request, downloadable roadmap and human-readable
+  register; no continuous connection or automatic sending.
+- Reconcile installed versions from shipped local release metadata, not
+  imported roadmap claims; show independent F10 updater availability and
+  recorded transaction history. Provide safe handoff to the standalone
+  updater, which must continue to run independently with both apps closed.
+- Upgrade from v2.1 using F10; retain rollback-compatible F01 state layout,
+  preserve extra roadmap records without requiring a course database migration.
+Exclusions:
+- No implementation of F02–F09, live ChatGPT/Git/API integration, automatic
+  download/installation, automatic code generation, background network sync,
+  or arbitrary execution from an imported file. No in-manager mutation of
+  application code while locks are held. F10 remains independently usable.
+Acceptance:
+- Existing manager/learner state preserved; initial catalogue F01–F11.
+  New IDs and reviewed proposals import without approval or activation.
+- Validate dependencies and scope; reject invalid, stale, conflicting or
+  approval-changing drafts without altering state; preview bound to revision
+  and exact content. Export/import round trip and generated register verified.
+- Installed release recognition is separate; show uninstalled completed work
+  as delivered, not active. Reconcile after F10 deployment/recovery/rollback;
+  preserve existing F10 backup/confirmation safety. Check original regressions.
+Dependencies: F01, F10.
+
+F12 — BATCH FEATURE APPROVAL & DEVELOPMENT QUEUE
+Status: COMPLETE | Activation: v1.0.0 delivered with v2.4-F12; local queue integration, installation unconfirmed
+Feasibility: High | Difficulty: Medium-high (approval governance and queue persistence)
+Estimate: 8–16k tokens; 25–50 min active effort; €0 runtime API cost.
+Priority: to be considered after F08; independent of unapproved learning features.
+Scope:
+- Allow the learner to explicitly select and approve multiple independently
+  scoped feature proposals together in the Feature Manager, with a review of
+  each ID, exact scope hash, dependencies, exclusions, estimates and order.
+- Store individual approval snapshots and a persistent ordered queue. Preserve
+  one active implementation at a time; queued approval is not installation,
+  activation or an instruction to start all builds. Recheck dependencies and
+  locked scope before a queued build starts. Distinguish queued from active.
+- Permit explicit review, reordering and withdrawal of not-yet-started queue
+  items, without changing unrelated approvals. Require renewed explicit
+  approval when scope changes; prevent duplicates and conflicting approvals.
+- Produce a clear copyable batch/next-feature handover for ChatGPT showing
+  selected feature IDs and individual scope hashes, resource totals and order.
+  Keep manual submission and explicit release confirmation; do not generate
+  code, start background tasks or apply unreviewed changes automatically.
+- Integrate with F11 roadmap reconciliation and retain F10 safe deployment,
+  backups, changelog, rollback and existing governance/learner data.
+Exclusions:
+- No implementation of features merely selected for approval; no simultaneous
+  active builds, automatic code generation, silent deployment, continuous
+  ChatGPT/API sync or approval of unspecified future scope.
+Acceptance:
+- Multiple explicitly selected proposals can be approved in a reviewed batch,
+  with independent snapshots and durable queue ordering. Reopen safely; no
+  duplicate or implicit approval; unmet dependency and stale scope refusal.
+- One active build maximum; cancellation, reordering, next-feature handover,
+  reconciliation and restore/rollback behaviour tested on disposable copies.
+  Existing single-feature approvals remain usable and local state preserved.
+Dependencies: F01, F11, F10.
+
+F13 — PURPLE DARK THEMES & APPEARANCE SELECTOR
+Status: COMPLETE | Activation: installed v1.0.0; six dark palettes selectable; existing Original/Purple Light retained; no forced theme change
+Feasibility: High | Difficulty: Low-medium (six palettes, theme selector, persistent settings and accessibility)
+Estimate: 7–14k tokens; 20–40 min active effort; €0 runtime API cost.
+Priority: independent appearance enhancement after F08; F02–F07 remain separately controlled.
+Scope:
+- Extend the installed F08 appearance choices with six fixed dark purple
+  palettes; keep Original and the existing Purple theme byte/visually consistent
+  as selectable choices (the latter may be labelled Purple Light). Do not
+  automatically change a user's existing theme. All eight choices available
+  in one Feature Manager appearance selector with named colour swatches,
+  compact representative preview and explicit selection/apply control.
+  No separate ChatGPT approval is needed for runtime selection of an already
+  installed theme. F13 approval is for shipping these six alternatives only.
+- Palette table (background | surface | accent | primary text | secondary text):
+  Midnight Amethyst | #191127 | #2A1D40 | #AD8AF1 | #F5EFFC | #C5B6DA
+  Royal Aubergine   | #2F184B | #402460 | #C8B1E4 | #F4EFFA | #D5C6E9
+  Indigo Dusk      | #151527 | #22243E | #A49BFA | #EEEEFF | #B8B8D5
+  Plum Noir        | #241522 | #38243A | #D397C5 | #FFF0F9 | #D1B3CE
+  Smoky Lavender   | #24232C | #35323F | #B9A6E4 | #F5F1FC | #C6BECF
+  Electric Violet  | #160F2C | #271C48 | #B997FF | #F8F3FF | #C9B9E9
+  Use a dark foreground on light accent button fills. Derive limited
+  semantic shades for borders, inputs, focus, hover, selection, disabled
+  states, navigation and scrollable equations as required for contrast.
+  Do not remove any of the six named palettes.
+- Integrate with existing semantic CSS properties in course and Manager.
+  Apply chosen appearance to both without process restart; persist through
+  reload/restart and direct offline course launch. Maintain F08 preference
+  and exact existing Original/Purple behaviour; use a separate F13 setting
+  and manifest gate or equivalent backwards-compatible preference migration.
+  If rolling back to a source version without F13, use an existing compatible
+  theme without losing the saved F13 choice or corrupting the older registry.
+  Reapply must restore the saved choice safely when compatible.
+- Ensure F09 MathML and plain-text fallback, diagrams/canvas, lab inputs,
+  tables, dialogs, grading and approval states remain readable. Preserve
+  meaningful grading/status and electrical polarity distinctions; adapt the
+  semantic foreground/background pairs where dark surfaces require it.
+- Preserve layout/learning workflow, stable IDs, course content, approvals,
+  active/queued builds, notes and progress. Back up before registry migration;
+  no destructive overwrite, forced retheme or automatic build/deployment.
+Exclusions:
+- No arbitrary palette editor, custom uploaded themes, layout redesign,
+  fonts/logo replacements, new course material, new lab functionality,
+  remote assets, external services or autonomous code generation.
+- No implementation or alteration of any other unapproved feature.
+Acceptance:
+- All eight options appear in one accessible manager selection control.
+  Names and core palette swatches match this scope; changes are reversible
+  and live in course and manager, leaving form inputs and notes intact.
+- Check normal-text contrast at least 4.5:1 and applicable large text/UI
+  components at least 3:1 across all themes and semantic state pairs.
+  Verify visible keyboard focus, readable diagrams/measurements/statuses
+  and both F09 rendering modes. Verify desktop/mobile in a real browser
+  if available; state explicitly if rendered checks or Windows testing
+  cannot execute, and distinguish static contrast from actual rendering.
+- Test preference persistence including offline direct launch, F08 theme
+  preservation on upgrade, invalid preference fallback, F13 manifest/approval
+  guards, F10 backup/update/rollback/reapply, F11 roadmap import, F12 queue
+  preservation and existing grading/navigation/reveal regressions.
+  Verify original course content/IDs byte-identical.
+Dependencies: F01, F08. F09 integration when present; not required for F13.
+
+SUMMARY (PUBLIC PROJECTION)
+Original roadmap and build history retained privately. Prior installed features retain their technical scopes; no later feature approved by this projection.

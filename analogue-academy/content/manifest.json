@@ -1,0 +1,22 @@
+{
+  "title": "Analogue Academy",
+  "subtitle": "A university-level electronics refresher",
+  "weeks": 12,
+  "hours_per_week": 5,
+  "version": "2.0",
+  "resume": "series",
+  "modules": [
+    "DC circuit analysis",
+    "AC circuit analysis",
+    "Semiconductor fundamentals",
+    "Diodes and applications",
+    "BJT fundamentals",
+    "BJT amplifiers",
+    "MOSFET fundamentals",
+    "MOSFET amplifiers",
+    "Operational amplifiers",
+    "Advanced op-amp circuits",
+    "Filters and feedback",
+    "Integrated design project"
+  ]
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "id": "filters",
+    "week": 11,
+    "title": "Filters, Bode plots & feedback",
+    "minutes": 150,
+    "objectives": [
+      "Interpret poles and gain in dB.",
+      "Relate loop gain to closed-loop behaviour."
+    ],
+    "theory": [
+      {
+        "title": "Magnitude and phase",
+        "body": "A transfer function describes a linear system’s output/input relationship versus complex frequency. Bode plots use logarithmic frequency and display magnitude and phase.",
+        "formula": "G_dB = 20log₁₀|H(jω)|",
+        "definitions": [
+          "G_dB: voltage magnitude gain (dB).",
+          "H: complex voltage transfer ratio (dimensionless).",
+          "j: imaginary unit.",
+          "ω: angular frequency (rad/s).",
+          "log₁₀: base-10 logarithm."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "First-order low-pass",
+        "body": "The RC low-pass has one pole and asymptotic high-frequency roll-off of −20 dB per decade.",
+        "formula": "|H| = 1/√(1+(f/f_c)²)",
+        "definitions": [
+          "|H|: gain magnitude (dimensionless).",
+          "f: excitation frequency (Hz).",
+          "f_c: cutoff frequency (Hz)."
+        ],
+        "derivation": [
+          "Starting from H = 1/(1+j f/f_c), take the magnitude.",
+          "At f = f_c, magnitude equals 1/√2."
+        ]
+      },
+      {
+        "title": "Feedback and stability",
+        "body": "Negative feedback improves gain accuracy but phase shift can cause oscillation. The loop transfer L determines the feedback denominator; a useful stability assessment includes gain and phase margins.",
+        "formula": "A_CL = A/(1+Aβ);  L = Aβ",
+        "definitions": [
+          "A_CL: closed-loop gain (dimensionless).",
+          "A: forward gain (dimensionless, generally complex).",
+          "β: feedback factor (dimensionless).",
+          "L: loop gain (dimensionless)."
+        ],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "filter-1",
+        "title": "Pole and decibel gain",
+        "prompt": "An ideal first-order low-pass has cutoff 1 kHz. Find magnitude in dB at 1 kHz and 10 kHz.",
+        "fields": [
+          {
+            "id": "cut",
+            "label": "Gain at cutoff",
+            "unit": "dB",
+            "expected": -3.0103,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "high",
+            "label": "Gain at 10 kHz",
+            "unit": "dB",
+            "expected": -20.0432,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "At cutoff |H| = 1/√2; G_dB = 20log₁₀(1/√2) = −3.0103 dB.",
+          "At 10× cutoff |H| = 1/√101; gain = −10log₁₀(101) = −20.0432 dB."
+        ],
+        "check": "The asymptotic slope above cutoff is −20 dB/decade."
+      }
+    ],
+    "experiment": "rc",
+    "lab": {
+      "title": "Bode sweep",
+      "netlist": "V1 in 0 AC 1\nR1 in out 1k\nC1 out 0 159.155n\n.ac dec 100 10 100k\n.end",
+      "steps": [
+        "Plot V(out) magnitude (dB) and phase.",
+        "Use cursors near cutoff and one decade above cutoff."
+      ],
+      "observations": "Approximately −3.01 dB at 1 kHz, −20.04 dB at 10 kHz."
+    }
+  }
+]

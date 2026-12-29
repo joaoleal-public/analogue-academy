@@ -1,0 +1,73 @@
+ANALOGUE ACADEMY — F10 PROJECT UPDATER v1.1.0
+Verification report | 28 December 2026
+Environment: Linux, Python 3.12.
+
+Scope: requested presentation-only refinement of F10. The transaction
+engine (ROOT_FILES through recover()), update-bundle format, journals,
+backup format, acceptance gates, and existing course release are unchanged.
+No F02–F09 implementation; CLI palette is not the proposed F08 app theme.
+
+Current verification: 41 tests passed (30 original F10 regressions +
+11 new CLI tests), including real POSIX pseudo-terminal runs, narrower
+layout, truecolor/fallback, NO_COLOR, redirected plain text, compact/full
+hashes, history details, exact confirmations, read-only workspace summary,
+and escaping terminal control characters in metadata.
+No native Windows terminal or launcher execution was performed.
+
+Original F10 v1.0.0 verification is retained below for reference.
+-----------------------------------------------------------------------
+
+ANALOGUE ACADEMY — F10 PROJECT UPDATER v1.0.0
+Verification report | 28 December 2026
+Environment: Linux, Python 3.12; Node.js for original app checks.
+All update tests used disposable extracted v2.1-F01 project copies.
+No real learner files, application release or subsequent roadmap feature changed.
+
+F10 regressions: 30 Python tests passed.
+Covered: patch construction, dry run and explicit confirmation/cancellation,
+exact preview binding, menu and CLI workflow, backup integrity, actual v2.1
+SQLite/manager data preservation, WAL snapshot, source hash verification,
+duplicate/stale/modified release refusal, unexpected paths/case aliases,
+symlink/hardlink/special/duplicate ZIP refusal, tampered payload and backup,
+manager/updater locks, real occupied listener isolation, simulated write and
+backup failures, abrupt subprocess exit and explicit recovery, conflict-safe
+recovery, reverse-operation failure, multiple updates and reverse order,
+rollback preserving progress, corrupt journals and creating no missing learner DB.
+
+Original v2.1 regression verification:
+21 Python tests passed (5 original course tests, 16 manager tests).
+6 original circuit-model calculation checks passed.
+Manager JS syntax check and UI-controller/real HTTP contract check passed.
+Python compile and POSIX shell syntax passed.
+Native Windows execution (including batch launcher and Windows lock semantics)
+not independently verified here. No browser rendering validation was needed
+for the new standalone CLI; prior v2.1 visual/Windows limits remain unchanged.
+
+Isolated CLI demonstration:
+- Full original release: 86,507 bytes.
+- Test-only manifest bundle: 6,925 bytes, containing 3 changes (one add,
+  one replacement, one explicit deletion). This is an example, not a guarantee
+  of future patch size or AI usage savings. The test bundle is NOT shipped.
+- Preview, explicit apply, verified backup, history and confirmed rollback
+  completed; final tracked source fingerprint exactly matched original.
+- Original v2.1 ZIP SHA-256:
+  93eb5698b77fadb1aecd222786c94eba3889d672b4ec594bfd9c6053e86dea9d
+
+Resource report:
+- Planned 10–18k AI development/review text tokens and 25–45 min active effort.
+- Approx. 13 minutes measured from baseline preparation to release packaging
+  (rounded, excluding earlier planning).
+- Rough generated development/review text volume: 22–30k tokens estimated,
+  not measured subscription usage. Greater than planned due to detailed
+  transaction failure/recovery, path validation and regression coverage.
+- €0 paid/runtime API cost; Python standard library only.
+- Remaining ChatGPT plan allowance unknown; no live usage measurement.
+
+Known limits: source only, allowlisted paths, no automatic code/data-schema
+migration, no execution of bundle-supplied commands, no silent force overwrite,
+no auto-deletion of backup history, no claim of detection of every custom-port
+running app. User must close both course and manager before a mutation.
+Per-file atomic replacement with recovery journal is not a filesystem-wide
+transaction or power-loss guarantee. Hashes verify integrity, not origin.
+Always use a trusted approved patch. Code rollback does not roll back learner
+data; assess compatibility after any data schema migration.

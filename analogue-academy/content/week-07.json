@@ -1,0 +1,106 @@
+[
+  {
+    "id": "mosfet",
+    "week": 7,
+    "title": "MOSFET · Regions and DC analysis",
+    "minutes": 150,
+    "objectives": [
+      "Determine NMOS operating region.",
+      "Calculate current using the long-channel square-law approximation."
+    ],
+    "theory": [
+      {
+        "title": "Gate-controlled channel",
+        "body": "An enhancement NMOS forms a conducting channel when gate-source voltage exceeds threshold. In the ideal DC model gate current is zero. The body diode and real gate capacitances matter during switching.",
+        "formula": "V_OV = V_GS − V_TH",
+        "definitions": [
+          "V_OV: overdrive voltage (V).",
+          "V_GS: gate-to-source voltage (V).",
+          "V_TH: threshold voltage (V)."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Long-channel model",
+        "body": "Assume positive V_DS, no body effect or channel-length modulation. Cutoff: V_OV ≤ 0. Triode: 0 ≤ V_DS < V_OV. Saturation: V_DS ≥ V_OV > 0.",
+        "formula": "I_D = K(V_OV V_DS − V_DS²/2) (triode);  I_D = K V_OV²/2 (saturation)",
+        "definitions": [
+          "I_D: drain current (A).",
+          "K: process/geometry parameter μC_ox W/L (A/V²).",
+          "V_DS: drain-source voltage (V).",
+          "V_OV: overdrive voltage (V).",
+          "μ: carrier mobility (m²/(V·s)); C_ox: oxide capacitance per area (F/m²); W,L: channel width and length (m)."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Drain loop",
+        "body": "A drain resistor converts drain current to a drain voltage. A calculated region must be checked against the resulting drain voltage.",
+        "formula": "V_DS = V_DD − I_D R_D",
+        "definitions": [
+          "V_DD: drain supply (V).",
+          "I_D: drain current (A).",
+          "R_D: drain resistance (Ω).",
+          "V_DS: drain-source voltage (V), source grounded."
+        ],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "mos-1",
+        "title": "NMOS operating point",
+        "prompt": "Source grounded, V_GS = 3 V, V_TH = 1 V, K = 1 mA/V², V_DD = 10 V, R_D = 2 kΩ. Assume saturation first.",
+        "fields": [
+          {
+            "id": "id",
+            "label": "Drain current",
+            "unit": "mA",
+            "expected": 2,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "vds",
+            "label": "Drain-source voltage",
+            "unit": "V",
+            "expected": 6,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "region",
+            "label": "Region?",
+            "options": [
+              "Cutoff",
+              "Triode",
+              "Saturation"
+            ],
+            "expected": "Saturation",
+            "kind": "choice",
+            "hint": "Compare V_DS with the overdrive."
+          }
+        ],
+        "steps": [
+          "V_OV = 3−1 = 2 V.",
+          "I_D = (1 mA/V²)×2²/2 = 2 mA.",
+          "V_DS = 10−2 mA×2 kΩ = 6 V.",
+          "V_DS ≥ V_OV and V_OV > 0, so saturation is consistent."
+        ],
+        "check": "This is an illustrative long-channel model, not a modern power-device switching model."
+      }
+    ],
+    "experiment": null,
+    "lab": {
+      "title": "MOSFET transfer curve",
+      "netlist": "VDD d 0 5\nVG g 0 0\nM1 d g 0 0 MTEST W=10u L=10u\n.model MTEST NMOS(Level=1 Vto=1 Kp=1m)\n.dc VG 0 3 0.02\n.end",
+      "steps": [
+        "Plot drain current against V(g).",
+        "Identify threshold and compare the square-law shape."
+      ],
+      "observations": "Above threshold and with enough V_DS, current grows quadratically."
+    }
+  }
+]

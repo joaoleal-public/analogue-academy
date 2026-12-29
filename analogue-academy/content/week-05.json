@@ -1,0 +1,117 @@
+[
+  {
+    "id": "bjt",
+    "week": 5,
+    "title": "BJT · DC operation and bias",
+    "minutes": 150,
+    "objectives": [
+      "Identify active, cutoff and saturation.",
+      "Compute and verify a common-emitter operating point."
+    ],
+    "theory": [
+      {
+        "title": "Operating regions",
+        "body": "For an NPN BJT in forward active operation, the base-emitter junction is forward biased and base-collector junction reverse biased. Cutoff has negligible collector current; saturation forward biases both junctions.",
+        "formula": "I_C ≈ βI_B;  I_E = I_C + I_B",
+        "definitions": [
+          "I_C: collector current (A).",
+          "I_B: base current (A).",
+          "I_E: emitter current (A).",
+          "β: DC current gain (dimensionless), assumed constant only in simplified active-region model."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Fixed base bias",
+        "body": "With the emitter grounded and base supplied through a resistor, assume V_BE ≈ 0.7 V for a first estimate.",
+        "formula": "I_B = (V_BB−V_BE)/R_B;  V_CE = V_CC−I_C R_C",
+        "definitions": [
+          "V_BB: base supply (V).",
+          "V_BE: base-emitter voltage (V).",
+          "R_B: base resistor (Ω).",
+          "V_CE: collector-emitter voltage (V).",
+          "V_CC: collector supply (V).",
+          "I_C: collector current (A).",
+          "R_C: collector resistor (Ω)."
+        ],
+        "derivation": [
+          "Calculate base current.",
+          "Assume forward active, calculate collector current and V_CE.",
+          "Check V_C > V_B (reverse-biased base–collector junction); if not, use saturation model."
+        ]
+      },
+      {
+        "title": "Bias stability",
+        "body": "Emitter degeneration produces negative feedback: higher current raises emitter voltage, reducing base-emitter voltage for fixed base drive. A divider with sufficiently low Thévenin resistance reduces sensitivity to β.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "bjt-1",
+        "title": "Fixed bias operating point",
+        "prompt": "NPN, emitter grounded, V_BB = 5 V, R_B = 430 kΩ, β = 100, V_BE = 0.7 V, V_CC = 12 V and R_C = 4 kΩ.",
+        "fields": [
+          {
+            "id": "ib",
+            "label": "Base current",
+            "unit": "uA",
+            "expected": 10,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "ic",
+            "label": "Collector current",
+            "unit": "mA",
+            "expected": 1,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "vce",
+            "label": "Collector-emitter voltage",
+            "unit": "V",
+            "expected": 8,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          },
+          {
+            "id": "region",
+            "label": "Operating region?",
+            "options": [
+              "Cutoff",
+              "Forward active",
+              "Saturation"
+            ],
+            "expected": "Forward active",
+            "kind": "choice",
+            "hint": "Check the base–collector junction."
+          }
+        ],
+        "steps": [
+          "I_B = (5−0.7)/430 kΩ = 10 µA.",
+          "I_C = 100×10 µA = 1 mA.",
+          "V_CE = 12−1 mA×4 kΩ = 8 V.",
+          "The collector voltage 8 V exceeds the base voltage 0.7 V, so the active assumption is consistent."
+        ],
+        "check": "V_BE and β are approximate; use the actual transistor model for simulation."
+      }
+    ],
+    "experiment": null,
+    "lab": {
+      "title": "NPN operating point",
+      "netlist": "VCC cc 0 12\nVBB bb 0 5\nRB bb b 430k\nRC cc c 4k\nQ1 c b 0 QTEST\n.model QTEST NPN(BF=100 IS=1e-15)\n.op\n.end",
+      "steps": [
+        "Run .op; inspect V(b), V(c), I(RB), I(RC).",
+        "Compare to the constant V_BE analytical estimate."
+      ],
+      "observations": "Expect a forward-active bias; numerical values differ because V_BE is solved exponentially."
+    }
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "mosamp",
+    "week": 8,
+    "title": "MOSFET · Small-signal amplifiers",
+    "minutes": 150,
+    "objectives": [
+      "Find transconductance and common-source gain.",
+      "Compare amplifier topologies."
+    ],
+    "theory": [
+      {
+        "title": "Linearisation in saturation",
+        "body": "Differentiate the ideal saturation drain current with respect to gate-source voltage at the Q-point.",
+        "formula": "g_m = K V_OV = 2I_D/V_OV",
+        "definitions": [
+          "g_m: transconductance (S).",
+          "K: model parameter (A/V²).",
+          "V_OV: bias overdrive (V).",
+          "I_D: bias drain current (A)."
+        ],
+        "derivation": [
+          "I_D = K V_OV²/2.",
+          "Since dV_OV/dV_GS = 1, differentiating gives g_m = K V_OV."
+        ]
+      },
+      {
+        "title": "Gain and impedances",
+        "body": "For a source at AC ground, ignoring body effect, the drain voltage inverts gate voltage.",
+        "formula": "A_v = −g_m(R_D || R_L || r_o)",
+        "definitions": [
+          "A_v: voltage gain (dimensionless).",
+          "R_D: drain resistor (Ω).",
+          "R_L: AC load (Ω).",
+          "r_o: transistor small-signal output resistance (Ω).",
+          "g_m: transconductance (S).",
+          "||: parallel equivalent."
+        ],
+        "derivation": []
+      },
+      {
+        "title": "Topology comparison",
+        "body": "Common-source: inverting gain and high low-frequency gate input impedance. Common-drain: follower with voltage gain below unity and lower output impedance. Common-gate: relatively low source input impedance and non-inverting gain.",
+        "formula": "",
+        "definitions": [],
+        "derivation": []
+      }
+    ],
+    "exercises": [
+      {
+        "id": "mosamp-1",
+        "title": "Common-source gain",
+        "prompt": "I_D = 2 mA and V_OV = 0.5 V. R_D = 5 kΩ, R_L = 5 kΩ; neglect r_o.",
+        "fields": [
+          {
+            "id": "gain",
+            "label": "Midband voltage gain",
+            "unit": "",
+            "expected": -20,
+            "kind": "number",
+            "hint": "Check the governing equation and unit conversions.",
+            "tolerance": 0.005
+          }
+        ],
+        "steps": [
+          "g_m = 2×0.002/0.5 = 0.008 S.",
+          "R_D || R_L = 2.5 kΩ.",
+          "A_v = −0.008×2500 = −20."
+        ],
+        "check": "Check the signal swing stays small enough to preserve saturation."
+      }
+    ],
+    "experiment": null,
+    "lab": {
+      "title": "Common-source response",
+      "netlist": "VDD cc 0 12\nVG g 0 DC 2 AC 1\nRD cc d 3k\nM1 d g 0 0 MTEST W=10u L=10u\n.model MTEST NMOS(Level=1 Vto=1 Kp=1m)\n.ac dec 50 10 1Meg\n.end",
+      "steps": [
+        "Run AC analysis and check V(d).",
+        "Use .op to check drain current and region."
+      ],
+      "observations": "The low-frequency gain is negative."
+    }
+  }
+]
