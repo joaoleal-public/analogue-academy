@@ -18,6 +18,8 @@ class F14RegistrationTests(unittest.TestCase):
         self.manager.mkdir()
         self.shipped = roadmap.read(ROOT/"manager/features.json")
         self.installed = read_json(ROOT/"manager/installed.json")
+        self.installed["features"].pop("F15",None)  # historical RC2 registration fixture
+        next(f for f in self.shipped["features"] if f["id"]=="F15")["status"]="AWAITING APPROVAL"
         self.reset_files(self.installed)
 
     def reset_files(self, installed):

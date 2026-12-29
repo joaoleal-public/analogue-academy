@@ -36,7 +36,7 @@ async function refresh(full = true) {
     AcademyTheme.apply(next.theme);
     if (full || !state) {state = next; render();}
     else if (next.revision === state.revision) {
-      state.course = next.course; state.last_backup = next.last_backup; state.updater=next.updater; renderCourse(); renderBackup(); renderUpdater();
+      state.course = next.course; state.last_backup = next.last_backup; state.updater=next.updater; state.online_updates=next.online_updates; renderOnlineUpdates(false); renderCourse(); renderBackup(); renderUpdater();
       if(JSON.stringify(state.queue)!==JSON.stringify(next.queue)){state.queue=next.queue;queueReview=null;renderQueue();}
     } else {
       notify("Registry changed in another tab. Refresh to review the latest state before making a change.", true);
@@ -47,7 +47,7 @@ function locked(flag) {
   busy = flag;
   $("refresh").disabled = flag;
   for (const id of ["start","stop","restart","backup","preview-roadmap","roadmap-file","copy-updater"]) $(id).disabled = flag;
-  for (const node of document.querySelectorAll("#detail button, #detail input, #detail textarea, #detail select, #features button, #queue-panel button, #queue-panel input, #queue-panel textarea, #appearance-panel select, #appearance-panel button")) {
+  for (const node of document.querySelectorAll("#detail button, #detail input, #detail textarea, #detail select, #features button, #queue-panel button, #queue-panel input, #queue-panel textarea, #appearance-panel select, #appearance-panel button, #software-updates button, #software-updates input, #software-updates select")) {
     if (flag) {node.dataset.prevDisabled = String(node.disabled); node.disabled = true;}
     else if (node.dataset.prevDisabled !== undefined) {node.disabled = node.dataset.prevDisabled === "true"; delete node.dataset.prevDisabled;}
   }
@@ -95,7 +95,7 @@ function renderBackup() {
 }
 function render() {
   AcademyTheme.apply(state.theme);
-  renderCourse(); renderBackup(); renderUpdater(); renderQueue(); renderAppearance();
+  renderCourse(); renderBackup(); renderUpdater(); renderQueue(); renderAppearance(); renderOnlineUpdates();
   $("roadmap-revision").textContent="Roadmap revision "+state.roadmap_revision;
   if(importDraft && importDraft.preview.local_revision!==state.revision) clearPreview();
   const fs=state.features;
@@ -107,13 +107,76 @@ function render() {
   renderDetail(fs.find(f=>f.id===selected)||fs[0]);
   renderActivity();
 }
+let updateRenderKey = "";
+async function updateAction(action, fields, explanation) {
+  if (busy || !state || !window.confirm(explanation)) return;
+  locked(true);
+  try {
+    const response=await request("/api/updates",{action,confirm:true,...fields});
+    locked(false);state=response.state;render();notify(response.message);
+    if(response.handoff) {
+      const field=el("textarea",undefined,"handover");field.readOnly=true;
+      field.setAttribute("aria-label","Verified F10 handoff");field.value=response.handoff;
+      $("updates-review").append(field);field.focus();field.select();
+    }
+    if(response.roadmap) $("updates-review").append(el("pre",JSON.stringify(response.roadmap,null,2),"spec"));
+  } catch(e) {locked(false);notify(e.message,true);await refresh();}
+}
+function renderOnlineUpdates(full=true) {
+  const u=state.online_updates, panel=$("software-updates");
+  if(!panel)return;
+  panel.hidden=!u?.available;if(panel.hidden)return;
+  const key=JSON.stringify(u);
+  if(!full && key===updateRenderKey)return;
+  updateRenderKey=key;
+  if(full) {
+    $("updates-repo").value=u.settings.repository;
+    $("updates-enabled").checked=u.settings.enabled;
+    $("updates-launch").checked=u.settings.on_launch;
+    $("updates-prerelease").checked=u.settings.prerelease;
+  }
+  $("updates-state").textContent=u.busy?"Checking…":u.settings.enabled?"Online enabled":"Offline";
+  $("updates-installed").textContent="Source: "+(u.current.release||"Unidentified")+
+    " · "+u.current.identity+" · SHA-256 "+(u.current.fingerprint||"Unavailable");
+  $("updates-last").textContent="Last successful check: "+(u.last_success||"Never");
+  $("updates-message").textContent=u.message;
+  $("updates-check").disabled=busy||u.busy||!u.settings.enabled;
+  $("updates-save").disabled=busy||u.busy;
+  const review=$("updates-review");review.replaceChildren();
+  const c=u.candidate;
+  if(!c){review.append(el("p","No reviewed compatible update selected. For a different baseline, back up and use the exact sequential bundle or a separate full installation.","explain"));return;}
+  const m=c.manifest, fields={release:m.release,manifest_sha256:c.manifest_sha256};
+  append(review,el("h3",m.release+(c.prerelease?" · Prerelease":" · Stable")),
+    el("p","Feature "+m.feature_id+" · Approved revision "+m.approved_revision+" · Roadmap "+m.roadmap_revision,"small"),
+    el("p","Scope SHA-256: "+m.scope_sha256,"path-text"),el("p","Reviewed commit: "+m.commit+" · CI run "+m.ci_run_id+" / "+m.ci_run_attempt,"path-text"),
+    el("p","Exact base "+m.base_release+" · "+m.base_fingerprint,"path-text"),
+    el("p","Target SHA-256: "+m.target_fingerprint,"path-text"),
+    el("p","Archive SHA-256: "+c.bundle.sha256+" · "+Math.ceil(c.bundle.size/1024)+" KiB","path-text"));
+  const notes=el("details"),checks=el("details");
+  append(notes,el("summary","Release notes"),el("pre",c.notes,"spec"));
+  append(checks,el("summary","Linux / Windows validation and limitations"));
+  for(const [os,results] of Object.entries(c.validation)) {
+    checks.append(el("h3",os));
+    for(const [name,value] of Object.entries(results))checks.append(el("p",name+" · "+value.status,"small"),el("pre",value.detail,"spec"));
+  }
+  append(review,notes,checks,actionButton("Download and verify",()=>updateAction("download",fields,"Download and verify this exact reviewed release? No installation."),true,busy||u.busy));
+  if(m.files["features.json"])review.append(actionButton("Preview release roadmap",()=>updateAction("roadmap",fields,"Preview only; keep private roadmap and approvals intact?"),false,busy||u.busy));
+  const v=u.verified;
+  if(v) {
+    const delta=el("details");append(delta,el("summary","Verified F10 preview · "+v.preview.changes.length+" file changes"),el("p",v.preview.description),el("pre",v.preview.changes.map(x=>x.op.toUpperCase()+" "+x.path+"\n"+(x.before||"—")+" → "+(x.after||"—")).join("\n"),"spec"));
+    append(review,el("p","Verified staging path: "+v.path,"path-text"),delta,
+      actionButton("Prepare F10 handoff",()=>updateAction("handoff",{...fields,sha256:v.sha256},"Confirm handoff of this exact verified bundle to the standalone updater? You must still close both apps and confirm Apply in F10."),true,busy||u.busy));
+  }
+}
+$("updates-save").onclick=()=>updateAction("configure",{settings:{repository:$("updates-repo").value,enabled:$("updates-enabled").checked,on_launch:$("updates-launch").checked,prerelease:$("updates-prerelease").checked}},"Save these online update settings? No check or installation starts now.");
+$("updates-check").onclick=()=>updateAction("check",{},"Check the configured public GitHub release feed now?");
 function themeName(id){
   return state.appearance_options?.find(t=>t.id===id)?.name||(id==="purple"?"Purple Light":"Original");
 }
 function activationName(f){
   if(f.id==="F08")return f.settings.theme==="purple"?"Purple Light":"Original";
   if(f.id==="F13")return f.enabled?themeName(f.settings.theme):"Dark themes available";
-  if(f.id==="F14")return "Infrastructure";
+  if(f.id==="F14"||f.id==="F15")return "Infrastructure";
   return f.enabled?"Active":"Inactive";
 }
 function renderFeatures(){

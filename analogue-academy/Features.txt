@@ -584,10 +584,10 @@ Acceptance:
 Dependencies: F10, F11, F12. F01 is required transitively.
 
 F15 — INTEGRATED ONLINE UPDATE MANAGER
-Status: AWAITING APPROVAL | Activation: not implemented; planning only, explicit feature-specific approval and authorised access required
-Feasibility: High, conditional on F14's trusted release feed and authorised access to the private repository.
+Status: PARTIAL | Activation: F15 v1.0.0 candidate implemented; offline default, separately configured public release checks, verified staging and manual F10 handoff. Hosted validation and separately reviewed publication pending; see docs/F15.md.
+Feasibility: High, conditional on F14's trusted public release feed and credential-free HTTPS access.
 Difficulty: Medium (local manager network client, verified handoff, safe offline fallback).
-Estimate: 8–16k tokens; 20–40 min active effort; €0 runtime API cost for the offline learner; GitHub service usage conditional on plan allowance.
+Estimate: 8–16k tokens; 20–40 min active effort; €0 runtime API cost for the offline learner; zero additional service cost, subject to public GitHub unauthenticated request limits.
 Priority: after F14 is actually installed and a trusted versioned release is available.
 Scope:
 - Add an optional Software Updates panel in Feature Manager. Show installed
@@ -599,16 +599,20 @@ Scope:
   do not apply changes or confer any new development approval. Provide clear
   offline, rate-limit, authentication and service-failure messages; ordinary
   course/manager use works without network, Git or cloud service.
-- Read only the explicitly configured user-authorised GitHub release
-  repository from F14, stable reviewed published releases (exclude drafts
-  and prereleases by default) and its inert metadata/assets. For a private
-  repository use an approved, scoped authentication mechanism such as an
-  existing authenticated GitHub CLI/credential helper when available; no
-  credentials in manager.json, repository, release notes, logs or output.
-  Do not auto-login, demand that tokens be pasted into ChatGPT, upload local
-  progress, or need a paid API key. Offer manual browser download and existing
-  F10 path if optional authentication is unavailable. Confirm exact approach
-  during implementation after access and service constraints are reviewed.
+- Read only the explicitly configured, user-authorised PUBLIC GitHub release
+  repository joaoleal-public/analogue-academy from F14 over credential-free,
+  TLS-verified HTTPS and its inert metadata/assets. Stable reviewed published
+  releases only by default; exclude drafts always. Provide an optional
+  prerelease channel, disabled by default, requiring explicit persistent
+  user opt-in. Show prerelease designation clearly, retain the exact same
+  compatibility, release-evidence, verification and confirmation gates on
+  either channel, and never publish a release as part of this feature.
+  No tokens, credentials, login, GitHub CLI/credential helper, private
+  repository access, paid API key or local progress upload. If access fails,
+  is rate limited or becomes private, provide a clear error and manual
+  browser download plus existing F10 fallback; never silently authenticate
+  or switch repository. Respect zero additional monetary cost and use
+  bounded requests without continuous polling.
 - Optionally preview a newer versioned features.json from the same trusted
   release, with source/revision, digest and scope-diff summary. Reuse F11
   validation and confirmation before import; never overwrite local approval,
@@ -616,6 +620,10 @@ Scope:
   Reject stale/conflicting scope/revision, unsupported schema, duplicate IDs
   or any mutation of locked approved/queued scopes. Planning metadata import
   is separate from installing source and does not approve any feature.
+  Treat any public anonymised projection as distinct from the private
+  authoritative roadmap; do not overwrite private planning/approval history.
+  If a safe compatible import cannot be demonstrated, refuse it and retain
+  the separate private F11 import workflow.
 - Match the installed F10 source fingerprint and release identity to the
   published bundle manifest. Show intended feature(s), exact baseline,
   target, approval/release evidence, checksums, change summary and test
@@ -625,9 +633,11 @@ Scope:
   automatically skip intermediate changes. Retain the distinction between
   delivered, installed, activated and locally approved/queued records.
 - Download only reviewed allowlisted release assets into bounded staging
-  outside tracked source, over authenticated/verified HTTPS; validate size,
+  outside tracked source, over credential-free, TLS-verified HTTPS; validate size,
   type, expected manifest, SHA-256 and exact F10 preview fingerprints.
-  Handle interruptions/corrupt downloads, untrusted or redirected host/asset,
+  Handle interruptions/corrupt downloads, untrusted host/asset or redirects
+  beyond the specific documented GitHub release-asset hosts; reject insecure
+  schemes, unexpected destinations, and any unverified asset,
   malformed or oversized metadata, stale release, wrong base or altered
   archive without applying anything. Treat remote release notes as inert
   display text; never execute remote strings, arbitrary commands or scripts.
@@ -649,14 +659,20 @@ Exclusions:
 - No new CI/repository infrastructure (F14), unattended/scheduled installation,
   automatic feature approval/promotion/build, remote executable commands,
   self-updating updater scripts, package-manager/git-pull replacement,
-  cloud progress/credential synchronisation, telemetry, paid AI API, or
-  unapproved additional feature. No direct remote write or automatic
+  cloud progress/credential synchronisation, telemetry, paid AI API, private
+  repository authentication, additional paid services, or unapproved
+  additional feature. No direct remote write or automatic
   publication from Feature Manager.
 Acceptance:
-- On authorised test repository verify compatible stable release discovery,
-  exact metadata, version/fingerprint match, explicit configuration and
-  authenticated private access or documented manual path; no secret leakage.
-  Exercise offline/manual mode, network failures, auth/rate limit, stale
+- On the authorised public repository verify credential-free release discovery,
+  exact metadata, version/fingerprint match and explicit configuration.
+  Verify stable-only default, explicit prerelease opt-in/persistence, draft
+  exclusion, channel labels and manual fallback. If there is no compatible
+  stable published release, test that path with controlled fixtures and
+  report the live stable-release limitation; test actual reviewed public
+  prerelease discovery/download when available with explicit opt-in. Do not
+  publish a test/stable release to satisfy acceptance. No secret leakage.
+  Exercise offline/manual mode, network failures, access/rate limit, stale
   metadata, invalid schema, wrong base, malformed/oversize responses,
   missing asset, hash mismatch, untrusted URL/redirect, interrupted download
   and rejected/unconfirmed action. No source mutation until F10 confirmation.
@@ -678,3 +694,5 @@ F01, F08, F09, F10, F11, F12 and F13 are prior deliveries; F02–F07 are planned
 F14 RC1 was published after exact-commit Linux/Windows validation and owner confirmation. The RC2 candidate corrects F14 local registration; F15 is not approved.
 
 F14 RC2 correction: published RC1 source fingerprint a7050c94d449bdb7782c681ac77ea9a8eb3af6df679135f479421462dad7777c is the exclusive incremental base. The bundled public catalogue now contains F14 and the uninstalled F15 proposal, and the trusted installed manifest registers F14 1.0.0. The dependency check is unchanged. No F15 code, automatic online checks, release publication or learner data changes. Preserve existing local roadmaps and approvals; new F14 registration is reconciled only from the shipped manifest. Actual hosted RC2 CI and owner publication are pending.
+ 
+F15 revision 26: separately approved public-repository scope; implementation candidate v2.8-F15-rc1. Prior private approval evidence remains outside Git. Existing F14 RC2 publication was verified; exact source fingerprint adaa7175495b09994b9a7550b4fbcdc69ffddc76d45fa93347c787337ad17ba8 is the sole incremental base. F15 is optional, offline by default, stable channel by default; prereleases require opt-in. Preserve all prior course content, IDs and F10/F11/F12 controls. No publication or automatic installation. Live credential-free access from development environment unavailable; controlled release fixtures and actual F10 source verification cover the integration; review hosted CI and owner confirmation separately. Private canonical metadata is never replaced with the public projection.
