@@ -28,6 +28,11 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=f10.no_duplicates)
 def sha(raw): return hashlib.sha256(raw).hexdigest()
 def digest(path): return sha(Path(path).read_bytes())
+def checksum_list(paths):
+    # Sort exact filename strings, not Path objects: Windows Path ordering is
+    # case-insensitive, while POSIX and the manifest use case-sensitive order.
+    # Emit canonical UTF-8/LF bytes for independent cross-platform verification.
+    return "".join(f"{digest(p)}  {p.name}\n" for p in sorted(paths, key=lambda p: p.name)).encode("utf-8")
 def write_json(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True)+"\n", encoding="utf-8")
 def git(*args):
@@ -107,7 +112,9 @@ def reviewed(commit):
     app_allow = {"analogue-academy/docs/F14.md",
                  "analogue-academy/manager/updater_bridge.py",
                  "analogue-academy/tests/test_roadmap.py"}
-    require(all(old.get(k)==new.get(k) for k in set(old)|set(new) if k.startswith("updater/") or
+    updater_test_allow = {"updater/tests/test_project_update.py"}
+    require(all(old.get(k)==new.get(k) for k in set(old)|set(new)
+                if (k.startswith("updater/") and k not in updater_test_allow) or
                 (k.startswith("analogue-academy/") and k not in app_allow)),
             "F14 cannot modify unrelated runtime, curriculum or updater")
     return plan,doc
@@ -227,7 +234,7 @@ def validate(commit,out,browser):
                       "scope_sha256":plan["scope_sha256"],"roadmap_revision":doc["revision"],"candidate":True,
                       "files":{p.name:digest(p) for p in sorted(out.iterdir())}}
     write_json(out/"release-manifest.json",release_manifest)
-    (out/"SHA256SUMS.txt").write_text("".join(f"{digest(p)}  {p.name}\n" for p in sorted(out.iterdir())),encoding="utf-8")
+    (out/"SHA256SUMS.txt").write_bytes(checksum_list(out.iterdir()))
     verify_candidate(out,plan,commit,platform.system())
     print("Validated candidate",release_manifest["target_fingerprint"],flush=True)
 def verify_candidate(folder,plan,commit,system,run_id=None,attempt=None):
@@ -243,8 +250,8 @@ def verify_candidate(folder,plan,commit,system,run_id=None,attempt=None):
     require(set(manifest["files"])==files and {p.name for p in folder.iterdir()}==files|{"release-manifest.json","SHA256SUMS.txt"},"Unexpected candidate inventory")
     require(all(digest(folder/n)==d for n,d in manifest["files"].items()),"Candidate file checksum mismatch")
     require(digest(folder/"RELEASE_NOTES.md")==plan["release_notes_sha256"],"Notes mismatch")
-    expected="".join(f"{digest(folder/n)}  {n}\n" for n in sorted(files|{"release-manifest.json"}))
-    require((folder/"SHA256SUMS.txt").read_text()==expected,"Checksum list mismatch")
+    expected=checksum_list(folder/n for n in files|{"release-manifest.json"})
+    require((folder/"SHA256SUMS.txt").read_bytes()==expected,"Checksum list mismatch")
     actual=f10.source_inventory(APP)
     require(f10.fingerprint(actual)==manifest["target_fingerprint"],"Candidate target does not match checked-out source")
     with zipfile.ZipFile(folder/(plan["target_release"]+"-full.zip")) as z:
@@ -274,7 +281,7 @@ def publish_gate(context,linux,windows,out=None):
                          review_confirmation=context["confirmation"],notes_sha256=context["notes_sha256"],
                          files={p.name:digest(p) for p in sorted(out.iterdir())})
         write_json(out/"release-manifest.json",publication)
-        (out/"SHA256SUMS.txt").write_text("".join(f"{digest(p)}  {p.name}\n" for p in sorted(out.iterdir())),encoding="utf-8")
+        (out/"SHA256SUMS.txt").write_bytes(checksum_list(out.iterdir()))
     print("Owner-reviewed local gate passed (publication is separate).")
 def main():
     parser=argparse.ArgumentParser(description=__doc__); sub=parser.add_subparsers(dest="action",required=True)

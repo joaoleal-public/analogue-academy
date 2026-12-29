@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
@@ -121,9 +122,11 @@ class UpdateTests(unittest.TestCase):
         meta=u.verify_backup(backup,self.orig)
         self.assertIn("progress.sqlite3",meta["data"])
         self.assertEqual((backup/"data/manager.json").read_bytes(),self.manager_before)
-        with sqlite3.connect(backup/"data/progress.sqlite3") as c:
+        with closing(sqlite3.connect(backup/"data/progress.sqlite3")) as c, c:
             self.assertEqual(c.execute("PRAGMA integrity_check").fetchone()[0],"ok")
             self.assertIn("Preserved real v2 learner note",str(c.execute("SELECT * FROM recorded").fetchall()))
+        with self.assertRaises(sqlite3.ProgrammingError):
+            c.execute("SELECT 1")
         records=u.read_json(self.history/"history.json")["transactions"]
         self.assertEqual(records[0]["status"],"COMMITTED")
         self.assertIn("Supplied QA note.",(self.history/"CHANGELOG.md").read_text())
@@ -137,8 +140,10 @@ class UpdateTests(unittest.TestCase):
 
     def test_progress_after_apply_not_rolled_back(self):
         self.apply()
-        with sqlite3.connect(self.db) as c:
+        with closing(sqlite3.connect(self.db)) as c, c:
             c.execute("UPDATE recorded SET notes=? WHERE section=?",("New learner data","series"))
+        with self.assertRaises(sqlite3.ProgrammingError):
+            c.execute("SELECT 1")
         later=self.db.read_bytes()
         self.rollback()
         self.assertEqual(self.db.read_bytes(),later)
@@ -380,8 +385,10 @@ class UpdateTests(unittest.TestCase):
             conn.commit()
             j = self.apply()
             snapshot = u.backup_path(self.history, j["backup"])/"data/progress.sqlite3"
-            with sqlite3.connect(snapshot) as copy:
+            with closing(sqlite3.connect(snapshot)) as copy, copy:
                 self.assertEqual(copy.execute("SELECT notes FROM recorded WHERE section='series'").fetchone()[0], "Committed WAL note")
+            with self.assertRaises(sqlite3.ProgrammingError):
+                copy.execute("SELECT 1")
             self.assertEqual(conn.execute("SELECT notes FROM recorded WHERE section='series'").fetchone()[0], "Committed WAL note")
         finally:
             conn.close()

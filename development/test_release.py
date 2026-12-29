@@ -1,6 +1,8 @@
+import hashlib
 import os
+import tempfile
 import unittest
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from unittest.mock import patch
 import release
 class ReleaseGateTests(unittest.TestCase):
@@ -29,6 +31,27 @@ class ReleaseGateTests(unittest.TestCase):
         for path in ["analogue-academy/data/manager.json","analogue-academy/content/private.sqlite3","development/secret.key",
                      "analogue-academy/docs/.env","../secret","unreviewed/file.py","updater/private.py","analogue-academy/backup.zip"]:
             with self.subTest(path=path),self.assertRaises((ValueError,release.f10.UpdateError)): release.source_name(path)
+    def test_checksum_list_cross_platform_order_and_bytes(self):
+        names = ["RELEASE_NOTES.md", "release-manifest.json", "v2.7-F14-rc1-full.zip",
+                 "v2.7-F14-rc1-update.zip", "validation.json"]
+        hashes = {name: str(i+1)*64 for i, name in enumerate(names)}
+        expected = "".join(f"{hashes[name]}  {name}\n" for name in names).encode("utf-8")
+        # Reproduce the actual Windows mismatch even on a Linux test runner.
+        self.assertNotEqual([p.name for p in sorted(map(PureWindowsPath, names))], names)
+        for flavour in (PureWindowsPath, PurePosixPath):
+            with self.subTest(flavour=flavour), patch.object(release, "digest", side_effect=lambda p: hashes[p.name]):
+                self.assertEqual(release.checksum_list(map(flavour, reversed(names))), expected)
+                self.assertNotIn(b"\r", release.checksum_list(map(flavour, names)))
+    def test_checksum_list_real_file_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder/"release-manifest.json").write_bytes(b"manifest")
+            (folder/"RELEASE_NOTES.md").write_bytes(b"notes")
+            expected = (f"{hashlib.sha256(b'notes').hexdigest()}  RELEASE_NOTES.md\n"
+                        f"{hashlib.sha256(b'manifest').hexdigest()}  release-manifest.json\n").encode("utf-8")
+            self.assertEqual(release.checksum_list(folder.iterdir()), expected)
+            (folder/"RELEASE_NOTES.md").write_bytes(b"tampered")
+            self.assertNotEqual(release.checksum_list(folder.iterdir()), expected)
     def test_known_paths(self):
         for path in ["analogue-academy/content/manifest.json","analogue-academy/docs/F14.md","updater/project_update.py",
                      ".github/workflows/ci.yml","development/release.py","features.json"]: release.source_name(path)
