@@ -1,0 +1,49 @@
+name: F14 validation
+on:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: f14-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    # Manual only; owner must confirm zero-cost storage and enable.
+    if: ${{ vars.F14_CI_ENABLED == 'true' }}
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Review exact commit and runtime versions
+        shell: bash
+        run: |
+          python --version
+          node --version
+          python development/release.py verify
+          python -m unittest discover -s development -p 'test_*.py'
+      # No install or external browser dependencies unless explicitly approved.
+      # Use already installed Playwright/Chromium on a suitable runner.
+      - name: Validate, package and test F10 apply/rollback
+        shell: bash
+        env:
+          BROWSER_SMOKE: ${{ vars.F14_BROWSER_SMOKE }}
+        run: |
+          if [ "$BROWSER_SMOKE" = "true" ] && [ "${{ runner.os }}" = "Linux" ]; then
+            python development/release.py validate --out dist --browser
+          else
+            python development/release.py validate --out dist
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: f14-candidate-${{ runner.os }}-${{ github.run_attempt }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1

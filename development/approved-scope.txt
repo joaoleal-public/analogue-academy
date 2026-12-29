@@ -1,0 +1,99 @@
+F14 — GITHUB INTEGRATION & CI/CD
+Feasibility: High, conditional on authorised GitHub repository access and suitable runner availability.
+Difficulty: Medium-high (repository migration, CI, release provenance and F10 packaging).
+Estimate: 10–20k tokens; 25–50 min active effort; €0 runtime API cost for the offline learner; GitHub public standard-hosted CI only; zero additional cost, no billable services.
+Priority: infrastructure improvement independent of F02–F07; implement before F15.
+Scope:
+- Use only the explicitly authorised PUBLIC GitHub repository
+  joaoleal-public/analogue-academy as source control for Analogue Academy.
+  Confirm owner, access, public visibility, plan/usage constraints and
+  intended baseline before uploading. Do not create another repository or
+  use another account. Seed from verified v2.6-F13 tracked source and F10
+  v1.1 tool (or a then-current explicitly reviewed exact baseline). Preserve
+  stable IDs, release fingerprints and existing archives. If confidentiality
+  review conflicts with exact baseline preservation, stop before uploading
+  affected files and obtain a decision on the baseline/public export.
+- Adopt a version-controlled canonical features.json, generated Features.txt
+  and master prompt. Keep one authoritative roadmap and history; mirror to
+  the existing project documents at agreed milestones without conferring
+  local approval. Proposed features and confirmed approval snapshots remain
+  separate from installation/activation. Never upload local manager.json,
+  progress SQLite/databases, learner answers/notes, private backups, local
+  update-history, credentials or other runtime/user data. Audit every
+  proposed public file, nested archive, commit history and metadata before
+  uploading. Keep learner personalisation, private approval records and
+  unrelated personal/account details private unless expressly cleared;
+  avoid exposing sensitive material in CI logs, artifacts or Git history.
+  Establish ignore rules and inspect clean tracked-file inventory before the
+  first push; CI packaging must use explicit allowlists and disposable QA
+  fixtures only.
+- Create one feature branch and reviewed pull request per independently
+  promoted, explicitly authorised development feature. Record feature ID,
+  exact approved scope hash and roadmap revision, relevant reference/PR,
+  resource estimates, tests and exclusions. Retain the F12 one-active-build
+  rule. GitHub Issues/PRs may document work but are not approval or a remote
+  command channel. A ChatGPT/local approval is still communicated explicitly
+  and any authenticated access is scoped to the user's authorised repository.
+- GitHub Actions continuous integration on proposed changes: run Python
+  unit/integration tests, JS contract/circuit/notation tests, roadmap/scope
+  validation, content-ID/grading/progress regression, migration/backup and F10
+  packaging checks. Run ordinary hosted Linux and Windows jobs; include actual
+  desktop/mobile rendered browser smoke where supported, documenting any
+  environment/test omissions. CI runs in isolated temporary directories
+  with no learner data, no production deployment or automatic code generation.
+  Use least-privilege workflow permissions and reviewed/pinned dependencies;
+  untrusted PRs must not receive release credentials or publish releases.
+  Use protected branch/status checks where supported by the selected public
+  repository plan; otherwise use explicit manual review and a release gate
+  that refuses unvalidated source. Do not silently upgrade a paid plan.
+- Generate a versioned full installation ZIP and matching incremental
+  F10-compatible bundle from the exact previous released source fingerprint,
+  not a generic GitHub source archive or git pull. Use the existing F10
+  manifest, explicit operation list, original/new hashes and changelog.
+  Test actual disposable F10 update, backup and rollback, verify full vs delta
+  output source fingerprints, archive allowlists, and stable curriculum IDs.
+  Produce SHA-256 checksums, release manifest with release/feature ID, scope
+  hash, roadmap revision, baseline/target source identity and CI/report
+  evidence; release notes and validation/resource report. Checksums detect
+  accidental/corrupt changes, not independent publisher identity.
+- Prepare release artifacts automatically when validation succeeds. Publish
+  release only through an explicitly confirmed owner-controlled action after
+  review of exact commit, passing required tests, scope and release notes.
+  Use a manual release dispatch/gate with repository authentication and
+  minimal write permission; an ordinary merge, queued approval or CI pass
+  alone is insufficient. No automatic release on every commit and no automatic
+  delivery/application to the learner's computer. Maintain the manual ZIP
+  download and offline F10 apply workflow.
+- Respect public visibility/access and current service limits. Use only
+  free standard GitHub-hosted public-repository runners; no larger runners,
+  billable storage, paid add-ons or external services. Configure sensible
+  CI timeouts, minimal artifact retention and default-disabled CI/release
+  gates until zero-additional-cost operation is confirmed. Report measured CI
+  minutes/storage separately from AI development volume. Do not dispatch a
+  release without separate owner confirmation of the exact source and notes.
+Exclusions:
+- No F15 in-app online update client, release checker or manager download
+  integration; manual download and F10 deployment remain in F14.
+- No autonomous ChatGPT agent, remote feature generation, automatic promotion,
+  unreviewed deployment, paid AI API, secret storage in tracked files,
+  other repositories, GitHub Pages/cloud hosting, paid services, or other feature build.
+Acceptance:
+- Verified public repository/owner and authorised access or documented
+  blocker; source baseline proven by F10 exact fingerprint and archive hashes.
+  Document pre-upload confidentiality review of source, metadata, history and
+  nested archives. No confidential information, learner data, secrets or
+  runtime directories pushed or packaged.
+- Feature-specific branch/PR workflow and approval boundary demonstrated;
+  standard CI validates Python and JS suite, roadmap consistency and scope,
+  and real OS/browser smoke when available. Clearly label unexecuted tests.
+- Intentional failing test or invalid scope/manifest blocks release workflow;
+  untrusted PR or unapproved branch cannot publish. Ordinary CI green or
+  queued approval cannot start implementation/publish by itself.
+- Verified full and F10-compatible incremental archives, exact base/target
+  fingerprints, checksums, versioned release notes and test evidence. Test
+  manual reviewed publish gate on authorised repository (or clearly label
+  remote test unverified if access unavailable). Demonstrate local F10
+  preview/apply/backup/rollback with synthetic progress and approval history,
+  byte-preserve unrelated content, maintain offline launch and existing queue.
+- Validate plan/usage settings; no paid services or unreviewed external access.
+Dependencies: F10, F11, F12. F01 is required transitively.

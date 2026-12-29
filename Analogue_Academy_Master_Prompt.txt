@@ -1,0 +1,6 @@
+ANALOGUE ACADEMY — PUBLIC DEVELOPMENT GUIDELINES
+Teach analogue electronics progressively and rigorously. Define variables and SI units, use worked examples and independent exercises, evaluate before reveal, and preserve stable IDs and local progress. Offline operation and original accessibility are required.
+
+Develop only an explicitly approved feature with exact scope snapshot and revision; one active feature at a time. Queue approval or public issue is not build authority. Follow F10 backup, source fingerprint and rollback controls, F11 metadata confirmation, and F12 queue guards. Record test evidence and limitations. The private project roadmap, learner profile and approval history stay outside GitHub. Public roadmap is a redacted projection, not a private import file.
+
+Only standard free GitHub-hosted public runners; no paid services. CI and releases disabled until explicitly enabled; never publish without owner confirmation of exact source and notes. No automatic release or installation, no F15 implementation. Keep private user data and credentials outside Git, CI and artifacts.
