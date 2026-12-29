@@ -13,6 +13,7 @@ from .lifecycle import CourseProcess
 from .lock import InstanceLock
 from .registry import Registry, Rejected, read_json
 from . import roadmap, updater_bridge
+from .online_updates import OnlineUpdates, UpdateProblem
 from academy.theme import theme_html
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +36,7 @@ class Manager:
             raise
         self.token = secrets.token_urlsafe(32)
         self.mutex = threading.RLock()
+        self.updates = OnlineUpdates(self.registry)
         self.backup_result = None
         backup_dir = self.data_dir / "backups"
         for folder in sorted(backup_dir.glob("20*"), reverse=True):
@@ -44,6 +46,7 @@ class Manager:
                 break
             except (OSError, ValueError, TypeError):
                 continue
+        self.updates.launch_check()
 
     def snapshot(self):
         result = self.registry.snapshot()
@@ -51,6 +54,7 @@ class Manager:
         result["course"] = self.course.status(self.registry.feature("F01")["settings"]["course_port"])
         result["last_backup"] = self.backup_result
         result["updater"] = updater_bridge.overview(self.root)
+        result["online_updates"] = self.updates.view()
         return result
 
     def operate(self, body, manager_port):
@@ -155,6 +159,11 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(body, dict):
                 raise Rejected("JSON object required.")
             path = urlparse(self.path).path
+            if path == "/api/updates":
+                # Separate bounded operation lock; do not hold manager mutex while waiting on GitHub.
+                result = mgr.updates.operate(body)
+                with mgr.mutex:
+                    return self.send(200, {"message": mgr.updates.last_result, "state": mgr.snapshot(), **result})
             with mgr.mutex:
                 if path == "/api/change":
                     message = mgr.registry.change(body, course_running=mgr.course.alive(), manager_port=self.server.server_port)

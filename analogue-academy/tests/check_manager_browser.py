@@ -28,7 +28,7 @@ def main():
                 errors=[]
                 page.on("pageerror",lambda e: errors.append(str(e)))
                 page.goto(url)
-                expect(page.locator("#installed")).to_have_text("7 / 15")
+                expect(page.locator("#installed")).to_have_text("8 / 15")
                 expect(page.get_by_role("button",name="Start course")).to_be_enabled()
                 expect(page.locator("#detail-title")).to_have_text("FEATURE MANAGER TOOL")
                 if args.screenshots:

@@ -12,7 +12,7 @@
 <body>
 <header class="topbar">
   <div class="brand"><span class="mark" aria-hidden="true">∿</span><div><strong>Analogue Academy</strong><small>Feature Manager</small></div></div>
-  <div class="local"><span class="dot"></span> Local workspace <span class="ver">v2.6 · F13</span></div>
+  <div class="local"><span class="dot"></span> Local workspace <span class="ver">v2.8 · F15</span></div>
 </header>
 <main>
   <div class="intro"><div><h1>Feature Manager</h1><p>Approve, configure and monitor your course features.</p></div><button id="refresh" class="secondary">Refresh status</button></div>
@@ -36,6 +36,25 @@
   <section id="appearance-panel" tabindex="-1" class="panel appearance-panel" aria-labelledby="appearance-title" hidden>
     <div class="section-head"><h2 id="appearance-title">Application appearance</h2><span id="appearance-current" class="pill info"></span></div>
     <div class="appearance-grid"><div id="appearance-control"></div><div id="appearance-preview"></div></div>
+  </section>
+  <section class="panel sync-panel" id="software-updates" aria-labelledby="updates-title" hidden>
+    <div class="section-head"><h2 id="updates-title">Software updates</h2><span id="updates-state" class="pill info"></span></div>
+    <div class="sync-grid">
+      <div>
+        <p id="updates-installed" class="path-text"></p>
+        <label class="small" for="updates-repo">Trusted public repository</label>
+        <select id="updates-repo"><option value="">Not configured</option><option value="joaoleal-public/analogue-academy">joaoleal-public/analogue-academy</option></select>
+        <label class="check"><input id="updates-enabled" type="checkbox"> Enable online checking</label>
+        <label class="check"><input id="updates-launch" type="checkbox"> Check once on manager launch</label>
+        <label class="check"><input id="updates-prerelease" type="checkbox"> Include reviewed prereleases</label>
+        <p class="small">Stable by default. No credentials; checks and downloads never install.</p>
+        <div class="action-row"><button id="updates-save" class="secondary">Save update settings</button><button id="updates-check" class="primary">Check for updates</button></div>
+        <p id="updates-last" class="small"></p>
+        <p id="updates-message" role="status" aria-live="polite"></p>
+        <a class="button secondary" href="https://github.com/joaoleal-public/analogue-academy/releases" target="_blank" rel="noopener noreferrer">Manual GitHub releases ↗</a>
+      </div>
+      <div class="sync-export" id="updates-review"><p>No reviewed update selected.</p></div>
+    </div>
   </section>
   <section class="panel sync-panel" aria-labelledby="sync-title">
     <div class="section-head"><h2 id="sync-title">Roadmap synchronisation</h2><span id="roadmap-revision" class="pill info">Checking</span></div>
@@ -108,6 +127,6 @@
     </section>
   </div>
 </main>
-<footer>Runs locally · No API keys, external services or automatic code generation</footer>
+<footer>Runs locally · Optional public release checks · No API keys or automatic installation</footer>
 </body>
 </html>

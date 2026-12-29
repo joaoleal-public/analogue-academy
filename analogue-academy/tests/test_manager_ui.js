@@ -37,14 +37,17 @@ function button(text){const b=[...flatten(nodes.detail),...flatten(nodes.feature
 function input(tag){const item=flatten(nodes.detail).find(x=>x.tagName===tag);assert.ok(item,tag);return item;}
 async function act(b,done,label){assert.equal(b.disabled,false,label);await b.onclick();await until(done,label);}
 (async()=>{
-  await until(()=>nodes.installed.textContent==="7 / 15","initial render");
+  await until(()=>nodes.installed.textContent==="8 / 15","initial render");
   button("F14").onclick();
   assert.ok(nodes.detail.textContent.includes("Infrastructure"));
   assert.ok(!nodes.detail.textContent.includes("Activate feature"));
   button("F15").onclick();
   const seed=await (await fetch(base+"/api/state")).json();
-  assert.equal(seed.features.find(f=>f.id==="F15").approval,null);
-  assert.equal(button("Approve F15 only").disabled,!seed.updater.available);
+  assert.equal(seed.features.find(f=>f.id==="F15").installed,true);
+  assert.equal(seed.online_updates.settings.enabled,false);
+  assert.equal(nodes["software-updates"].hidden,false);
+  assert.equal(nodes["updates-check"].disabled,true);
+  assert.ok(nodes.detail.textContent.includes("Infrastructure"));
   button("F01").onclick();
   assert.ok(nodes.detail.textContent.includes("Manager settings"));
   assert.equal(nodes.start.disabled,false);
@@ -119,7 +122,7 @@ async function act(b,done,label){assert.equal(b.disabled,false,label);await b.on
   await act(button("Save outcome"),()=>nodes.notice.textContent.includes("Recorded PARTIAL"),"outcome");
   // Test state is isolated: no real feature approval, installation or activation.
   assert.equal(nodes.approval.textContent,"None");
-  assert.equal(nodes.installed.textContent,"7 / 15");
+  assert.equal(nodes.installed.textContent,"8 / 15");
   const roadmap=await (await fetch(base+"/api/roadmap.json")).json();
   roadmap.revision+=1;
   roadmap.features.push({id:"F99",title:"Test-only imported proposal",status:"AWAITING APPROVAL",activation:"not installed",

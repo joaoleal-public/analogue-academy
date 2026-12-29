@@ -157,6 +157,15 @@ class Registry:
                 # RC2 adds an installation record, not authority to replace
                 # an already imported private roadmap or its locked approvals.
                 pass
+            elif (roadmap.digest(shipped) == "20b96a30af3b0ec6bb4855b0b946480e94814c913d82d151de37eae5ca5a0fa4"
+                    and "F15" in self.install_records
+                    and self.roadmap["revision"] >= 26
+                    and roadmap.catalog(shipped).keys() <= self.catalog.keys()
+                    and self.catalog["F15"]["scope_hash"] == roadmap.catalog(shipped)["F15"]["scope_hash"]
+                    and self.catalog["F14"]["scope_hash"] == roadmap.catalog(shipped)["F14"]["scope_hash"]):
+                # Exact F15 public release projection is not a private roadmap import.
+                # Preserve the matching private scope and its historical approval.
+                pass
             elif shipped["revision"] >= self.roadmap["revision"]:
                 roadmap.compare(self.roadmap, shipped, self.state["features"])
                 self.roadmap = shipped
@@ -436,7 +445,7 @@ class Registry:
         for fid, meta in self.catalog.items():
             entry = copy.deepcopy(self.state["features"][fid])
             entry.update(meta, version=self.installed.get(fid), installed=fid in self.installed,
-                         managed_activation=fid not in ("F08", "F10", "F11", "F12", "F13", "F14"),
+                         managed_activation=fid not in ("F08", "F10", "F11", "F12", "F13", "F14", "F15"),
                          queued=build_queue.item(self.state, fid) is not None)
             entry["unmet"] = [d for d in meta["dependencies"]
                               if not self.dependency_met(d)]
@@ -574,7 +583,7 @@ class Registry:
         elif action == "activate":
             if fid in ("F08", "F13"):
                 raise Rejected("Select an installed theme in the appearance setting.")
-            if fid in ("F10", "F11", "F12", "F14"):
+            if fid in ("F10", "F11", "F12", "F14", "F15"):
                 raise Rejected("Standalone/core infrastructure is not toggled by the manager.")
             if fid not in self.installed or status != "COMPLETE":
                 raise Rejected("Only installed, completed features can be activated.")

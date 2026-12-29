@@ -46,6 +46,13 @@
       "scope_hash": "3bd2f4899d2baf1cfa8d24a3c76bdede24aee3ab1a710de7697ca889ed5afa1f",
       "approval_source": "Prior explicit F14-only infrastructure and public migration approval; private evidence retained separately.",
       "report": "F14 GitHub integration and gated prerelease infrastructure; RC2 registers the previously omitted local installation. See docs/F14.md. No F15 functionality."
+    },
+    "F15": {
+      "version": "1.0.0",
+      "installed": true,
+      "scope_hash": "6746b06ad2cbf230e741ddc63fe5e0453fce298bf8243013f187a034e88e70fe",
+      "approval_source": "Explicit F15-only revised-scope approval (revision 26); private reference retained separately.",
+      "report": "F15 candidate public release discovery, bounded verified staging and read-only F10 handoff. Online checking defaults off. See docs/F15.md for validation and limitations."
     }
   }
 }
