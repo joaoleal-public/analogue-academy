@@ -140,6 +140,23 @@ class Registry:
             if (roadmap.digest(self.roadmap) == "5627b83a4e4fa055477e7d68403b62e4f30e8389299be1935a9e60d4907c0980"
                     and roadmap.digest(shipped) == "0328a9fc19a97ffd1bfe0934086146d754dd5f29e9f6fe64f2583b30a0bebc57"):
                 pass
+            elif (roadmap.digest(shipped) == "b042a11389b82142b6c06e7edbcd9d2bb3c194b880612fab622ea6f49484ff35"
+                    and roadmap.digest(self.roadmap) == "5627b83a4e4fa055477e7d68403b62e4f30e8389299be1935a9e60d4907c0980"):
+                # RC2 extends exactly the known private historical revision-six
+                # snapshot with the two newly shipped public planning entries.
+                # Preserve all private fields and old locked scopes.
+                self.roadmap = copy.deepcopy(self.roadmap)
+                self.roadmap["features"].extend(copy.deepcopy(
+                    [f for f in shipped["features"] if f["id"] in ("F14", "F15")]))
+                self.roadmap["revision"] = shipped["revision"]
+                roadmap.validate(self.roadmap)
+            elif (roadmap.digest(shipped) == "b042a11389b82142b6c06e7edbcd9d2bb3c194b880612fab622ea6f49484ff35"
+                    and self.roadmap["revision"] <= shipped["revision"]
+                    and roadmap.catalog(shipped).keys() <= self.catalog.keys()
+                    and self.catalog["F14"]["scope_hash"] == roadmap.catalog(shipped)["F14"]["scope_hash"]):
+                # RC2 adds an installation record, not authority to replace
+                # an already imported private roadmap or its locked approvals.
+                pass
             elif shipped["revision"] >= self.roadmap["revision"]:
                 roadmap.compare(self.roadmap, shipped, self.state["features"])
                 self.roadmap = shipped
@@ -419,7 +436,7 @@ class Registry:
         for fid, meta in self.catalog.items():
             entry = copy.deepcopy(self.state["features"][fid])
             entry.update(meta, version=self.installed.get(fid), installed=fid in self.installed,
-                         managed_activation=fid not in ("F08", "F10", "F11", "F12", "F13"),
+                         managed_activation=fid not in ("F08", "F10", "F11", "F12", "F13", "F14"),
                          queued=build_queue.item(self.state, fid) is not None)
             entry["unmet"] = [d for d in meta["dependencies"]
                               if not self.dependency_met(d)]
@@ -557,7 +574,7 @@ class Registry:
         elif action == "activate":
             if fid in ("F08", "F13"):
                 raise Rejected("Select an installed theme in the appearance setting.")
-            if fid in ("F10", "F11", "F12"):
+            if fid in ("F10", "F11", "F12", "F14"):
                 raise Rejected("Standalone/core infrastructure is not toggled by the manager.")
             if fid not in self.installed or status != "COMPLETE":
                 raise Rejected("Only installed, completed features can be activated.")

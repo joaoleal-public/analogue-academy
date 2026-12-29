@@ -113,6 +113,7 @@ function themeName(id){
 function activationName(f){
   if(f.id==="F08")return f.settings.theme==="purple"?"Purple Light":"Original";
   if(f.id==="F13")return f.enabled?themeName(f.settings.theme):"Dark themes available";
+  if(f.id==="F14")return "Infrastructure";
   return f.enabled?"Active":"Inactive";
 }
 function renderFeatures(){

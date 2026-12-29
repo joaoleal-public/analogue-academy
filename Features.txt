@@ -483,7 +483,7 @@ Acceptance:
 Dependencies: F01, F08. F09 integration when present; not required for F13.
 
 F14 — GITHUB INTEGRATION & CI/CD
-Status: PARTIAL | Activation: Public migration candidate; owner-reviewed publication and hosted CI not executed
+Status: COMPLETE | Activation: F14 infrastructure and RC1 publication complete; RC2 registration correction candidate, local installation and publication of RC2 require separate verification.
 Feasibility: High, conditional on authorised GitHub repository access and suitable runner availability.
 Difficulty: Medium-high (repository migration, CI, release provenance and F10 packaging).
 Estimate: 10–20k tokens; 25–50 min active effort; €0 runtime API cost for the offline learner; GitHub public standard-hosted CI only; zero additional cost, no billable services.
@@ -675,4 +675,6 @@ Dependencies: F14, F10. F01, F11 and F12 are required transitively.
 SUMMARY (PUBLIC PROJECTION)
 Original roadmap and build history retained privately. The public source contains no local learner records.
 F01, F08, F09, F10, F11, F12 and F13 are prior deliveries; F02–F07 are planned.
-F14 is partial pending remote validation and explicit release review; F15 is not approved.
+F14 RC1 was published after exact-commit Linux/Windows validation and owner confirmation. The RC2 candidate corrects F14 local registration; F15 is not approved.
+
+F14 RC2 correction: published RC1 source fingerprint a7050c94d449bdb7782c681ac77ea9a8eb3af6df679135f479421462dad7777c is the exclusive incremental base. The bundled public catalogue now contains F14 and the uninstalled F15 proposal, and the trusted installed manifest registers F14 1.0.0. The dependency check is unchanged. No F15 code, automatic online checks, release publication or learner data changes. Preserve existing local roadmaps and approvals; new F14 registration is reconciled only from the shipped manifest. Actual hosted RC2 CI and owner publication are pending.

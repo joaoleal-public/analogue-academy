@@ -39,6 +39,13 @@
       "scope_hash": "930d72ba5eda960b0824e4d4fba9366f9c9b6951f5e35cd57bdac4c699a511d9",
       "approval_source": "Prior explicit feature-specific delivery approval; private reference retained separately.",
       "report": "F13 six optional dark palettes plus Original/Purple Light, one selector, offline persistence and fallback. See Features.txt and docs/F13.md."
+    },
+    "F14": {
+      "version": "1.0.0",
+      "installed": true,
+      "scope_hash": "3bd2f4899d2baf1cfa8d24a3c76bdede24aee3ab1a710de7697ca889ed5afa1f",
+      "approval_source": "Prior explicit F14-only infrastructure and public migration approval; private evidence retained separately.",
+      "report": "F14 GitHub integration and gated prerelease infrastructure; RC2 registers the previously omitted local installation. See docs/F14.md. No F15 functionality."
     }
   }
 }

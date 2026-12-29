@@ -28,7 +28,7 @@ def main():
                 errors=[]
                 page.on("pageerror",lambda e: errors.append(str(e)))
                 page.goto(url)
-                expect(page.locator("#installed")).to_have_text("6 / 13")
+                expect(page.locator("#installed")).to_have_text("7 / 15")
                 expect(page.get_by_role("button",name="Start course")).to_be_enabled()
                 expect(page.locator("#detail-title")).to_have_text("FEATURE MANAGER TOOL")
                 if args.screenshots:
@@ -112,7 +112,7 @@ def main():
                 expect(page.locator("#roadmap-preview")).to_contain_text("1 added")
                 expect(page.locator("#import-roadmap")).to_be_enabled()
                 page.locator("#import-roadmap").click()
-                expect(page.locator("#notice")).to_contain_text("Roadmap revision 7 imported")
+                expect(page.locator("#notice")).to_contain_text(f"Roadmap revision {doc['revision']} imported")
                 expect(page.locator("#features")).to_contain_text("F99")
                 page.get_by_role("button",name=re.compile("F99 Browser-test proposal")).click()
                 expect(page.get_by_role("button",name="Approve F99 only")).to_be_enabled()

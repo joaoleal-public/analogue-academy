@@ -41,11 +41,11 @@ class RegistryTests(unittest.TestCase):
 
     def test_seed_and_dependencies(self):
         s = self.r.snapshot()
-        self.assertEqual(len(s["features"]), 13)
+        self.assertEqual(len(s["features"]), 15)
         self.assertEqual(s["features"][0]["status"], "COMPLETE")
         self.assertTrue(s["features"][0]["enabled"])
         self.assertEqual([f["status"] for f in s["features"][1:7]], ["PLANNED"] * 6)
-        self.assertFalse(any(f["installed"] or f["enabled"] for f in s["features"] if f["id"] not in ("F01","F08","F09","F11","F12","F13")))
+        self.assertFalse(any(f["installed"] or f["enabled"] for f in s["features"] if f["id"] not in ("F01","F08","F09","F11","F12","F13","F14")))
         self.assertTrue(s["features"][7]["installed"])
         self.assertFalse(s["features"][7]["enabled"])
         self.assertEqual(s["features"][2]["unmet"], ["F02"])
