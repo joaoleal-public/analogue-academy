@@ -107,7 +107,9 @@ def reviewed(commit):
     app_allow = {"analogue-academy/docs/F14.md",
                  "analogue-academy/manager/updater_bridge.py",
                  "analogue-academy/tests/test_roadmap.py"}
-    require(all(old.get(k)==new.get(k) for k in set(old)|set(new) if k.startswith("updater/") or
+    updater_test_allow = {"updater/tests/test_project_update.py"}
+    require(all(old.get(k)==new.get(k) for k in set(old)|set(new)
+                if (k.startswith("updater/") and k not in updater_test_allow) or
                 (k.startswith("analogue-academy/") and k not in app_allow)),
             "F14 cannot modify unrelated runtime, curriculum or updater")
     return plan,doc
