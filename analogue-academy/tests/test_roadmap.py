@@ -52,7 +52,7 @@ class RoadmapTests(unittest.TestCase):
 
     def test_seed_status_separation(self):
         s = {f["id"]: f for f in self.r.snapshot()["features"]}
-        self.assertEqual(len(s), 13)
+        self.assertEqual(len(s), 15)
         self.assertEqual(s["F08"]["development_status"], "COMPLETE")
         self.assertEqual(s["F09"]["status"], "COMPLETE")
         self.assertEqual(s["F10"]["development_status"], "COMPLETE")
@@ -110,7 +110,7 @@ class RoadmapTests(unittest.TestCase):
         self.import_doc(self.draft(proposal()))
         self.change("F99", "approve", scope_hash=self.r.catalog["F99"]["scope_hash"])
         self.assertIn("I approve F99", self.r.handover("F99"))
-        self.assertIn("Roadmap revision: 7", self.r.handover("F99"))
+        self.assertIn(f"Roadmap revision: {self.r.roadmap['revision']}", self.r.handover("F99"))
         with self.assertRaises(ValueError):
             self.change("F09", "approve", scope_hash=self.r.catalog["F09"]["scope_hash"])
 
@@ -175,7 +175,7 @@ class RoadmapTests(unittest.TestCase):
             with self.assertRaises(OSError): self.r.import_roadmap(payload)
         self.assertEqual(self.r.path.read_bytes(), before)
         self.assertNotIn("F99", self.r.catalog)
-        self.assertEqual(self.r.roadmap["revision"], 6)
+        self.assertEqual(self.r.roadmap["revision"], roadmap.read(ROOT/"manager/features.json")["revision"])
 
     def test_legacy_disk_layout_and_migration_backup(self):
         # Simulate the legacy data shape exactly (seven entries, no sync key).
@@ -192,7 +192,7 @@ class RoadmapTests(unittest.TestCase):
         self.assertEqual(self.r.feature("F02")["planning_note"], "Existing user note")
         disk = read_json(self.r.path)
         self.assertEqual(set(disk["features"]), roadmap.LEGACY_IDS)
-        self.assertEqual(set(disk["sync"]["features"]), {"F08","F09","F10","F11","F12","F13"})
+        self.assertEqual(set(disk["sync"]["features"]), {"F08","F09","F10","F11","F12","F13","F14","F15"})
         backup = next((self.data/"backups").glob("registry-*"))
         self.assertEqual((backup/"manager.json").read_bytes(), original)
         prior = self.r.path.read_bytes()

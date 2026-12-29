@@ -14,6 +14,9 @@ from manager import roadmap
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 HASH = re.compile(r"[0-9a-f]{64}\Z")
 PLAN_PATH = "development/release-plan.json"
+RC1_COMMIT = "0e14992cdacb857059a711b3c6145e21d04925ee"
+RC1_TREE = "566ebb591fb21eecb46fc22d0b49705ba81b7f06"
+RC1_SOURCE = "a7050c94d449bdb7782c681ac77ea9a8eb3af6df679135f479421462dad7777c"
 F10_FIXTURE = "development/fixtures/Analogue_Academy_v2.1_F01.zip"
 F10_FIXTURE_HASH = "7eff89588ea8f0c50068fa1ea5d26cf14cb86aab9929ce5da90eba6cebc8d347"
 EVIDENCE = ("course-python", "updater-python", "circuit-js", "math-js", "theme-js",
@@ -74,11 +77,18 @@ def export(commit, location):
         p.write_bytes(git("cat-file","blob",obj))
         if mode=="100755": p.chmod(0o755)
 def resolve_base(plan, commit):
-    # Tree identity is immutable across independent Git hosting/commit metadata.
-    require(bool(SHA.fullmatch(plan["base_tree"])), "Invalid baseline tree")
-    rows=git("log","--format=%H %T",commit).decode().splitlines()
-    matches=[row.split()[0] for row in rows if row.split()[1]==plan["base_tree"]]
-    require(len(matches)==1 and matches[0]!=commit,"Exact public baseline not uniquely ancestral")
+    # In CI require the actual published RC1 commit, not a same-tree PR
+    # parent or an arbitrary ancestor. A local mirror may have different
+    # commit metadata but must contain the exact mirrored tree.
+    require(plan["base_tree"]==RC1_TREE and plan["base_fingerprint"]==RC1_SOURCE
+            and plan["base_release"]=="v2.7-F14-rc1", "Incorrect published RC1 baseline")
+    rows = git("log","--format=%H %T",commit).decode().splitlines()
+    if RC1_COMMIT + " " + RC1_TREE in rows:
+        require(commit!=RC1_COMMIT,"Candidate must follow RC1")
+        return RC1_COMMIT
+    require(os.environ.get("GITHUB_ACTIONS")!="true","Published RC1 commit/tree missing from hosted ancestry")
+    matches=[row.split()[0] for row in rows if row.split()[1]==RC1_TREE]
+    require(len(matches)==1 and matches[0]!=commit,"Exact local RC1 mirror not uniquely ancestral")
     return matches[0]
 def reviewed(commit):
     require(commit==head(), "Must review the checked-out exact commit")
@@ -90,7 +100,7 @@ def reviewed(commit):
             "Invalid release plan fields")
     require(plan["feature_id"]=="F14" and plan["approved_revision"]==10, "Only current F14 approval is authorised")
     require(plan["repository"]=="joaoleal-public/analogue-academy","Unapproved repository")
-    require(plan["target_release"]=="v2.7-F14-rc1" and plan["update_id"]=="v2.7-F14-rc1","Unapproved release ID")
+    require(plan["target_release"]=="v2.7-F14-rc2" and plan["update_id"]=="v2.7-F14-rc2","Unapproved release ID")
     require(bool(plan["approval_reference"]) and all(HASH.fullmatch(plan[k]) for k in ("scope_sha256","base_fingerprint","baseline_archive_sha256","updater_archive_sha256","release_notes_sha256")),"Missing approval/hash")
     require(sha((ROOT/"development/approved-scope.txt").read_bytes())==plan["scope_sha256"],"Approval snapshot hash mismatch")
     doc=roadmap.read(ROOT/"features.json")
@@ -109,14 +119,22 @@ def reviewed(commit):
     old,new=tree(base),tree(commit)
     changed=sorted(k for k in set(old)|set(new) if old.get(k)!=new.get(k))
     require(changed==sorted(set(plan["allowed_changes"])) and len(plan["allowed_changes"])==len(changed),"Diff differs from approved explicit path list")
-    app_allow = {"analogue-academy/docs/F14.md",
-                 "analogue-academy/manager/updater_bridge.py",
-                 "analogue-academy/tests/test_roadmap.py"}
-    updater_test_allow = {"updater/tests/test_project_update.py"}
+    app_allow = {"analogue-academy/Features.txt", "analogue-academy/docs/F14.md",
+                 "analogue-academy/manager/features.json", "analogue-academy/manager/installed.json",
+                 "analogue-academy/manager/registry.py", "analogue-academy/manager/assets/manager.js",
+                 "analogue-academy/tests/test_manager.py", "analogue-academy/tests/test_roadmap.py",
+                 "analogue-academy/tests/test_f14_registration.py", "analogue-academy/tests/check_manager_browser.py",
+                 "analogue-academy/tests/test_manager_ui.js"}
     require(all(old.get(k)==new.get(k) for k in set(old)|set(new)
-                if (k.startswith("updater/") and k not in updater_test_allow) or
+                if k.startswith("updater/") or
                 (k.startswith("analogue-academy/") and k not in app_allow)),
-            "F14 cannot modify unrelated runtime, curriculum or updater")
+            "F14 RC2 cannot modify unrelated runtime, curriculum or updater")
+    require((APP/"manager/features.json").read_bytes()==(ROOT/"features.json").read_bytes()
+            and (APP/"Features.txt").read_bytes()==(ROOT/"Features.txt").read_bytes(),
+            "Bundled catalogue differs from public projection")
+    installed=read_json(APP/"manager/installed.json")["features"]
+    require(installed["F14"]["installed"] is True and installed["F14"]["scope_hash"]==plan["scope_sha256"]
+            and "F15" not in installed, "Invalid local F14 registration")
     return plan,doc
 def run(argv,cwd,timeout=240,extra_env=None):
     env=dict(os.environ,PYTHONPATH=str(cwd),PYTHONDONTWRITEBYTECODE="1",
@@ -140,7 +158,7 @@ def bundle_roundtrip(base,target,out,plan):
         require(all(sha(z.read("analogue-academy/"+p))==h for p,h in new.items()),"Full archive hash mismatch")
     manifest=f10.make_bundle(base,target,delta,update_id=plan["update_id"],feature_id=plan["feature_id"],
         base_release=plan["base_release"],target_release=plan["target_release"],
-        description="F14 privacy-safe development candidate; no F15",
+        description="F14 RC2 installation registration; no F15",
         supplied_validation="Candidate; see validation report shipped alongside archive.")
     require(manifest["base_fingerprint"]==plan["base_fingerprint"] and manifest["target_fingerprint"]==f10.fingerprint(new),"Fingerprint mismatch")
     require(f10.projected(old,manifest["changes"])==new,"Delta projection mismatch")
@@ -169,15 +187,27 @@ s.setting("resume","parallel")
         journal=f10.apply_bundle(clone,delta,confirmation="APPLY "+plan["update_id"],stopped=True)
         require(journal["status"]=="COMMITTED" and f10.source_inventory(clone)==new,"Actual apply failed")
         require(all(digest(p)==h for p,h in state.items()),"Apply mutated learner data")
-        # Reopen the actual updated manager before rollback. The original
-        # private snapshot must remain untouched, including approval IDs/specs.
+        # Reconciliation intentionally records only the installed F14 entry.
+        # The F10 apply itself is still byte-preserving for every learner file.
+        before=read_json(registry)
         run([sys.executable,"-c",'''from pathlib import Path
 from manager.registry import Registry
 r=Registry(Path.cwd())
 assert [i["feature"] for i in r.state["queue"]["items"]]==["F02","F04"]
 assert r.selected_theme()=="purple"
+assert r.dependency_met("F14")
+assert r.feature("F14")["status"]=="COMPLETE" and not r.feature("F14")["enabled"]
+assert r.feature("F15")["status"]=="AWAITING APPROVAL" and r.feature("F15")["approval"] is None
+assert "F15" not in r.installed
 '''],clone)
-        require(all(digest(p)==h for p,h in state.items()),"Updated manager mutated preserved state")
+        after=read_json(registry)
+        require(digest(db)==state[db] and before["features"]==after["features"]
+                and before["queue"]==after["queue"],"Reconciliation changed progress or prior approvals")
+        require(all(after["sync"]["features"][k]==v for k,v in before["sync"]["features"].items() if k!="F14")
+                and after["log"][:len(before["log"])]==before["log"],"Reconciliation altered prior settings or history")
+        require(any(digest(p)==state[registry] for p in (clone/"data/backups").rglob("manager.json")),
+                "Original registry not backed up")
+        post_reconcile=digest(registry)
         history=f10.history_root(clone)
         require((history/"CHANGELOG.md").is_file() and any(history.rglob("backup.json")),"Backup/changelog missing")
         # A conflicting edit must prevent rollback, not overwrite it.
@@ -188,7 +218,7 @@ assert r.selected_theme()=="purple"
         p.write_bytes(original)
         rolled=f10.rollback(clone,confirmation="ROLLBACK "+plan["update_id"],stopped=True)
         require(rolled["status"]=="COMMITTED" and f10.source_inventory(clone)==old,"Actual rollback failed")
-        require(all(digest(p)==h for p,h in state.items()),"Rollback mutated learner data")
+        require(digest(db)==state[db] and digest(registry)==post_reconcile,"Rollback mutated learner data")
         # Actual app HTTP API and manager reopen, with preserved queue.
         run([sys.executable,"-c",'''from pathlib import Path
 from manager.registry import Registry
@@ -197,6 +227,8 @@ import threading,urllib.request
 r=Registry(Path.cwd())
 assert [i["feature"] for i in r.state["queue"]["items"]]==["F02","F04"]
 assert r.selected_theme()=="purple"
+assert not r.dependency_met("F14") and r.feature("F14")["status"]=="COMPLETE"
+assert r.feature("F15")["approval"] is None
 s=make_server(0,Path("data/progress.sqlite3"));t=threading.Thread(target=s.serve_forever);t.start()
 try:
     with urllib.request.urlopen(f"http://127.0.0.1:{s.server_port}/") as response: assert response.status==200

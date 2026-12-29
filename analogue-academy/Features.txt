@@ -482,5 +482,199 @@ Acceptance:
   Verify original course content/IDs byte-identical.
 Dependencies: F01, F08. F09 integration when present; not required for F13.
 
+F14 — GITHUB INTEGRATION & CI/CD
+Status: COMPLETE | Activation: F14 infrastructure and RC1 publication complete; RC2 registration correction candidate, local installation and publication of RC2 require separate verification.
+Feasibility: High, conditional on authorised GitHub repository access and suitable runner availability.
+Difficulty: Medium-high (repository migration, CI, release provenance and F10 packaging).
+Estimate: 10–20k tokens; 25–50 min active effort; €0 runtime API cost for the offline learner; GitHub public standard-hosted CI only; zero additional cost, no billable services.
+Priority: infrastructure improvement independent of F02–F07; implement before F15.
+Scope:
+- Use only the explicitly authorised PUBLIC GitHub repository
+  joaoleal-public/analogue-academy as source control for Analogue Academy.
+  Confirm owner, access, public visibility, plan/usage constraints and
+  intended baseline before uploading. Do not create another repository or
+  use another account. Seed from verified v2.6-F13 tracked source and F10
+  v1.1 tool (or a then-current explicitly reviewed exact baseline). Preserve
+  stable IDs, release fingerprints and existing archives. If confidentiality
+  review conflicts with exact baseline preservation, stop before uploading
+  affected files and obtain a decision on the baseline/public export.
+- Adopt a version-controlled canonical features.json, generated Features.txt
+  and master prompt. Keep one authoritative roadmap and history; mirror to
+  the existing project documents at agreed milestones without conferring
+  local approval. Proposed features and confirmed approval snapshots remain
+  separate from installation/activation. Never upload local manager.json,
+  progress SQLite/databases, learner answers/notes, private backups, local
+  update-history, credentials or other runtime/user data. Audit every
+  proposed public file, nested archive, commit history and metadata before
+  uploading. Keep learner personalisation, private approval records and
+  unrelated personal/account details private unless expressly cleared;
+  avoid exposing sensitive material in CI logs, artifacts or Git history.
+  Establish ignore rules and inspect clean tracked-file inventory before the
+  first push; CI packaging must use explicit allowlists and disposable QA
+  fixtures only.
+- Create one feature branch and reviewed pull request per independently
+  promoted, explicitly authorised development feature. Record feature ID,
+  exact approved scope hash and roadmap revision, relevant reference/PR,
+  resource estimates, tests and exclusions. Retain the F12 one-active-build
+  rule. GitHub Issues/PRs may document work but are not approval or a remote
+  command channel. A ChatGPT/local approval is still communicated explicitly
+  and any authenticated access is scoped to the user's authorised repository.
+- GitHub Actions continuous integration on proposed changes: run Python
+  unit/integration tests, JS contract/circuit/notation tests, roadmap/scope
+  validation, content-ID/grading/progress regression, migration/backup and F10
+  packaging checks. Run ordinary hosted Linux and Windows jobs; include actual
+  desktop/mobile rendered browser smoke where supported, documenting any
+  environment/test omissions. CI runs in isolated temporary directories
+  with no learner data, no production deployment or automatic code generation.
+  Use least-privilege workflow permissions and reviewed/pinned dependencies;
+  untrusted PRs must not receive release credentials or publish releases.
+  Use protected branch/status checks where supported by the selected public
+  repository plan; otherwise use explicit manual review and a release gate
+  that refuses unvalidated source. Do not silently upgrade a paid plan.
+- Generate a versioned full installation ZIP and matching incremental
+  F10-compatible bundle from the exact previous released source fingerprint,
+  not a generic GitHub source archive or git pull. Use the existing F10
+  manifest, explicit operation list, original/new hashes and changelog.
+  Test actual disposable F10 update, backup and rollback, verify full vs delta
+  output source fingerprints, archive allowlists, and stable curriculum IDs.
+  Produce SHA-256 checksums, release manifest with release/feature ID, scope
+  hash, roadmap revision, baseline/target source identity and CI/report
+  evidence; release notes and validation/resource report. Checksums detect
+  accidental/corrupt changes, not independent publisher identity.
+- Prepare release artifacts automatically when validation succeeds. Publish
+  release only through an explicitly confirmed owner-controlled action after
+  review of exact commit, passing required tests, scope and release notes.
+  Use a manual release dispatch/gate with repository authentication and
+  minimal write permission; an ordinary merge, queued approval or CI pass
+  alone is insufficient. No automatic release on every commit and no automatic
+  delivery/application to the learner's computer. Maintain the manual ZIP
+  download and offline F10 apply workflow.
+- Respect public visibility/access and current service limits. Use only
+  free standard GitHub-hosted public-repository runners; no larger runners,
+  billable storage, paid add-ons or external services. Configure sensible
+  CI timeouts, minimal artifact retention and default-disabled CI/release
+  gates until zero-additional-cost operation is confirmed. Report measured CI
+  minutes/storage separately from AI development volume. Do not dispatch a
+  release without separate owner confirmation of the exact source and notes.
+Exclusions:
+- No F15 in-app online update client, release checker or manager download
+  integration; manual download and F10 deployment remain in F14.
+- No autonomous ChatGPT agent, remote feature generation, automatic promotion,
+  unreviewed deployment, paid AI API, secret storage in tracked files,
+  other repositories, GitHub Pages/cloud hosting, paid services, or other feature build.
+Acceptance:
+- Verified public repository/owner and authorised access or documented
+  blocker; source baseline proven by F10 exact fingerprint and archive hashes.
+  Document pre-upload confidentiality review of source, metadata, history and
+  nested archives. No confidential information, learner data, secrets or
+  runtime directories pushed or packaged.
+- Feature-specific branch/PR workflow and approval boundary demonstrated;
+  standard CI validates Python and JS suite, roadmap consistency and scope,
+  and real OS/browser smoke when available. Clearly label unexecuted tests.
+- Intentional failing test or invalid scope/manifest blocks release workflow;
+  untrusted PR or unapproved branch cannot publish. Ordinary CI green or
+  queued approval cannot start implementation/publish by itself.
+- Verified full and F10-compatible incremental archives, exact base/target
+  fingerprints, checksums, versioned release notes and test evidence. Test
+  manual reviewed publish gate on authorised repository (or clearly label
+  remote test unverified if access unavailable). Demonstrate local F10
+  preview/apply/backup/rollback with synthetic progress and approval history,
+  byte-preserve unrelated content, maintain offline launch and existing queue.
+- Validate plan/usage settings; no paid services or unreviewed external access.
+Dependencies: F10, F11, F12. F01 is required transitively.
+
+F15 — INTEGRATED ONLINE UPDATE MANAGER
+Status: AWAITING APPROVAL | Activation: not implemented; planning only, explicit feature-specific approval and authorised access required
+Feasibility: High, conditional on F14's trusted release feed and authorised access to the private repository.
+Difficulty: Medium (local manager network client, verified handoff, safe offline fallback).
+Estimate: 8–16k tokens; 20–40 min active effort; €0 runtime API cost for the offline learner; GitHub service usage conditional on plan allowance.
+Priority: after F14 is actually installed and a trusted versioned release is available.
+Scope:
+- Add an optional Software Updates panel in Feature Manager. Show installed
+  source release, configured trusted GitHub repository, last successful check,
+  latest compatible published release, version, feature ID, scope/revision,
+  release notes and validation results. Support explicit Check for updates
+  and optional user-enabled checks on manager launch; default offline/no
+  network until the user configures and enables online checking. Check/download
+  do not apply changes or confer any new development approval. Provide clear
+  offline, rate-limit, authentication and service-failure messages; ordinary
+  course/manager use works without network, Git or cloud service.
+- Read only the explicitly configured user-authorised GitHub release
+  repository from F14, stable reviewed published releases (exclude drafts
+  and prereleases by default) and its inert metadata/assets. For a private
+  repository use an approved, scoped authentication mechanism such as an
+  existing authenticated GitHub CLI/credential helper when available; no
+  credentials in manager.json, repository, release notes, logs or output.
+  Do not auto-login, demand that tokens be pasted into ChatGPT, upload local
+  progress, or need a paid API key. Offer manual browser download and existing
+  F10 path if optional authentication is unavailable. Confirm exact approach
+  during implementation after access and service constraints are reviewed.
+- Optionally preview a newer versioned features.json from the same trusted
+  release, with source/revision, digest and scope-diff summary. Reuse F11
+  validation and confirmation before import; never overwrite local approval,
+  activation, progress, clarification, queue or installed manifest state.
+  Reject stale/conflicting scope/revision, unsupported schema, duplicate IDs
+  or any mutation of locked approved/queued scopes. Planning metadata import
+  is separate from installing source and does not approve any feature.
+- Match the installed F10 source fingerprint and release identity to the
+  published bundle manifest. Show intended feature(s), exact baseline,
+  target, approval/release evidence, checksums, change summary and test
+  limitations. For missing/mismatched baseline, show compatible sequential
+  update path or instructions for a backed-up manual full installation; never
+  blindly replace local files, overwrite customised or unexpected source, or
+  automatically skip intermediate changes. Retain the distinction between
+  delivered, installed, activated and locally approved/queued records.
+- Download only reviewed allowlisted release assets into bounded staging
+  outside tracked source, over authenticated/verified HTTPS; validate size,
+  type, expected manifest, SHA-256 and exact F10 preview fingerprints.
+  Handle interruptions/corrupt downloads, untrusted or redirected host/asset,
+  malformed or oversized metadata, stale release, wrong base or altered
+  archive without applying anything. Treat remote release notes as inert
+  display text; never execute remote strings, arbitrary commands or scripts.
+  Checksums alone are not sender authentication; trust depends on the
+  explicitly reviewed repository/access/release and F10 local verification.
+- After the user reviews and explicitly confirms a specific update, hand
+  the verified local bundle to the existing F10 preview and apply flow.
+  Require course and manager closure where F10 needs it; safely stop only
+  the manager-owned child if the user requests it. No unrelated process
+  termination; do not bypass the updater's local confirmation, active-process
+  guards, atomic journal/recovery, timestamped verified backups, changelog,
+  history or rollback. Close/handoff/reopen guidance rather than forced
+  restart; no auto-application in the background. Preserve all learner
+  progress/settings, theme/math preferences, queue and source approvals.
+- Record update discovery/download result locally without secrets, and show
+  install state only after actual manifest/source reconciliation. Keep the
+  standalone manual F10 tool and existing offline ZIP workflow functional.
+Exclusions:
+- No new CI/repository infrastructure (F14), unattended/scheduled installation,
+  automatic feature approval/promotion/build, remote executable commands,
+  self-updating updater scripts, package-manager/git-pull replacement,
+  cloud progress/credential synchronisation, telemetry, paid AI API, or
+  unapproved additional feature. No direct remote write or automatic
+  publication from Feature Manager.
+Acceptance:
+- On authorised test repository verify compatible stable release discovery,
+  exact metadata, version/fingerprint match, explicit configuration and
+  authenticated private access or documented manual path; no secret leakage.
+  Exercise offline/manual mode, network failures, auth/rate limit, stale
+  metadata, invalid schema, wrong base, malformed/oversize responses,
+  missing asset, hash mismatch, untrusted URL/redirect, interrupted download
+  and rejected/unconfirmed action. No source mutation until F10 confirmation.
+- F11 preview/import protects existing approved/queued scope, preserves state
+  and never gains install/approval; F12 active/queued status remains intact.
+- Demonstrate a verified F14 release download and F10 preview/confirmed
+  apply/backup/changelog/rollback with isolated copies and synthetic learner
+  data; exact fingerprints and SQLite/state preservation; incompatible source
+  safely rejected. Test existing manual/offline launch and updater.
+- Review manager desktop/mobile and Windows workflow when actual environment
+  permits; distinguish automated/static checks from real rendered tests.
+  Remote access failure remains a blocker or explicitly reported limitation,
+  not evidence of successful live integration.
+Dependencies: F14, F10. F01, F11 and F12 are required transitively.
+
 SUMMARY (PUBLIC PROJECTION)
-Original roadmap and build history retained privately. Prior installed features retain their technical scopes; no later feature approved by this projection.
+Original roadmap and build history retained privately. The public source contains no local learner records.
+F01, F08, F09, F10, F11, F12 and F13 are prior deliveries; F02–F07 are planned.
+F14 RC1 was published after exact-commit Linux/Windows validation and owner confirmation. The RC2 candidate corrects F14 local registration; F15 is not approved.
+
+F14 RC2 correction: published RC1 source fingerprint a7050c94d449bdb7782c681ac77ea9a8eb3af6df679135f479421462dad7777c is the exclusive incremental base. The bundled public catalogue now contains F14 and the uninstalled F15 proposal, and the trusted installed manifest registers F14 1.0.0. The dependency check is unchanged. No F15 code, automatic online checks, release publication or learner data changes. Preserve existing local roadmaps and approvals; new F14 registration is reconciled only from the shipped manifest. Actual hosted RC2 CI and owner publication are pending.
